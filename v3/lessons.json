@@ -372,6 +372,24 @@
       "thumb": "thumbs/ru-math-90.jpg?c51-sha=c9e623995bbf66ef2f3e1f14012d2df81036aa578f8baf89f5a71d80a1a91a9f"
     },
     {
+      "no": 86,
+      "subject": "哈语数学",
+      "title": "同向追及（哥哥追弟弟）",
+      "styleShort": "小绿人 · W2 新课 11-28",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "哥哥在后、弟弟在前同向走,间距每分钟缩短一段,有先后步骤,适合讲成小故事",
+        "en": "The older brother walks behind the younger one in the same direction and the gap shrinks each minute, step by step, which works well as a short story.",
+        "ru": "Старший брат идёт сзади младшего в том же направлении, и расстояние каждую минуту сокращается по шагам — это удобно показать короткой историей.",
+        "kk": "Ағасы артта, інісі алда бір бағытта жүреді, арақашықтық әр минут сайын қадам-қадаммен қысқарады — мұны қысқа оқиғамен көрсеткен ыңғайлы."
+      },
+      "formatVoteId": "kk-math-86",
+      "style": "小绿人 · 哈 / 英 / 中三轨 · R32 Gemini Leda 正式配音 · 返修 r2:追上时计时与间距同帧、每句补教学动作(复审 t3557 PASS)· 人物图待 J 1169.3 · qa 哈 100 · 英 100 · 中 100 · ccc-044-86r2 11f0dc4b",
+      "status": "待评审",
+      "file": "lessons/kk-math-86.html",
+      "thumb": "thumbs/kk-math-86.jpg?c51-sha=97aeaca988531ab0df2dc3bf9bd31fc4039828f55fe51f1a82e5b0aa5117e98b"
+    },
+    {
       "no": 70,
       "subject": "俄语",
       "title": "人称代词(Личные местоимения)",
