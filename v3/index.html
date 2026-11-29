@@ -2217,6 +2217,8 @@ async function loadCatalog(){
     const r=await fetch("lessons.json",{cache:"no-cache"});
     if(!r.ok)throw new Error("Catalog unavailable");
     const d=await r.json(); if(!Array.isArray(d.lessons))throw new Error("Invalid catalog");
+    const WEEK=Number(new URLSearchParams(location.search).get("week"))||0;
+    if(WEEK)d.lessons=d.lessons.filter(l=>(l.week||1)===WEEK);
     DATA=d; clearLoadError("catalog"); renderHome();
     loadSummary(); loadReviewStatus(); loadFormatVotes();
     // Covers go first; lessons start the moment the last cover settles.
