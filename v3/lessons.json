@@ -101,7 +101,7 @@
       "subject": "哈语数学",
       "title": "同向追及（哥哥追弟弟）",
       "week": 2,
-      "styleShort": "小绿人 · W2 新课 11-28",
+      "styleShort": "写实 · W2 第 2 版 11-29",
       "format": "c2v",
       "formatWhy": {
         "zh": "哥哥在后、弟弟在前同向走,间距每分钟缩短一段,有先后步骤,适合讲成小故事",
@@ -110,10 +110,10 @@
         "kk": "Ағасы артта, інісі алда бір бағытта жүреді, арақашықтық әр минут сайын қадам-қадаммен қысқарады — мұны қысқа оқиғамен көрсеткен ыңғайлы."
       },
       "formatVoteId": "kk-math-86",
-      "style": "小绿人 · 哈 / 英 / 中三轨 · R32 Gemini Leda 正式配音 · 返修 r2:追上时计时与间距同帧、每句补教学动作(复审 t3557 PASS)· 人物图待 J 1169.3 · qa 哈 100 · 英 100 · 中 100 · ccc-044-86r2 11f0dc4b",
+      "style": "写实(哥哥追弟弟，写实公路)· 哈 / 英 / 中三轨 · R32 Gemini Leda 正式配音 · 速度 125 / 100 / 75 · qa 哈 100 · 英 100 · 中 100 · ccc-048 r2 0acb4165(新闸 J 1008.281,复审 t3608)",
       "status": "待评审",
       "file": "lessons/kk-math-86.html",
-      "thumb": "thumbs/kk-math-86.jpg?c51-sha=97aeaca988531ab0df2dc3bf9bd31fc4039828f55fe51f1a82e5b0aa5117e98b"
+      "thumb": "thumbs/kk-math-86.jpg?c51-sha=183abe4274aa573e285e2e5f3503fbb03538ebb54a48ed4baae14ee94924b5ce"
     },
     {
       "no": 70,
