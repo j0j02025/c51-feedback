@@ -467,6 +467,14 @@
    "title": "同向追及（哥哥追弟弟）",
    "file": "lessons/kk-math-86.html",
    "sha": "37bd09750ed695d1dfa145f9f20cb7281bbe56c8d424398d17476d29c02b7d78"
+  },
+  {
+   "id": "ru-math-88",
+   "no": 88,
+   "subject": "俄语数学",
+   "title": "晚出发也能追上:读运动图像的交点",
+   "file": "lessons/ru-math-88.html",
+   "sha": "90849e849311c3471dcb5990a483cc6d16c0211b8622cf3f97d1a32344d6643a"
   }
  ]
 }
