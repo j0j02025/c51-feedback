@@ -82,7 +82,7 @@
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
       "week": 2,
-      "styleShort": "小绿人 · W2 新课 11-27",
+      "styleShort": "小绿人 · W2 第 2 版 11-30",
       "format": "c2v",
       "formatWhy": {
         "zh": "两人从同一处同向出发、距离一步步拉开,适合讲成小故事",
@@ -91,10 +91,10 @@
         "kk": "Екеуі бір жерден бір бағытта шығады, арақашықтық қадам-қадаммен өседі — мұны қысқа оқиғамен көрсеткен ыңғайлы."
       },
       "formatVoteId": "math-90",
-      "style": "小绿人 · 俄哈双语一节(俄 / 哈 / 英 / 中四轨)· R32 Gemini Leda 正式配音(英 edge-tts)· 返修 r4:达娜改女孩、揭晓时原题保留(复审 t3556 PASS)· 达娜走路待 J 1169.3 · qa 俄 100 · 哈 100 · 英 100 · 中 100 · ccc-041-90r4 cd638eac",
+      "style": "小绿人 · 俄哈双语一节(俄 / 哈 / 英 / 中四轨)· R32 Gemini Leda 正式配音(英 edge-tts)· 速度 125 / 100 / 75 · 返修 r4:同时出发、表盘剩余分钟数不再多报、核对步骤与旁白一致、选项字母按英文念 · 复核 t3644 PASS · qa 俄 100 · 哈 100 · ccc-048 85db18ba",
       "status": "待评审",
       "file": "lessons/ru-math-90.html",
-      "thumb": "thumbs/ru-math-90.jpg?c51-sha=c9e623995bbf66ef2f3e1f14012d2df81036aa578f8baf89f5a71d80a1a91a9f"
+      "thumb": "thumbs/ru-math-90.jpg?c51-sha=a686edc77e66e01271ee43e49c8dabc5cf3fa2fc3a2eb00c1d8c7ccbf918c2a6"
     },
     {
       "no": 88,
