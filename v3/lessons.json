@@ -135,6 +135,25 @@
       "thumb": "thumbs/kk-math-86.jpg?c51-sha=183abe4274aa573e285e2e5f3503fbb03538ebb54a48ed4baae14ee94924b5ce"
     },
     {
+      "no": 86,
+      "subject": "哈语数学",
+      "title": "同向追及（哥哥追弟弟）",
+      "week": 2,
+      "styleShort": "暖纸 · 新 skill 试做 11-30",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "哥哥在后、弟弟在前同向走,间距每分钟缩短一段,有先后步骤,适合讲成小故事",
+        "en": "The older brother walks behind the younger one in the same direction and the gap shrinks each minute, step by step, which works well as a short story.",
+        "ru": "Старший брат идёт сзади младшего в том же направлении, и расстояние каждую минуту сокращается по шагам — это удобно показать короткой историей.",
+        "kk": "Ағасы артта, інісі алда бір бағытта жүреді, арақашықтық әр минут сайын қадам-қадаммен қысқарады — мұны қысқа оқиғамен көрсеткен ыңғайлы."
+      },
+      "formatVoteId": "kk-math-86-warm",
+      "style": "暖纸(C45 包)· 新 skill josh-code2video 试做 · 哈 / 中双轨 · 速度 125 / 100 / 75 · 返修 H11 · 复核 t3698 PASS · qa 哈 100 · 中 95.7 · fix/c2v-new c16821064",
+      "status": "待评审",
+      "file": "lessons/kk-math-86-warm.html",
+      "thumb": "thumbs/kk-math-86-warm.jpg?c51-sha=57a1c2ee7dd0e5151729e3881cc637b8165478c355d679288271b36e39c76a44"
+    },
+    {
       "no": 70,
       "subject": "俄语",
       "title": "人称代词(Личные местоимения)",
