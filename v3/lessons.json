@@ -15,6 +15,42 @@
     },
     {
       "no": 69,
+      "subject": "哈语 AI-Avatar",
+      "title": "AI-Avatar · 哈语·第69课",
+      "week": 2,
+      "styleShort": "吾世昆 · AI-Avatar · W2",
+      "style": "吾世昆 · AI-Avatar · 飞书外链 · 1080p · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/aiavatar-shikun-kk69.html",
+      "thumb": "thumbs/aiavatar-kk69.svg?c51-sha=2eea207e07f65638eda51da61125976d15748b2a",
+      "by": "吾世昆"
+    },
+    {
+      "no": 88,
+      "subject": "哈语数学 AI-Avatar",
+      "title": "AI-Avatar · 哈语数学·第88课",
+      "week": 2,
+      "styleShort": "吾世昆 · AI-Avatar · W2",
+      "style": "吾世昆 · AI-Avatar · 飞书外链 · 1080p · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/aiavatar-shikun-kkmath88.html",
+      "thumb": "thumbs/aiavatar-kkmath88.svg?c51-sha=c7dfe0c3fd1d179937626938a44dc233645cc5b9",
+      "by": "吾世昆"
+    },
+    {
+      "no": 86,
+      "subject": "俄语数学 AI-Avatar",
+      "title": "AI-Avatar · 俄语数学·第86课",
+      "week": 2,
+      "styleShort": "吾世昆 · AI-Avatar · W2",
+      "style": "吾世昆 · AI-Avatar · 飞书外链 · 1080p · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/aiavatar-shikun-rumath86.html",
+      "thumb": "thumbs/aiavatar-rumath86.svg?c51-sha=8ec64de241a499d312ec6796807c646b6cd5b536",
+      "by": "吾世昆"
+    },
+    {
+      "no": 69,
       "subject": "俄语 AI-Avatar",
       "title": "AI-Avatar · 数词的词法分析:从 пять 到 пяти",
       "week": 2,
