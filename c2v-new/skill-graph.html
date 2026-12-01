@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>josh-code2video 逻辑图</title>
+<style>
+  :root { --p1:#e67e22; --p2:#27ae60; --p3:#8e44ad; --p4:#16a085; --rev:#c0392b; --user:#1f5fbf; --ink:#222; --muted:#5c6570; --bg:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px 2px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; line-height:1.5; max-width:1100px; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; padding:10px 24px; }
+  .bar button { border:2px solid #ccc; background:#fff; border-radius:18px; padding:6px 14px; font-size:14px; cursor:pointer; }
+  .bar button[data-p="1"] { border-color:var(--p1); color:var(--p1); }
+  .bar button[data-p="2"] { border-color:var(--p2); color:var(--p2); }
+  .bar button[data-p="3"] { border-color:var(--p3); color:var(--p3); }
+  .bar button[data-p="4"] { border-color:var(--p4); color:var(--p4); }
+  .bar button.on { color:#fff; }
+  .bar button[data-p="all"].on { background:#555; border-color:#555; }
+  .bar button[data-p="1"].on { background:var(--p1); }
+  .bar button[data-p="2"].on { background:var(--p2); }
+  .bar button[data-p="3"].on { background:var(--p3); }
+  .bar button[data-p="4"].on { background:var(--p4); }
+  main { display:flex; gap:16px; padding:0 24px 32px; align-items:flex-start; }
+  .chart { flex:1 1 780px; min-width:0; overflow-x:auto; }
+  svg { width:100%; max-width:1100px; height:auto; display:block; }
+  aside { flex:0 0 330px; border:1px solid #e3e3e3; border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.55; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto; }
+  aside h2 { font-size:16px; margin:0 0 8px; }
+  aside ol, aside ul { margin:6px 0; padding-left:20px; }
+  aside li { margin:3px 0; }
+  aside p { margin:6px 0; }
+  .src { color:var(--muted); font-size:12px; }
+  .legend { margin-top:14px; font-size:13px; color:var(--muted); border-top:1px solid #eee; padding-top:10px; }
+  .legend div { margin:3px 0; }
+  .sw { display:inline-block; width:12px; height:12px; border-radius:2px; vertical-align:-1px; margin-right:4px; }
+  .node rect { fill:#f4f5fb; stroke:#8a84c9; stroke-width:1.5; }
+  .node.review polygon { fill:#fde8e6; stroke:var(--rev); stroke-width:2.5; }
+  .node.user rect { fill:#e7f0fc; stroke:var(--user); stroke-width:2.5; }
+  .node text { font-size:14px; text-anchor:middle; dominant-baseline:middle; }
+  .node text.small { font-size:11px; fill:#555; }
+  .node.user text { fill:#123a75; }
+  .edge { fill:none; stroke-width:3; }
+  .edge.p1 { stroke:var(--p1); } .edge.p2 { stroke:var(--p2); } .edge.p3 { stroke:var(--p3); } .edge.p4 { stroke:var(--p4); }
+  .edge.shared { stroke:#7b828a; }
+  .lbl { font-size:12px; font-weight:700; }
+  .hit { fill:transparent; stroke:transparent; stroke-width:16; cursor:pointer; }
+  .p { transition:opacity .2s; }
+  body[data-sel="1"] .p { opacity:.13; } body[data-sel="1"] .p.p1 { opacity:1; }
+  body[data-sel="2"] .p { opacity:.13; } body[data-sel="2"] .p.p2 { opacity:1; }
+  body[data-sel="3"] .p { opacity:.13; } body[data-sel="3"] .p.p3 { opacity:1; }
+  body[data-sel="4"] .p { opacity:.13; } body[data-sel="4"] .p.p4 { opacity:1; }
+  .node { cursor:pointer; }
+</style>
+</head>
+<body data-sel="all">
+<header>
+  <h1>josh-code2video 逻辑图</h1>
+  <div class="sub">依据 `.claude/skills/josh-code2video/` @ 3b9a7c031,与 origin/fix/c2v-new 的 skill 目录逐文件一致。只画 skill 写过的步骤,点节点看出处。点上方按钮或点一条彩线,只亮那条风格。skill 没有名为「老师」「主车」的角色,人按原文标:Sia、J、K、JCC,以及 qa.md 写的「老师评审」。</div>
+</header>
+<div class="bar">
+  <button data-p="all" class="on">全部</button>
+  <button data-p="1">① 暖纸</button>
+  <button data-p="2">② 写实</button>
+  <button data-p="3">③ 羊毛毡</button>
+  <button data-p="4">④ 小绿人</button>
+</div>
+<main>
+<div class="chart">
+<svg viewBox="0 0 1080 1680" role="img" aria-label="josh-code2video 五步路由与四种风格">
+  <defs>
+    <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e67e22"/></marker>
+    <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#27ae60"/></marker>
+    <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e44ad"/></marker>
+    <marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a085"/></marker>
+    <marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b828a"/></marker>
+  </defs>
+
+  <g class="p p1" data-p="1">
+    <path class="hit" d="M455,214 C250,250 175,300 150,356"/>
+    <path class="edge p1" marker-end="url(#m1)" d="M455,214 C250,250 175,300 150,356"/>
+    <text class="lbl" x="196" y="286" fill="#e67e22">① 暖纸</text>
+    <path class="hit" d="M150,432 C150,560 250,700 400,848"/>
+    <path class="edge p1" marker-end="url(#m1)" d="M150,432 C150,560 250,700 400,848"/>
+  </g>
+  <g class="p p2" data-p="2">
+    <path class="hit" d="M500,214 C470,280 420,320 410,356"/>
+    <path class="edge p2" marker-end="url(#m2)" d="M500,214 C470,280 420,320 410,356"/>
+    <text class="lbl" x="400" y="300" fill="#27ae60">② 写实</text>
+    <path class="hit" d="M410,432 C430,600 470,740 490,848"/>
+    <path class="edge p2" marker-end="url(#m2)" d="M410,432 C430,600 470,740 490,848"/>
+  </g>
+  <g class="p p3" data-p="3">
+    <path class="hit" d="M580,214 C620,280 660,320 670,356"/>
+    <path class="edge p3" marker-end="url(#m3)" d="M580,214 C620,280 660,320 670,356"/>
+    <text class="lbl" x="690" y="300" fill="#8e44ad">③ 羊毛毡</text>
+    <path class="hit" d="M670,432 C660,600 610,740 590,848"/>
+    <path class="edge p3" marker-end="url(#m3)" d="M670,432 C660,600 610,740 590,848"/>
+  </g>
+  <g class="p p4" data-p="4">
+    <path class="hit" d="M625,214 C830,250 905,300 930,356"/>
+    <path class="edge p4" marker-end="url(#m4)" d="M625,214 C830,250 905,300 930,356"/>
+    <text class="lbl" x="860" y="286" fill="#16a085">④ 小绿人</text>
+    <path class="hit" d="M930,432 C930,560 820,700 680,848"/>
+    <path class="edge p4" marker-end="url(#m4)" d="M930,432 C930,560 820,700 680,848"/>
+  </g>
+
+  <g class="p p1 p2 p3 p4">
+    <path class="edge shared" marker-end="url(#ms)" d="M540,86 L540,128"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M540,548 L540,580"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M540,660 L540,692"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M540,772 L540,848"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M540,928 L540,980"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M540,1060 L540,1136"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M540,1216 L540,1276"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M540,1356 L540,1416"/>
+  </g>
+  <g class="p p1 p2 p3 p4">
+    <path class="hit" d="M800,1456 C1040,1456 1040,888 832,888"/>
+    <path class="edge shared" marker-end="url(#ms)" d="M800,1456 C1040,1456 1040,888 832,888"/>
+    <text class="lbl" x="836" y="1136" fill="#555">返修后回构建,只验受影响句</text>
+  </g>
+
+  <g class="node p p1 p2 p3 p4" data-k="gate"><rect x="330" y="16" width="420" height="70" rx="8"/><text x="540" y="40">0 选课门 · 做不做 C2V</text><text class="small" x="540" y="62">gate.py · references/gate.md</text></g>
+  <g class="node p p1 p2 p3 p4" data-k="style"><rect x="330" y="130" width="420" height="84" rx="8"/><text x="540" y="156">定风格 · 四选一,只读一份</text><text class="small" x="540" y="178">SKILL.md 风格选择</text><text class="small" x="540" y="196">schema/lesson.schema.json $defs.style.enum</text></g>
+
+  <g class="node p p1" data-k="warm"><rect x="16" y="358" width="268" height="74" rx="8"/><text x="150" y="384">暖纸两条管线</text><text class="small" x="150" y="406">style-warm-paper.md</text></g>
+  <g class="node p p2" data-k="real"><rect x="276" y="358" width="268" height="74" rx="8"/><text x="410" y="384">写实</text><text class="small" x="410" y="406">style-realistic.md</text></g>
+  <g class="node p p3" data-k="felt"><rect x="536" y="358" width="268" height="74" rx="8"/><text x="670" y="384">羊毛毡</text><text class="small" x="670" y="406">style-felt.md</text></g>
+  <g class="node p p4" data-k="green"><rect x="796" y="358" width="268" height="74" rx="8"/><text x="930" y="384">小绿人</text><text class="small" x="930" y="406">style-green-man.md</text></g>
+
+  <g class="node user p p1 p2 p3 p4" data-k="beats"><rect x="290" y="470" width="500" height="78" rx="8"/><text x="540" y="496">1 拍表 · 只用 Opus 5.5 medium</text><text class="small" x="540" y="518">validate.py --kind beats · design-beats.md</text></g>
+  <g class="node p p1 p2 p3 p4" data-k="data"><rect x="290" y="582" width="500" height="78" rx="8"/><text x="540" y="608">2 填数据 · lesson.json</text><text class="small" x="540" y="630">validate + resolve + klp_align · fill-data.md</text></g>
+  <g class="node p p1 p2 p3 p4" data-k="voice"><rect x="290" y="694" width="500" height="78" rx="8"/><text x="540" y="720">3 配音 · 逐句 WAV</text><text class="small" x="540" y="742">lines.json 交 R32 · references/voice.md</text></g>
+  <g class="node p p1 p2 p3 p4" data-k="build"><rect x="250" y="850" width="580" height="78" rx="8"/><text x="540" y="876">4 构建 · 单文件 HTML,rc=0</text><text class="small" x="540" y="898">四套 build 不同,见各风格 · references/qa.md</text></g>
+
+  <g class="node review p p1 p2 p3 p4" data-k="qa"><polygon points="540,982 790,1078 540,1174 290,1078"/><text x="540" y="1066">qa · Q1 到 Q9</text><text class="small" x="540" y="1088">scripts/qa.py · references/qa.md</text></g>
+
+  <g class="node p p1 p2 p3 p4" data-k="page"><rect x="330" y="1218" width="420" height="58" rx="8"/><text x="540" y="1240">评审页 v3 · 归档后核实版本</text><text class="small" x="540" y="1258">qa.md 归档段 · 仓根 CLAUDE.md §P4</text></g>
+  <g class="node user p p1 p2 p3 p4" data-k="review"><rect x="290" y="1278" width="500" height="78" rx="8"/><text x="540" y="1304">老师评审 · 评论分 A / B / C</text><text class="small" x="540" y="1326">revision.md · B 归 JCC · C 攒给 J</text></g>
+  <g class="node p p1 p2 p3 p4" data-k="fix"><rect x="270" y="1418" width="540" height="78" rx="8"/><text x="540" y="1444">返修 · 定位、只改所列句、重验</text><text class="small" x="540" y="1466">locate → patch → compare → qa --scope</text></g>
+  <g class="node p p1 p2 p3 p4" data-k="done"><rect x="360" y="1540" width="360" height="58" rx="8"/><text x="540" y="1562">交付</text><text class="small" x="540" y="1580">终审改完即定稿 · revision.md</text></g>
+</svg>
+</div>
+<aside>
+  <h2 id="t">全部</h2>
+  <div id="d"></div>
+  <div class="legend">
+    <div><span class="sw" style="background:#e67e22"></span>① 暖纸</div>
+    <div><span class="sw" style="background:#27ae60"></span>② 写实</div>
+    <div><span class="sw" style="background:#8e44ad"></span>③ 羊毛毡</div>
+    <div><span class="sw" style="background:#16a085"></span>④ 小绿人</div>
+    <div><span class="sw" style="background:#fde8e6;border:2px solid #c0392b"></span>验收</div>
+    <div><span class="sw" style="background:#e7f0fc;border:2px solid #1f5fbf"></span>要人介入</div>
+    <div>灰线是四条风格共用的。拍表到配音也共用,风格差在构建命令。</div>
+  </div>
+</aside>
+</main>
+<script>
+var pathInfo = {
+  all: ["四条风格共用一条主干", "<ol><li>选课门判做不做,签过且 rc=0 才往下。</li><li>风格四选一,之后只读那一份 reference。</li><li>拍表、填数据、配音不分支。</li><li>构建命令按风格分,qa 又汇合。</li><li>评审页、老师评论、返修,返修回到构建。</li></ol>"],
+  1: ["① 暖纸", "<ol><li>两条管线,都写在 style-warm-paper.md。</li><li>edu-01:HOWTO-edu01.md 的 scene.js、pack.py、verify.mjs。</li><li>C45:styles/warm-paper-pack/build_pack.py,另要 layout.json 和 voice-jobs.json。</li><li>styles/warm-paper/ 的 81 拆件只做旧课返修和逐字节重建。</li></ol>"],
+  2: ["② 写实", "<ol><li>骨架取 styles/realistic/example/v3/ru-math-90.lesson.json。</li><li>validate 用 styles/realistic/registry.json。</li><li>python3 styles/realistic/build.py,带 --voice。</li><li>产出 index.html、problem.json、四轨 timing.json。</li></ol>"],
+  3: ["③ 羊毛毡", "<ol><li>先 git lfs 拉齐 styles/felt/。</li><li>python styles/felt/build.py。66 以外的课号入口报错。</li><li>公共件从 kit/ 打进页。恒等核用 build-sample.sh。</li></ol>"],
+  4: ["④ 小绿人", "<ol><li>88 r4 是技术基线,不是过审样板。</li><li>python3 styles/green-man/build.py。只支持 88 的锁定场景。</li><li>恒等核 build-sample.sh --identity,再跑样板 compare.py。</li></ol>"]
+};
+var nodeInfo = {
+  gate: ["0 选课门", "<p>有先后步骤、量在变化、能讲成情景,做 C2V。一块板书能讲清,走板书版。拖拽、操作更好,走 3D 互动。总表标 AI Avatar 的不做。</p><p>开工单每节一行:lesson_id、verdict、reason、style、signed_by。signed_by 空就不开工。AI Avatar 以终版 KLP「中文」页为准。和 J 的派单不一致时写 sia_question,等 Sia 签,脚本不替人选。</p><p>命令 <code>python scripts/gate.py &lt;开工单.json&gt; --lesson &lt;课号&gt; --expect-style &lt;风格&gt;</code>。rc=0 才做。rc=1 格式错,rc=2 拒绝开工。</p><p class='src'>SKILL.md 第 0 步 · references/gate.md · schema/gate.schema.json</p>"],
+  style: ["定风格", "<p>允许的四个值:warm-paper、realistic、felt、green-man。定风格或找画面样板时,只读所选的一份。</p><p>分风格前先拉上一周评审页的通过和好评。文件里写死的指定:W2 数学 86、87、90 用写实,数素 17、18 用暖纸。</p><p class='src'>SKILL.md「风格选择」· references/gate.md · schema/lesson.schema.json</p>"],
+  warm: ["暖纸", "<p>画面标准用 W1:方格暖纸底、W1 色板、手绘人物。哈俄文字 Times New Roman。</p><p>edu-01 管线打开 styles/warm-paper/example/kk-math-86/HOWTO-edu01.md。C45 管线在 styles/warm-paper-pack/,组件见 LESSON-SPEC.md。</p><p>新课走这两条。scripts/build.py --from-lesson 对新课会停,fill-data.md 写明不许手编数据去凑它。</p><p class='src'>references/style-warm-paper.md · references/fill-data.md §4</p>"],
+  real: ["写实", "<p>相对写实插画。样板是 car-modern 同向追及,和 W1 数学 85。新课用四年级双人同向远离,30 个口播拍加一拍 3 秒静默。</p><p>构建前 validate、resolve,再用 build.py --klp-view 合回俄、哈原句,klp_align 逐字核,最后 --voice 出页。</p><p class='src'>references/style-realistic.md · styles/realistic/build.py</p>"],
+  felt: ["羊毛毡", "<p>布纹、草原底、针线、卡片、虹膜和合成音效在引擎里。哈语 66 的词典和题项留在样板课。</p><p>Q1 按 styles/felt/registry.json 核外壳、播放器和音效混音。#cueData 和 #tracks 给 Q6、Q7 切点。</p><p class='src'>SKILL.md「羊毛毡出课」· references/style-felt.md · styles/felt/</p>"],
+  green: ["小绿人", "<p>构建器读三语台词和拍表、七章、十个音效、六张位图、三轨原声。输入走共用 lesson schema。</p><p>公共 kit 提供播放、多语切换和 125%、100%、75%,默认 100%。新题先回选课门。</p><p class='src'>SKILL.md「小绿人出课」· references/style-green-man.md · styles/green-man/</p>"],
+  beats: ["1 拍表", "<p>每句写终版 KLP 台词出处行、教学动作、焦点、道具进出、镜头远近。台词逐字,数字用引用。拍表前对 textbook-map.md 找课本册和页码。KLP 与课本情境不同,以 KLP 为准。</p><p>只用 Opus 5.5 medium。路线:R32 本机 CC,然后 CCC。公司 Mac 的 pi 和 Codex 没有 Opus,不派。两条都不通就停在这步,不出拍表,不换模型,报给派单的指挥,由指挥找 J。</p><p>要 J 判断画面时,给关键帧或成片。rc=0 后把拍表交给填数据的人。</p><p class='src'>SKILL.md 第 1 步 · references/design-beats.md</p>"],
+  data: ["2 填数据", "<p>输入是拍表、终版 KLP、已签开工单。产物一份 lesson.json。三道 rc 都要 0。这一步不写 JS、不出图、不配音。</p><p>俄、哈交付轨有一个词对不上 KLP 就 FAIL。KLP 本身要改字,先交 Sia。出题停顿的秒数标准待 Sia 定。配音还没回时,写实课的 cuts 记待补。</p><p class='src'>SKILL.md 第 2 步 · references/fill-data.md</p>"],
+  voice: ["3 配音", "<p>俄、哈、中用 Gemini TTS 四年级女声 Leda,英语用 edge-tts。按句 id、轨、台词核对回传 WAV。loudnorm 到 −16 LUFS、真峰值 −1.5 dBTP,音效再降约 −2.2 dB。无 BGM,循环环境声也去掉。</p><p>选项 A B C D 按英语字母名读。读音特例只改 voice_text,字幕仍逐字用 KLP。配音源归档 docs/intel/edu01-cv/voice-src/。对齐通用件是 M3 待建项,已有引擎按风格 reference 对齐。</p><p class='src'>SKILL.md 第 3 步 · references/voice.md</p>"],
+  build: ["4 构建", "<p>所选风格的构建 rc=0,且页能离线单文件播放,才跑 qa。</p><ul><li>暖纸 edu-01:pack.py。暖纸 C45:styles/warm-paper-pack/build_pack.py。</li><li>写实:styles/realistic/build.py。</li><li>羊毛毡:styles/felt/build.py。</li><li>小绿人:styles/green-man/build.py。</li></ul><p class='src'>SKILL.md 第 4 步 · references/qa.md · 四份 style reference</p>"],
+  qa: ["qa · Q1 到 Q9", "<ol><li>Q1 页上的套件版本和公共文件字节要和 kit 一致,风格声明的替代件也核。</li><li>Q2 画面和浏览器标题不出现「第 N 课」这类课号。</li><li>Q3 没有 BGM、环境声循环,也没有音乐按钮。</li><li>Q4 播放、前后句、拖动、静音、全屏、最小化、重播各一个,速度三档,点一下状态要变。</li><li>Q5 会自己播、播完停住、不发外网请求、控制台无报错、字幕顺序对。</li><li>Q6 按句听写。俄英像度线 80%,中文 40%,哈语 55%。俄哈整轨要 100%,英中至少 80%。</li><li>Q7 每个语轨的选项字母按英语字母名听,听错就 RED。</li><li>Q8 说到那个词才揭晓或出音效,不能早过 0.15 秒。</li><li>Q9 不写斜线分数,不问号直接接等号。字小于 18px 只警告。</li></ol><p>哈轨交付另过旧尺子 josh-code-video/qa/check.py,必须全量跑,eligible 且哈轨 100。缺依赖是 SKIP,不算过。</p><p class='src'>references/qa.md · scripts/README.md 两张 Q 表 · scripts/qa/q1_kit_version.py 到 q9_layout_text.py</p>"],
+  page: ["评审页 v3", "<p>归档 HTML、位图、逐句 WAV、台词清单、出图提示词。位图和 WAV 走 LFS。顺序写在 qa.md:评审页 v3,然后老师评审,然后返修,然后交付。评审页更新后要核实页面版本。</p><p class='src'>references/qa.md 归档那段。§P4 正文在仓根 CLAUDE.md,不在本 skill。</p>"],
+  review: ["老师评审 · 分档", "<p>qa.md 写「老师评审」这四个字,没有再定义是谁。分档在 revision.md:</p><ul><li>A 必改:交付语种错字错音、讲错、红线、J 或 K 提的。</li><li>B 值得改:对教学有用、改动小、不牵连别的课。JCC 判后派。</li><li>C 不改或合并:个人审美、和已定规矩冲突、只影响中英、动公共件会牵连全部课。写原因攒给 J。</li></ul><p>停顿和语速只采纳 J、K、终审。工作量大要 Sia 直接要求。读法标准有争议,交 Sia 判。</p><p class='src'>references/qa.md · references/revision.md</p>"],
+  fix: ["返修", "<p>locate.py 用评论行或秒数对到句 id。patch.py 只改列出的句,起点锁线上页的 sha 和 qa.py --ruler-version。重建后 compare_lesson.py 确认差异只在这些句,再 qa.py --scope。</p><p>改了台词,或只改读音,都出配音单。R32 配好并对齐之后才重建。已下架的课不返修。</p><p class='src'>SKILL.md「返修」· references/revision.md · scripts/README.md</p>"],
+  done: ["交付", "<p>revision.md:终审意见改完即定稿。旧页上的评论如果新版已经改了,记「已合并」并写明合到哪一版。</p><p>本图把交付画成返修回路之外的终点。skill 没有单独的交付命令。</p><p class='src'>references/revision.md · references/qa.md 的顺序句</p>"]
+};
+var btns = document.querySelectorAll(".bar button");
+function paint(title, html) {
+  document.getElementById("t").textContent = title;
+  document.getElementById("d").innerHTML = html;
+}
+function sel(p) {
+  document.body.setAttribute("data-sel", p);
+  btns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-p") === String(p)); });
+  paint(pathInfo[p][0], pathInfo[p][1]);
+}
+btns.forEach(function (b) {
+  b.addEventListener("click", function () { sel(b.getAttribute("data-p")); });
+});
+document.querySelectorAll("svg g.p[data-p]").forEach(function (g) {
+  g.addEventListener("click", function (ev) {
+    var p = g.getAttribute("data-p");
+    if (!p || p === "all") return;
+    ev.stopPropagation();
+    sel(document.body.getAttribute("data-sel") === p ? "all" : p);
+  });
+});
+document.querySelectorAll("svg g.node").forEach(function (g) {
+  g.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    var item = nodeInfo[g.getAttribute("data-k")];
+    if (item) paint(item[0], item[1]);
+  });
+});
+sel("all");
+</script>
+</body>
+</html>
