@@ -2,6 +2,20 @@
   "form": "https://01ai.feishu.cn/share/base/shrcnh66aNh5pTemXe9b9sk02pd",
   "lessons": [
     {
+      "subject": "哈语",
+      "lang": "kk",
+      "label": "Sia",
+      "title": "Өзен жағасында · Атау септік · 在河边 · 主格",
+      "week": 2,
+      "styleShort": "Sia · W2",
+      "style": "Sia · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/sia-kk-atauseptik.html",
+      "thumb": "thumbs/sia-kk-atauseptik.jpg?c51-sha=37eac81e6bc8129864f71b91bec49ac2ace976596f0cc4aeee215fb702dd9079",
+      "by": "Sia",
+      "no_revise": true
+    },
+    {
       "no": 71,
       "subject": "俄语 AI-Avatar",
       "title": "AI-Avatar · 人称代词(第二课):он、она 还是 оно,让森林故事少一些重复",
