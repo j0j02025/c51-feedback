@@ -499,6 +499,30 @@
    "title": "AI-Avatar · 数词的词法分析:从 пять 到 пяти",
    "file": "lessons/aiavatar-sia-ru69.html",
    "sha": "87c33af9c14ae9d0c8333f4685e790508746502ef944f21c112e3a67fe7ff2d2"
+  },
+  {
+   "id": "aiavatar-shikun-kk69",
+   "no": 69,
+   "subject": "哈语 AI-Avatar",
+   "title": "AI-Avatar · 哈语·第69课",
+   "file": "lessons/aiavatar-shikun-kk69.html",
+   "sha": "78714fa73f665c87001906d6cd615db8db59c0bd0ef476b5420ea3ef2a74fc85"
+  },
+  {
+   "id": "aiavatar-shikun-kkmath88",
+   "no": 88,
+   "subject": "哈语数学 AI-Avatar",
+   "title": "AI-Avatar · 哈语数学·第88课",
+   "file": "lessons/aiavatar-shikun-kkmath88.html",
+   "sha": "1b317e27d54c87fdccfa313a0782da835f86e50834127cb07e3f6e1eba0df501"
+  },
+  {
+   "id": "aiavatar-shikun-rumath86",
+   "no": 86,
+   "subject": "俄语数学 AI-Avatar",
+   "title": "AI-Avatar · 俄语数学·第86课",
+   "file": "lessons/aiavatar-shikun-rumath86.html",
+   "sha": "67f7ec380570519fa8db52ac43f4609bfec04a30d46c3b92e56ec96fadc5dd26"
   }
  ]
 }
