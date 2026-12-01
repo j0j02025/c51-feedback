@@ -483,6 +483,22 @@
    "title": "同向追及（哥哥追弟弟）",
    "file": "lessons/kk-math-86-warm.html",
    "sha": "f50203bebb6514aa9ff71a413b75b67826f70a54bd571c27e863f351e9af5cfd"
+  },
+  {
+   "id": "aiavatar-shikun-ru71",
+   "no": 71,
+   "subject": "俄语 AI-Avatar",
+   "title": "AI-Avatar · 人称代词(第二课):он、она 还是 оно,让森林故事少一些重复",
+   "file": "lessons/aiavatar-shikun-ru71.html",
+   "sha": "5dc5487cd76fad8643895f4924a20cf4f008b2bf0873c063229b859939b1464d"
+  },
+  {
+   "id": "aiavatar-sia-ru69",
+   "no": 69,
+   "subject": "俄语 AI-Avatar",
+   "title": "AI-Avatar · 数词的词法分析:从 пять 到 пяти",
+   "file": "lessons/aiavatar-sia-ru69.html",
+   "sha": "87c33af9c14ae9d0c8333f4685e790508746502ef944f21c112e3a67fe7ff2d2"
   }
  ]
 }
