@@ -171,6 +171,30 @@
       "status": "待评审",
       "file": "lessons/ru-lang-70.html",
       "thumb": "thumbs/ru-lang-70.jpg?c51-sha=929832851c08dcd5946c4836c5d52826e25ca15f9a1a969b2f8025b645e53652"
+    },
+    {
+      "no": 71,
+      "subject": "俄语 AI-Avatar",
+      "title": "AI-Avatar · 人称代词(第二课):он、она 还是 оно,让森林故事少一些重复",
+      "week": 2,
+      "styleShort": "吾世昆 · AI-Avatar · W2",
+      "style": "吾世昆 · AI-Avatar · 飞书外链 · 143 秒 · 1080p · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/aiavatar-shikun-ru71.html",
+      "thumb": "thumbs/aiavatar-ru71.jpg?c51-sha=03f45493a9fe6a89ed001afdb4d1c6c894a622ab",
+      "by": "吾世昆"
+    },
+    {
+      "no": 69,
+      "subject": "俄语 AI-Avatar",
+      "title": "AI-Avatar · 数词的词法分析:从 пять 到 пяти",
+      "week": 2,
+      "styleShort": "Sia · AI-Avatar · W2",
+      "style": "Sia · AI-Avatar · 飞书外链 · 169 秒 · 1080p · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/aiavatar-sia-ru69.html",
+      "thumb": "thumbs/aiavatar-ru69.jpg?c51-sha=831734b55fd014392c66369583792e8469183c5b",
+      "by": "Sia"
     }
   ]
 }
