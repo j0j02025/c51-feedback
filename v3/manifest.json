@@ -526,11 +526,19 @@
   },
   {
    "id": "sia-kk-atauseptik",
-   "no": null,
+   "no": 71,
    "subject": "哈语",
    "title": "Өзен жағасында · Атау септік · 在河边 · 主格",
    "file": "lessons/sia-kk-atauseptik.html",
    "sha": "37eac81e6bc8129864f71b91bec49ac2ace976596f0cc4aeee215fb702dd9079"
+  },
+  {
+   "id": "sia-kk-72-ilik",
+   "no": 72,
+   "subject": "哈语",
+   "title": "Теңіздің суы, селдің қаупі · Ілік септік · 海水、洪水的危险 · 属格",
+   "file": "lessons/sia-kk-72-ilik.html",
+   "sha": "6b90a90912399afc69ebd2e1574a235ed4f04bd88321c25bb85f4aee3bc96249"
   }
  ]
 }
