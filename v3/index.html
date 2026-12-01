@@ -579,7 +579,7 @@ const REVIEW_UI={
 const T=k=>REVIEW_UI[LANG][k]??UI[LANG][k]??UI.zh[k];
 const tr=z=>{if(!z||LANG==="zh")return z||"";const m=TR[z];return m&&m[LANG]?m[LANG]:z};
 const trStyle=z=>z.split(" · ").map(tr).join(" · ");
-const lbl=l=>l.label||T("lesson")(l.no);
+const lbl=l=>l.label&&l.no?l.label+" · "+T("lesson")(l.no):l.label||T("lesson")(l.no);
 function applyLang(){
   document.documentElement.lang=LANG;
   document.querySelectorAll("[data-i]").forEach(n=>n.textContent=T(n.dataset.i));
