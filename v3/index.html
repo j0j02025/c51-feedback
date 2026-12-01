@@ -1611,7 +1611,7 @@ function discardDraft(l,it){
   save();renderList();
 }
 // 封版(J 261125 om_x100b7f5e3ee6a4a0b0bffba4f5ad051):本轮评论窗口关闭,评论 / 判定 / 追评一律弹窗拦下。
-const REVIEW_FROZEN=true;
+const REVIEW_FROZEN=false;
 function frozenBlock(){if(!REVIEW_FROZEN)return false;alert("已封版，此轮评论窗口关闭。\nThis review round is closed. / Бұл кезеңде пікір қабылдау жабылды.");return true}
 function openComment(it=null){
   if(frozenBlock())return;
