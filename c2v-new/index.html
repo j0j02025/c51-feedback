@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新 C2V skill 对比</title>
+<style>
+:root{--bg:#f7f3ea;--card:#fffdf8;--ink:#2b2520;--sub:#7a6f63;--line:#e4dccd;--old:#8a5a2b;--new:#1f6f8b;--wip:#b07d12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:auto}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:13px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+main{max-width:1100px;margin:auto;padding:8px 16px 40px}
+h2{font-size:16px;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee;display:block}
+.ph{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f1eadb,#f1eadb 10px,#ece3d1 10px,#ece3d1 20px);color:var(--wip);font-weight:600}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tag{font-size:12px;font-weight:600;color:var(--c)}
+.t{font-weight:600}
+.m{font-size:13px;color:var(--sub)}
+a.btn{margin-top:auto;align-self:flex-start;padding:5px 12px;border-radius:6px;background:var(--c);color:#fff;text-decoration:none;font-size:13px}
+.off a.btn{display:none}
+footer{max-width:1100px;margin:auto;padding:0 16px 30px;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>新 C2V skill 对比:哈语数学 86 同向追及(哥哥追弟弟)</h1>
+<p class="lead">同一节课,旧 skill 的 v2 和新 skill 各模型做的版本放在一起比。只放这里,不进评审页。</p>
+<div class="legend"><span style="--c:var(--old)">旧 skill(v2,评审页那版)</span><span style="--c:var(--new)">新 skill 已做好</span><span style="--c:var(--wip)">制作中</span></div>
+</header>
+<main>
+<h2>写实主题(和 v2 同主题,比模型)</h2>
+<div class="grid">
+<div class="card" style="--c:var(--old)"><img src="thumbs/v2-realistic.jpg" alt=""><div class="body"><span class="tag">旧 skill · v2</span><span class="t">写实 · CCC Opus 5.5 做</span><span class="m">哈 / 英 / 中三轨 · R32 Gemini Leda 配音 · qa 哈英中 100</span><a class="btn" href="lessons/kk-math-86-v2-realistic.html" target="_blank">打开</a></div></div>
+<div class="card off" style="--c:var(--wip)"><div class="ph">制作中</div><div class="body"><span class="tag">新 skill · Codex gpt-6.2-sol</span><span class="t">写实</span><span class="m">先修写实套件(只能出 90 课的问题,t3757),修好后出</span><a class="btn" href="#">打开</a></div></div>
+<div class="card off" style="--c:var(--wip)"><div class="ph">制作中</div><div class="body"><span class="tag">新 skill · DeepSeek V4.1</span><span class="t">写实</span><span class="m">套件修好后出</span><a class="btn" href="#">打开</a></div></div>
+<div class="card off" style="--c:var(--wip)"><div class="ph">制作中</div><div class="body"><span class="tag">新 skill · Opus 5.5 medium</span><span class="t">写实</span><span class="m">套件修好后出</span><a class="btn" href="#">打开</a></div></div>
+</div>
+<h2>其他主题(早先的试做)</h2>
+<div class="grid">
+<div class="card" style="--c:var(--new)"><img src="thumbs/newskill-warm.jpg" alt=""><div class="body"><span class="tag">新 skill · Codex gpt-6.2-sol</span><span class="t">暖纸(第一周 81 / 84 那套)</span><span class="m">哈 / 中双轨 · 已从评审页撤下,只在这里看</span><a class="btn" href="lessons/kk-math-86-newskill-warm.html" target="_blank">打开</a></div></div>
+</div>
+<h2>新 skill 逻辑图</h2>
+<div class="grid">
+<div class="card off" style="--c:var(--wip)"><div class="ph">制作中</div><div class="body"><span class="tag">可点交互图</span><span class="t">选课 → 定风格 → 拍表 → 配音 → 构建 → qa → 返修交付</span><span class="m">t3758</span><a class="btn" href="#">打开</a></div></div>
+</div>
+</main>
+<footer>更新:北京 2026-12-01 · 课件为单文件 HTML,点「打开」新窗口播放。</footer>
+</body>
+</html>
