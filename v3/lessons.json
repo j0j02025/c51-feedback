@@ -2,6 +2,7 @@
   "form": "https://01ai.feishu.cn/share/base/shrcnh66aNh5pTemXe9b9sk02pd",
   "lessons": [
     {
+      "no": 71,
       "subject": "哈语",
       "lang": "kk",
       "label": "Sia",
@@ -12,6 +13,21 @@
       "status": "待评审",
       "file": "lessons/sia-kk-atauseptik.html",
       "thumb": "thumbs/sia-kk-atauseptik.jpg?c51-sha=37eac81e6bc8129864f71b91bec49ac2ace976596f0cc4aeee215fb702dd9079",
+      "by": "Sia",
+      "no_revise": true
+    },
+    {
+      "no": 72,
+      "subject": "哈语",
+      "lang": "kk",
+      "label": "Sia",
+      "title": "Теңіздің суы, селдің қаупі · Ілік септік · 海水、洪水的危险 · 属格",
+      "week": 2,
+      "styleShort": "Sia · W2",
+      "style": "Sia · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/sia-kk-72-ilik.html",
+      "thumb": "thumbs/sia-kk-72-ilik.jpg?c51-sha=083b55f906754c26abd809e67e8e2fa80de38f72141e0358fb9380e5ecb2edf4",
       "by": "Sia",
       "no_revise": true
     },
