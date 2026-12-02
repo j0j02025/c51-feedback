@@ -1149,9 +1149,13 @@ function updatePreloadOrder(){
     card=>preloadLessons.get(card.dataset.file)).filter(Boolean))];
 }
 
+function matchesReviewerSubject(subject, languagePrefix){
+  return typeof subject==="string"&&(subject.startsWith(languagePrefix)||subject.startsWith("俄哈"));
+}
+
 function visibleLessons(){
   const subject=reviewerAdmin?null:({kk:"哈语",ru:"俄语"})[reviewerRole];
-  return subject?DATA.lessons.filter(l=>typeof l.subject==="string"&&l.subject.startsWith(subject)):DATA.lessons;
+  return subject?DATA.lessons.filter(l=>matchesReviewerSubject(l.subject,subject)):DATA.lessons;
 }
 
 // Issue covers in catalogue order, four at a time. A worker can cache the
