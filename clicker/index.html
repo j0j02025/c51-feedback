@@ -4540,7 +4540,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     window.dispatchEvent(new CustomEvent('hbp-bridge-out', { detail: { type, source: 'lesson', ...details } }));
   }
 
-  // ccc-062 bridge input (only fired by the ?ws=1 bridge): same path as a parent hbp.clicker.key message.
+  // ccc-062 bridge input (only fired by the bridge; on by default, ?ws=0 off): same path as a parent hbp.clicker.key message.
   window.addEventListener('hbp-bridge-key', event => {
     if (document.body.dataset.hbpQuiz === 'on') return;
     const { key, deviceId } = event.detail || {};
@@ -5665,12 +5665,12 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
 })();
 </script>
 <script>
-/* ccc-062 · Real-clicker bridge. Active ONLY with ?ws=1 (optional &wsurl=ws://host:port/path).
-   Without ?ws=1 this script returns at once and the page behaves exactly as before.
+/* ccc-062 · Real-clicker bridge. ON by default (v0.6); ?ws=0 disables it (optional &wsurl=ws://host:port/path).
+   With ?ws=0 this script returns at once and the page behaves exactly as before.
    Key events go into the same vote paths as the keyboard/Shift mock (event 'hbp-bridge-key'). */
 (() => {
   const qs = new URLSearchParams(location.search);
-  if (qs.get('ws') !== '1') return;
+  if (qs.get('ws') === '0') return;
 
   // ===== ADAPTER: SunVote WSCmdApp (SDK guide §3.2/3.3/7.1/7.2, mac/config.ini role=server port=9002). =====
   const ADAPTER = {
@@ -5694,7 +5694,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     // raw frame -> [{ deviceId, key }]; also learns baseSn and reports state codes
     parse(raw) {
       let m; try { m = JSON.parse(raw); } catch { return []; }
-      if (m && m.baseSn && !this.baseSn) { this.baseSn = String(m.baseSn); this.onBase && this.onBase(); }
+      if (m && m.baseSn && (!this.baseSn || this.bsGuess)) { const g = this.bsGuess; this.baseSn = String(m.baseSn); this.bsGuess = false; if (!g) this.onBase && this.onBase(); }
       console.info('hbp-bridge rx', raw);
       this.lastFun = String(m?.fun ?? '?');
       this.frames = (this.frames || []).concat(String(raw).slice(0, 400)).slice(-10);
@@ -5723,7 +5723,8 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   pill.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;padding:6px 12px;border-radius:14px;' +
     'font:700 13px/1.3 system-ui,"PingFang SC",sans-serif;color:#fff;background:#8a2b2b;box-shadow:0 4px 12px rgba(0,0,0,.25);' +
     'display:flex;align-items:center;gap:8px';
-  const VERSION = 'v0.5 · c853229f3+1';
+  const VERSION = 'v0.6.1 · 开始答题在题卡上';
+  const BS_FALLBACK = qs.get('bs') || '2026070019';   // Pro base sn, used if no baseSn 2 s after open
   const pillText = document.createElement('span');
   const panel = document.createElement('details');
   panel.innerHTML = '<summary style="cursor:pointer">rx 10</summary><pre style="margin:4px 0 0;max-width:70vw;max-height:40vh;overflow:auto;' +
@@ -5733,7 +5734,16 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   pairBtn.type = 'button';
   pairBtn.style.cssText = 'border:0;border-radius:10px;padding:3px 10px;background:#fff;color:#12303f;font:inherit;cursor:pointer';
   pill.style.flexWrap = 'wrap';
-  pill.append(pillText, pairBtn, panel);
+  const startBtn = document.createElement('button');
+  startBtn.type = 'button';
+  startBtn.style.cssText = 'border:0;border-radius:10px;padding:6px 16px;background:#ffd23f;color:#12303f;font:inherit;font-weight:700;font-size:1.15em;cursor:pointer';
+  pill.append(pillText, startBtn, pairBtn, panel);
+  function placeStart() {
+    const host = [...document.querySelectorAll('div')].find(e => e.children.length < 6 && /^(已作答|Ответили|Жауап)/.test((e.textContent || '').trim()) && e.offsetParent);
+    if (host) { if (startBtn.previousElementSibling !== host) { startBtn.style.margin = '10px 0'; host.after(startBtn); } }
+    else if (startBtn.parentElement !== pill) { startBtn.style.margin = ''; pill.insertBefore(startBtn, pairBtn); }
+  }
+  new MutationObserver(() => placeStart()).observe(document.body, { childList: true, subtree: true });
   document.body.append(pill);
   let pairing = false, lastTx = '', lastKey = '';
   const paired = new Set();
@@ -5752,7 +5762,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     }
     paint();
   });
-  let state = 'connecting', last = '', count = 0, ws = null, retry = 1000, current = null;
+  let state = 'connecting', last = '', count = 0, ws = null, retry = 3000, current = null;
   function paint() {
     const zh = document.documentElement.lang === 'zh';
     const word = state === 'open' ? (zh ? '答题器已连接' : 'Пульты подключены')
@@ -5760,12 +5770,14 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     pill.style.background = state === 'open' ? '#1d6a35' : state === 'connecting' ? '#8a6a00' : '#8a2b2b';
     pillText.textContent = `● ${word}${last ? ` · ${zh ? '最近' : 'посл.'} ${last}` : ''}${count ? ` · ${count}` : ''}` +
       (pairing ? ` · ${zh ? '已配对' : 'сопряжено'} ${paired.size}` : '') +
-      ` · ${VERSION}` +
+      ` · ${VERSION}` + ` · bs ${ADAPTER.baseSn ? ADAPTER.baseSn + (ADAPTER.bsGuess ? ' ?' : '') : '?'}` +
       ` · session ${ADAPTER.ack === undefined ? '-' : (ADAPTER.awaitAck ? 'sent' : 'ack ' + ADAPTER.ack)}` +
       ` · tx ${lastTx || '-'} · rx ${ADAPTER.lastFun || '-'}${lastKey ? ' ' + lastKey : ''}`;
     panelPre.textContent = (ADAPTER.frames || []).join('\n');
     pairBtn.textContent = pairing ? (zh ? '完成配对' : 'Готово') : (zh ? '配对' : 'Сопряжение');
     pairBtn.disabled = state !== 'open' || !ADAPTER.baseSn;
+    startBtn.textContent = zh ? '开始答题' : 'Начать ответы';
+    startBtn.disabled = state !== 'open';
     pill.title = url;
   }
   let startTimer = 0, sessionOpen = false, retried = false;
@@ -5782,6 +5794,16 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     startTimer = setTimeout(sendStart, 400);
   }
   ADAPTER.onBase = () => { paint(); startCurrent(); };
+  startBtn.addEventListener('click', () => {   // manual start: always stop everything, then start the current card (or A-D single)
+    if (!ws || ws.readyState !== 1) return;
+    if (!ADAPTER.baseSn) { ADAPTER.baseSn = BS_FALLBACK; ADAPTER.bsGuess = true; }
+    clearTimeout(startTimer); pairing = false;
+    send(ADAPTER.pairStop()); send(ADAPTER.scanStop()); send(ADAPTER.stop()); sessionOpen = false;
+    if (!current) current = { source: 'manual', id: 'manual', qtype: 'single', keys: ['A', 'B', 'C', 'D'] };
+    retried = false;
+    startTimer = setTimeout(sendStart, 400);
+    paint();
+  });
   ADAPTER.onState = code => {
     if (code === 30001 && !retried && current && !pairing) {   // base still in a quiz: stop once, start again
       retried = true; clearTimeout(startTimer);
@@ -5802,7 +5824,8 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   function connect() {
     state = 'connecting'; paint();
     try { ws = new WebSocket(url); } catch (e) { console.warn('hbp-bridge url', e); state = 'closed'; paint(); return; }
-    ws.onopen = () => { state = 'open'; retry = 1000; paint(); ADAPTER.baseSn = ''; sessionOpen = false; send(ADAPTER.hello()); send(ADAPTER.heartbeat()); };
+    ws.onopen = () => { state = 'open'; paint(); ADAPTER.baseSn = ''; ADAPTER.bsGuess = false; sessionOpen = false; send(ADAPTER.hello()); send(ADAPTER.heartbeat());
+      const me = ws; setTimeout(() => { if (ws === me && ws.readyState === 1 && !ADAPTER.baseSn) { ADAPTER.baseSn = BS_FALLBACK; ADAPTER.bsGuess = true; ADAPTER.onBase(); } }, 2000); };
     ws.onmessage = ev => {
       let items = [];
       try { items = ADAPTER.parse(typeof ev.data === 'string' ? ev.data : '') || []; } catch (e) { console.warn('hbp-bridge parse', e); }
@@ -5813,7 +5836,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
       }
       paint();
     };
-    ws.onclose = () => { state = 'closed'; paint(); ws = null; setTimeout(connect, retry); retry = Math.min(retry * 2, 5000); };
+    ws.onclose = () => { state = 'closed'; paint(); ws = null; setTimeout(connect, retry); };   // quiet fixed 3 s reconnect
     ws.onerror = () => {};   // onclose follows; no console error from us
   }
   window.addEventListener('hbp-bridge-out', ev => {
