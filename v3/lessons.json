@@ -2,6 +2,25 @@
   "form": "https://01ai.feishu.cn/share/base/shrcnh66aNh5pTemXe9b9sk02pd",
   "lessons": [
     {
+      "no": 89,
+      "subject": "哈语数学",
+      "title": "同向远离(Қашықтау жылдамдығы)",
+      "week": 2,
+      "styleShort": "写实 · W2 12-02",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "小汽车和公共汽车从同一处同时同向出发、距离每小时拉开一段,有先后步骤,适合讲成小故事",
+        "en": "A car and a bus leave the same place at the same time in the same direction and the gap grows each hour, step by step, which works well as a short story.",
+        "ru": "Легковая машина и автобус выезжают из одного места одновременно в одном направлении, и расстояние каждый час растёт по шагам — это удобно показать короткой историей.",
+        "kk": "Жеңіл көлік пен автобус бір жерден бір мезгілде бір бағытта шығады, арақашықтық әр сағат сайын қадам-қадаммен өседі — мұны қысқа оқиғамен көрсеткен ыңғайлы."
+      },
+      "formatVoteId": "kk-math-89",
+      "style": "写实小汽车 · 哈 / 英 / 中三轨 · 旁白沿用样例(Kaiyrgazy 审过) · R32 Gemini Leda 配音 · qa 哈 100(全量 150/150) · selftest 另跑 · 831148e0d",
+      "status": "待评审",
+      "file": "lessons/kk-math-89.html",
+      "thumb": "thumbs/kk-math-89.jpg?c51-sha=3f6c7344881210aa2ac53f9038a4d067fd445bc4e1bfd4a69d25aedb519fdf6d"
+    },
+    {
       "no": 72,
       "subject": "俄语",
       "lang": "ru",
