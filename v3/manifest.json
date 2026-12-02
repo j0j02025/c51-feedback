@@ -555,6 +555,14 @@
    "title": "同向远离(В одном направлении всё дальше)",
    "file": "lessons/ru-math-89.html",
    "sha": "ba9cccf593a95d7f4d1ffb0244f049ec5c301b4cf8614d9d2a579923273a4040"
+  },
+  {
+   "id": "kk-math-89",
+   "no": 89,
+   "subject": "哈语数学",
+   "title": "同向远离(Қашықтау жылдамдығы)",
+   "file": "lessons/kk-math-89.html",
+   "sha": "19c3f2941f180892900ebd8b71dec89ba2e45366cdcdc8acb4e5f3f1fab20ddd"
   }
  ]
 }
