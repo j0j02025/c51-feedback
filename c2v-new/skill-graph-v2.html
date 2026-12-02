@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新 C2V skill 逻辑图(Fable 版)</title>
+<style>
+  :root { --make:#1f5fbf; --check:#27ae60; --people:#e67e22; --loop:#c0392b; --ink:#222; --muted:#5c6570; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:#fafafa; }
+  header { padding:18px 28px 6px; }
+  h1 { font-size:21px; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:13.5px; line-height:1.6; max-width:1100px; }
+  .legend { display:flex; gap:18px; padding:8px 28px 14px; font-size:13.5px; flex-wrap:wrap; }
+  .legend span b { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .wrap { display:flex; gap:28px; padding:0 28px 32px; align-items:flex-start; overflow-x:auto; }
+  .flow { flex:0 0 560px; }
+  .step { background:#fff; border:2px solid #d6dbe1; border-left:8px solid var(--make); border-radius:10px; padding:10px 14px; cursor:pointer; transition:.15s; }
+  .step:hover, .step.on { border-color:var(--make); box-shadow:0 2px 10px rgba(31,95,191,.18); }
+  .step h3 { margin:0 0 4px; font-size:16px; }
+  .step .out { font-size:13px; color:var(--muted); }
+  .step .chk { font-size:13px; color:var(--check); margin-top:4px; }
+  .arrow { text-align:center; color:#9aa3ad; font-size:18px; line-height:22px; }
+  .pair { display:flex; gap:12px; }
+  .pair .step { flex:1; }
+  .gate { background:#fff7ef; border:2px dashed var(--people); border-radius:10px; padding:7px 14px; font-size:13.5px; color:#8a4a0c; text-align:center; }
+  .loopnote { background:#fdf0ee; border:2px dashed var(--loop); border-radius:10px; padding:7px 14px; font-size:13.5px; color:#8e2318; }
+  .side { flex:1 1 420px; min-width:380px; position:sticky; top:12px; }
+  .card { background:#fff; border:1px solid #d6dbe1; border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+  .card h2 { font-size:16px; margin:0 0 8px; }
+  .card p, .card li { font-size:14px; line-height:1.65; margin:4px 0; }
+  .k { color:var(--make); font-weight:600; }
+  .g { color:var(--check); font-weight:600; }
+  .o { color:var(--people); font-weight:600; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  td, th { border:1px solid #e1e5ea; padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f3f5f8; }
+  footer { color:var(--muted); font-size:12.5px; padding:0 28px 24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>新 C2V skill 逻辑图(Fable 5.2 重做版 · 初稿)</h1>
+  <div class="sub">一节课从终版 KLP 到交付的全过程:每一步<span class="k">做什么、产出什么</span>,做完<span class="g">怎么验</span>,哪里有<span class="o">人把关</span>。点左边任一步,右边显示这一步的说明。<br>
+  ⚠️ skill 还在收尾(北京 12-02 15:17 的版本),交单后如有改动会同链接更新。</div>
+</header>
+<div class="legend">
+  <span><b style="background:var(--make)"></b>制作步骤</span>
+  <span><b style="background:var(--check)"></b>做完怎么验</span>
+  <span><b style="background:var(--people)"></b>人把关</span>
+  <span><b style="background:var(--loop)"></b>退回重做</span>
+</div>
+<div class="wrap">
+  <div class="flow">
+    <div class="step" data-i="0"><h3>0 接单</h3><div class="out">收终版 KLP + 课本页,定这节课做不做 C2V、用哪种风格</div><div class="chk">✔ 开工门脚本通过</div></div>
+    <div class="arrow">▼</div>
+    <div class="step" data-i="1"><h3>1 教学设计</h3><div class="out">开场钩子、教什么、板书怎么写、每一步讲解对应哪个画面变化</div><div class="chk">✔ KLP 每一步都有板书行和看得见的变化</div></div>
+    <div class="arrow">▼</div>
+    <div class="step" data-i="2"><h3>2 逐句分镜</h3><div class="out">每句台词一行:画面、板书、落在哪个词、动作、镜头、音效、关键帧</div><div class="chk">✔ 分镜检查通过</div></div>
+    <div class="arrow">▼</div>
+    <div class="gate">👀 第二个人读分镜,回答「四年级看不看得懂」</div>
+    <div class="arrow">▼</div>
+    <div class="pair">
+      <div class="step" data-i="3"><h3>3 出图</h3><div class="out">人物、道具、背景(Image Gen 2.5)</div><div class="chk">✔ 每个点名的东西都有图</div></div>
+      <div class="step" data-i="4"><h3>4 配音</h3><div class="out">逐句配音、音量统一、每个词的时间点</div><div class="chk">✔ 听写和台词一致</div></div>
+    </div>
+    <div class="arrow">▼ 3、4 同时做</div>
+    <div class="step" data-i="5"><h3>5 拼课</h3><div class="out">课的数据 + 风格包 + 公共播放器 → 一个 HTML</div><div class="chk">✔ 数据检查、构建检查通过</div></div>
+    <div class="arrow">▼</div>
+    <div class="step" data-i="6"><h3>6 自审</h3><div class="out">自动检查 + 四个维度逐条过 + 红线(宗教等)</div><div class="chk">✔ 交付语种全过</div></div>
+    <div class="arrow">▼</div>
+    <div class="gate">👀 另一路独立复审:通过 / 退回</div>
+    <div class="arrow">▼</div>
+    <div class="loopnote">↩ 退回:回到问题所在的那一步重做,再走一遍自审</div>
+    <div class="arrow">▼ 通过</div>
+    <div class="step" data-i="7"><h3>7 交付</h3><div class="out">课件文件夹 push 到 GitHub + 回执</div><div class="chk">✔ GitHub 上查得到</div></div>
+    <div class="arrow">▼</div>
+    <div class="gate">👀 评审页 · 老师评审</div>
+    <div class="arrow">▼</div>
+    <div class="step" data-i="8"><h3>8 返修</h3><div class="out">评论分档,一次只改一句,回评论</div><div class="chk">✔ 只改了该改的句子,全量检查仍通过 → 回到 6 自审</div></div>
+  </div>
+  <div class="side">
+    <div class="card" id="detail"><h2>点左边任一步看说明</h2><p>这张图对应 skill 里的 <code>SKILL.md</code> 九步和 <code>references/flow.md</code>。</p></div>
+    <div class="card">
+      <h2>一节课由四层拼成</h2>
+      <table>
+        <tr><th>层</th><th>是什么</th><th>什么时候改</th></tr>
+        <tr><td><span class="k">课的数据</span></td><td>这节课自己的台词、分镜、图</td><td>每节课都是新的</td></tr>
+        <tr><td><span class="k">配音</span></td><td>逐句配音 + 词的时间点</td><td>台词或读法改了</td></tr>
+        <tr><td><span class="k">风格包</span></td><td>暖纸 / 写实 / 羊毛毡 / 小绿人(毡艺)的画法、固定角色、样板课</td><td>风格要加角色、加动作</td></tr>
+        <tr><td><span class="k">公共播放器</span></td><td>播放、速度 125/100/75、静音、语种、全屏、音效</td><td>所有课都要的新功能</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>这次 skill 和上一版的三处不同</h2>
+      <ul>
+        <li><span class="k">全部正向写法</span>:每条先写「怎么做对」,检查只留在做完之后复核。</li>
+        <li><span class="k">板书跟着旁白走</span>:旁白念到哪个词,对应的板书、线段、标注才出现。</li>
+        <li><span class="k">需求有据可查</span>:你说过的 112 条要求逐条对到 skill 里的位置(96 条进 skill,16 条是派单流程)。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer>源:lingyi-01 仓 ccc/ccc-065 分支 .claude/skills/josh-code2video/references/flow.md(英文原图),本页为中文版。</footer>
+<script>
+const D = [
+ ["0 接单","把终版 KLP 和课本页收齐,先判这节课适不适合做 C2V(有步骤、有变化、有情景的才做;一块板书能讲清的走板书版),再定风格。产出:klp.md + 签好的开工单。"],
+ ["1 教学设计","先想清教什么、怎么让四年级看懂:开场钩子、教学对象、板书规划、每一步讲解对应的画面变化。产出:design.md。"],
+ ["2 逐句分镜","每句台词写一行:画面上有什么、板书写什么、这句落在哪个词上出现、人物动作、镜头推拉、音效、关键帧。出题时拉回全景,题目数据完整露出。产出:storyboard.md + beats.json。"],
+ ["3 出图","按分镜点名的人物、道具、背景用 Image Gen 2.5 出图;人物动作照暖纸小女孩那样几帧干净的画。产出:assets/ + 出图提示词。"],
+ ["4 配音","逐句配音(公司 Mac 上做,不经 R32),旁白和音效各自统一音量,音效是旁白 60% 能量,没有 BGM;同时取每个词的时间点,让画面卡点。"],
+ ["5 拼课","把课的数据、风格包、公共播放器合成一个打开就能播的 HTML。字体:羊毛毡用刺绣字体,其他风格用 Shantell Sans。"],
+ ["6 自审","跑自动检查,按四个维度逐条过,查宗教等红线;俄语、哈语必须全过,中英 80 分以上即可。然后交另一路独立复审。"],
+ ["7 交付","课件文件夹(含图、配音、提示词)push 到 GitHub 留档,发回执。"],
+ ["8 返修","老师评论先分档(必改 / 值得改 / 不改),一次只改一句,改完回评论;改完回到第 6 步再检查一遍。"]
+];
+document.querySelectorAll('.step').forEach(el => el.addEventListener('click', () => {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('on'));
+  el.classList.add('on');
+  const d = D[+el.dataset.i];
+  document.getElementById('detail').innerHTML = '<h2>' + d[0] + '</h2><p>' + d[1] + '</p>';
+}));
+</script>
+</body>
+</html>
