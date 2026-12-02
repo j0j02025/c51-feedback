@@ -5677,7 +5677,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     url: 'ws://127.0.0.1:9002',
     baseSn: '',
     hello() { return { fun: 'getBsOnlineState', dataTag: '1' }; },
-    stop() { return { fun: 'stopKpVote', dataTag: '', baseSn: this.baseSn, data: {} }; },
+    stop() { return { fun: 'stopKpVote', dataTag: '1', baseSn: this.baseSn, data: {} }; },
     heartbeat() { return { fun: 'setHeartbeatInterval', dataTag: '1', data: { value: 30 } }; },   // guide §3.3
     scanStop() { return { fun: 'stopGetKpOnline', dataTag: '1', baseSn: this.baseSn }; },
     pairStart() { return { fun: 'startBsFastPair', dataTag: '1', baseSn: this.baseSn }; },   // guide ch. 11.1
@@ -5698,7 +5698,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
       console.info('hbp-bridge rx', raw);
       this.lastFun = String(m?.fun ?? '?');
       this.frames = (this.frames || []).concat(String(raw).slice(0, 400)).slice(-10);
-      if (m?.fun === 'sEvtStateCode' && this.awaitAck) { this.awaitAck = false; this.ack = m.data?.stateCode ?? 'no code'; }
+      if (m?.fun === 'sEvtStateCode' && this.awaitAck) { this.awaitAck = false; this.ack = String(raw).slice(0, 300); }   // v0.7: full raw sEvtStateCode on the pill
       if (m?.fun === 'sEvtBsKpOnlineMsg') this.onPair && this.onPair(m.data);
       if (m?.fun === 'sEvtStateCode') {
         const code = m.data?.stateCode;
@@ -5723,7 +5723,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   pill.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;padding:6px 12px;border-radius:14px;' +
     'font:700 13px/1.3 system-ui,"PingFang SC",sans-serif;color:#fff;background:#8a2b2b;box-shadow:0 4px 12px rgba(0,0,0,.25);' +
     'display:flex;align-items:center;gap:8px';
-  const VERSION = 'v0.6.3 · dataTag=1';
+  const VERSION = 'v0.7 · 198f1ad+1';
   const BS_FALLBACK = qs.get('bs') || '2026070019';   // Pro base sn, used if no baseSn 2 s after open
   const pillText = document.createElement('span');
   const panel = document.createElement('details');
@@ -5745,7 +5745,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   }
   new MutationObserver(() => placeStart()).observe(document.body, { childList: true, subtree: true });
   document.body.append(pill);
-  let pairing = false, lastTx = '', lastKey = '';
+  let pairStarted = false, pairing = false, lastTx = '', lastKey = '';
   const paired = new Set();
   ADAPTER.onPair = data => {
     const list = Array.isArray(data) ? data : [data];
@@ -5754,10 +5754,10 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   };
   pairBtn.addEventListener('click', () => {
     if (!pairing) {
-      paired.clear(); pairing = true;
+      paired.clear(); pairing = true; pairStarted = true;
       clearTimeout(startTimer); stopSession(); send(ADAPTER.pairStart());
     } else {
-      pairing = false; send(ADAPTER.pairStop());
+      pairing = false; pairStarted = false; send(ADAPTER.pairStop());
       startCurrent();
     }
     paint();
@@ -5789,26 +5789,27 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   function startCurrent() {
     clearTimeout(startTimer);
     if (!current || !ADAPTER.baseSn || pairing) return;
-    send(ADAPTER.pairStop()); send(ADAPTER.scanStop()); stopSession();
+    stopPairIfStarted(); send(ADAPTER.stop()); sessionOpen = false;   // v0.7: as t3863: stopKpVote, startQAChoice 500 ms later
     retried = false;
-    startTimer = setTimeout(sendStart, 400);
+    startTimer = setTimeout(sendStart, 500);
   }
+  function stopPairIfStarted() { if (pairStarted) { send(ADAPTER.pairStop()); pairStarted = false; } }   // no scan is ever started by the page
   ADAPTER.onBase = () => { paint(); startCurrent(); };
   startBtn.addEventListener('click', () => {   // manual start: always stop everything, then start the current card (or A-D single)
     if (!ws || ws.readyState !== 1) return;
     if (!ADAPTER.baseSn) { ADAPTER.baseSn = BS_FALLBACK; ADAPTER.bsGuess = true; }
     clearTimeout(startTimer); pairing = false;
-    send(ADAPTER.pairStop()); send(ADAPTER.scanStop()); send(ADAPTER.stop()); sessionOpen = false;
+    stopPairIfStarted(); send(ADAPTER.stop()); sessionOpen = false;
     if (!current) current = { source: 'manual', id: 'manual', qtype: 'single', keys: ['A', 'B', 'C', 'D'] };
     retried = false;
-    startTimer = setTimeout(sendStart, 400);
+    startTimer = setTimeout(sendStart, 500);
     paint();
   });
   ADAPTER.onState = code => {
     if (code === 30001 && !retried && current && !pairing) {   // base still in a quiz: stop once, start again
       retried = true; clearTimeout(startTimer);
       send(ADAPTER.stop()); sessionOpen = false;
-      startTimer = setTimeout(sendStart, 400);
+      startTimer = setTimeout(sendStart, 500);
       return;
     }
     last = `err ${code}`; paint();
