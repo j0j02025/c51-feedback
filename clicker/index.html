@@ -5716,14 +5716,20 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
         const n = (c === undefined || c === null || String(c).trim() === '') ? NaN : Number(c);
         this.onReply && this.onReply(String(m.data?.funName ?? ''), n, String(raw).slice(0, 300));
       }
-      if (!/^fEvt/.test(String(m?.fun ?? '')) || m.data == null || typeof m.data !== 'object') return [];
-      const list = Array.isArray(m.data) ? m.data : [m.data];
+      // v1.1: answers under ANY fun name (not only fEvt*): data may be an object, an array, a {list|data|items} wrapper or a JSON string;
+      // an item counts only if it carries a keypad id AND a key value, so status frames (fEvtBsModel, sEvtBsConnectState ...) never vote.
+      const fun = String(m?.fun ?? '');
+      if (fun === 'sEvtStateCode' || /KpOnline|SdkVersion|BsModel|BsPairCode|BsConnectState/i.test(fun)) return [];
+      let d = m?.data;
+      if (typeof d === 'string') { try { d = JSON.parse(d); } catch { return []; } }
+      if (d == null || typeof d !== 'object') return [];
+      const list = Array.isArray(d) ? d : (Array.isArray(d.list) ? d.list : Array.isArray(d.data) ? d.data : Array.isArray(d.items) ? d.items : [d]);
       const ok = v => v != null && String(v).trim() !== '' && String(v).trim() !== '0';
       return list.map(x => ({
         // T2 p.94: keyId 65535 = keypad not numbered -> device id is keySn ALWAYS; keyId only as a fallback label.
         deviceId: [x?.keySn, x?.keyNo, x?.sn].find(ok) ?? [x?.keyId].find(v => ok(v) && String(v).trim() !== '65535'),
         key: x?.keyValue ?? x?.value ?? x?.answer ?? x?.result ?? x?.key
-      })).filter(x => x.deviceId != null && x.key != null && String(x.key).trim() !== '');
+      })).filter(x => x.deviceId != null && x.key != null && typeof x.key !== 'object' && String(x.key).trim() !== '');
     }
   };
   // =======================================================================
@@ -5734,7 +5740,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   pill.style.cssText = 'position:fixed;left:12px;bottom:2px;z-index:60;padding:3px 10px;border-radius:12px;' +
     'font:700 13px/1.3 system-ui,"PingFang SC",sans-serif;color:#fff;background:#8a2b2b;box-shadow:0 4px 12px rgba(0,0,0,.25);' +
     'display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;max-width:calc(100vw - 150px);box-sizing:border-box';   // v0.9: one line, hugs the bottom edge; roster sits bottom-right
-  const VERSION = 'v1.0 · 198f1ad+4';
+  const VERSION = 'v1.1 · 90f0675+1';
   const BS_FALLBACK = qs.get('bs') || '2026070019';   // Pro base sn, used if no baseSn 2 s after open
   const pillText = document.createElement('span');
   const panel = document.createElement('details');
@@ -5780,11 +5786,13 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
       : state === 'connecting' ? (zh ? '连接中…' : 'подкл…') : (zh ? '未连接' : 'нет связи');
     pill.style.background = state === 'open' ? '#1d6a35' : state === 'connecting' ? '#8a6a00' : '#8a2b2b';
     const sess = ADAPTER.awaitAck ? 'startQAChoice …' : (replyText || '-');
-    const open = questionOpen ? (zh ? ' · 基站已开题 · 等按键' : ' · вопрос открыт · ждём нажатий') : '';
+    const quiet = questionOpen && !openKeys ? Math.floor((Date.now() - openAt) / 1000) : 0;   // v1.1: no-key watchdog
+    const open = questionOpen ? (zh ? ' · 基站已开题 · 等按键' : ' · вопрос открыт · ждём нажатий') +
+      (quiet >= 15 ? (zh ? ` · ${quiet} 秒无按键数据` : ` · ${quiet} с без нажатий`) : '') : '';
     const dev = `SDK ${ADAPTER.sdk || '?'} · base ${ADAPTER.model || '?'} · fw ${ADAPTER.fw || '?'}`;
     pillText.textContent = `● ${word} · ${VERSION} · ${dev}${open} · ${sess}${count ? ` · ${count}` : ''}` +
       (pairing ? ` · ${zh ? '已配对' : 'сопряжено'} ${paired.size}` : '');
-    panelPre.textContent = `${dev}\nbs ${ADAPTER.baseSn ? ADAPTER.baseSn + (ADAPTER.bsGuess ? ' ?' : '') : '?'} · session ${sess}${last ? ` · ${zh ? '最近' : 'посл.'} ${last}` : ''}\n` +
+    panelPre.textContent = `${dev}\n` + (openAt ? `since open: ${Math.floor((Date.now() - openAt) / 1000)} s · ${openFrames} frames · ${openKeys} keys · funs ${[...openFuns].join(',') || '-'}\n` : '') + `bs ${ADAPTER.baseSn ? ADAPTER.baseSn + (ADAPTER.bsGuess ? ' ?' : '') : '?'} · session ${sess}${last ? ` · ${zh ? '最近' : 'посл.'} ${last}` : ''}\n` +
       `ack raw: ${ADAPTER.ackRaw || '-'}\n` +
       `tx ${lastTx || '-'} · rx ${ADAPTER.lastFun || '-'}${lastKey ? ' ' + lastKey : ''}\n` +
       `--- rx ${(ADAPTER.frames || []).length} ---\n` + (ADAPTER.frames || []).join('\n');
@@ -5794,6 +5802,8 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     startBtn.disabled = state !== 'open';
     pill.title = url;
   }
+  let openAt = 0, openFrames = 0, openKeys = 0; const openFuns = new Set();
+  setInterval(() => { if (questionOpen) paint(); }, 1000);
   let startTimer = 0, sessionOpen = false, retried = false, replyText = '', questionOpen = false, awaitStop = false, restopped = false;
   function stopSession() { if (sessionOpen) { send(ADAPTER.stop()); sessionOpen = false; } }
   function sendStart() {
@@ -5824,7 +5834,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     const ok = n === 0;
     replyText = `${fn || '?'} ${ok ? '✓' : '✗' + (Number.isFinite(n) ? n : '?')}`;
     const isStart = fn === 'startQAChoice' || (!fn && ADAPTER.awaitAck);
-    if (isStart) { ADAPTER.awaitAck = false; ADAPTER.ackRaw = raw; ADAPTER.ack = Number.isFinite(n) ? n : 'no code'; questionOpen = ok; }
+    if (isStart) { ADAPTER.awaitAck = false; ADAPTER.ackRaw = raw; ADAPTER.ack = Number.isFinite(n) ? n : 'no code'; questionOpen = ok; if (ok) { openAt = Date.now(); openFrames = 0; openKeys = 0; openFuns.clear(); } }
     else if (awaitStop) {   // first reply after our stopKpVote: another funName (e.g. stopGetKpOnline) = base was busy -> stopKpVote once more before the start
       awaitStop = false;
       if (fn && fn !== 'stopKpVote' && !restopped && startTimer && current && !pairing) {
@@ -5860,6 +5870,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     ws.onmessage = ev => {
       let items = [];
       try { items = ADAPTER.parse(typeof ev.data === 'string' ? ev.data : '') || []; } catch (e) { console.warn('hbp-bridge parse', e); }
+      if (openAt) { openFrames++; openKeys += items.length; openFuns.add(ADAPTER.lastFun || '?'); }
       for (const { deviceId, key } of items) {
         const k = String(key).trim().toUpperCase();
         last = `${deviceId}:${k}`; lastKey = `${deviceId} ${k}`; count++;
