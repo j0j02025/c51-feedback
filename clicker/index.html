@@ -5677,6 +5677,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     url: 'ws://127.0.0.1:9002',
     baseSn: '',
     hello() { return { fun: 'getBsOnlineState', dataTag: '1' }; },
+    sdk() { return { fun: 'getSdkVersion', dataTag: '1', baseSn: '' }; },   // guide §3.5
     stop() { return { fun: 'stopKpVote', dataTag: '1', baseSn: this.baseSn, data: {} }; },
     heartbeat() { return { fun: 'setHeartbeatInterval', dataTag: '1', data: { value: 30 } }; },   // guide §3.3
     scanStop() { return { fun: 'stopGetKpOnline', dataTag: '1', baseSn: this.baseSn }; },
@@ -5698,12 +5699,22 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
       console.info('hbp-bridge rx', raw);
       this.lastFun = String(m?.fun ?? '?');
       this.frames = (this.frames || []).concat(String(raw).slice(0, 400)).slice(-10);
-      if (m?.fun === 'sEvtStateCode' && this.awaitAck) { this.awaitAck = false; this.ack = String(raw).slice(0, 300); }   // v0.7: full raw sEvtStateCode on the pill
       if (m?.fun === 'sEvtBsKpOnlineMsg') this.onPair && this.onPair(m.data);
-      if (m?.fun === 'sEvtStateCode') {
-        const code = m.data?.stateCode;
-        const n = typeof code === 'number' ? code : (typeof code === 'string' && code.trim() !== '' ? Number(code) : NaN);
-        if (Number.isFinite(n) && n !== 0) { console.warn('hbp-bridge state', n, m.data?.detail); this.onState && this.onState(n); }
+      if (/KpOnline/.test(String(m?.fun ?? '')) && m.data != null) this.onOnline && this.onOnline(m.data);   // v0.8 roster
+      {   // v1.0: SDK version + base model/fw for the pill (reply fun name not known yet: accept any frame naming SdkVersion)
+        const f = String(m?.fun ?? ''), d = m?.data, fnm = String(d?.funName ?? '');
+        const val = x => (x == null ? '' : typeof x === 'object' ? (x.value ?? x.version ?? x.sdkVersion ?? JSON.stringify(x)) : x);
+        if (/sdkversion/i.test(f + ' ' + fnm)) {   // value / version / whole data; skip a bare {code, funName} ack
+          const rest = d && typeof d === 'object' ? Object.keys(d).filter(k => k !== 'code' && k !== 'funName') : [];
+          if (d != null && (typeof d !== 'object' || rest.length)) this.sdk = String(val(d)).slice(0, 40);
+        }
+        if (f === 'fEvtBsModel' && d?.value != null) this.model = String(d.value);
+        if (f === 'sEvtBsConnectState' && d) { if (d.modelName ?? d.baseModel) this.model = String(d.modelName ?? d.baseModel); if (d.version) this.fw = String(d.version); }
+      }
+      if (m?.fun === 'sEvtStateCode') {   // v1.0: real base (217 fw 0.1.18) = data.code (STRING) + data.funName; old guide shape data.stateCode kept as fallback
+        const c = m.data?.code ?? m.data?.stateCode;
+        const n = (c === undefined || c === null || String(c).trim() === '') ? NaN : Number(c);
+        this.onReply && this.onReply(String(m.data?.funName ?? ''), n, String(raw).slice(0, 300));
       }
       if (!/^fEvt/.test(String(m?.fun ?? '')) || m.data == null || typeof m.data !== 'object') return [];
       const list = Array.isArray(m.data) ? m.data : [m.data];
@@ -5720,20 +5731,20 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   const url = qs.get('wsurl') || ADAPTER.url;
   const pill = document.createElement('div');
   pill.id = 'hbp-bridge-pill';
-  pill.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;padding:6px 12px;border-radius:14px;' +
+  pill.style.cssText = 'position:fixed;left:12px;bottom:2px;z-index:60;padding:3px 10px;border-radius:12px;' +
     'font:700 13px/1.3 system-ui,"PingFang SC",sans-serif;color:#fff;background:#8a2b2b;box-shadow:0 4px 12px rgba(0,0,0,.25);' +
-    'display:flex;align-items:center;gap:8px';
-  const VERSION = 'v0.7 · 198f1ad+1';
+    'display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;max-width:calc(100vw - 150px);box-sizing:border-box';   // v0.9: one line, hugs the bottom edge; roster sits bottom-right
+  const VERSION = 'v1.0 · 198f1ad+4';
   const BS_FALLBACK = qs.get('bs') || '2026070019';   // Pro base sn, used if no baseSn 2 s after open
   const pillText = document.createElement('span');
   const panel = document.createElement('details');
-  panel.innerHTML = '<summary style="cursor:pointer">rx 10</summary><pre style="margin:4px 0 0;max-width:70vw;max-height:40vh;overflow:auto;' +
-    'font:11px/1.3 ui-monospace,monospace;white-space:pre-wrap;background:rgba(0,0,0,.35);padding:4px;border-radius:6px"></pre>';
+  panel.innerHTML = '<summary style="cursor:pointer">rx</summary><pre style="position:absolute;left:0;bottom:calc(100% + 6px);margin:0;width:min(720px,calc(100vw - 24px));box-sizing:border-box;max-height:50vh;overflow:auto;color:#fff;' +
+    'font:11px/1.3 ui-monospace,monospace;white-space:pre-wrap;background:rgba(10,20,30,.92);padding:6px;border-radius:8px"></pre>';
+  pillText.style.cssText = 'overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto';
   const panelPre = panel.querySelector('pre');
   const pairBtn = document.createElement('button');
   pairBtn.type = 'button';
-  pairBtn.style.cssText = 'border:0;border-radius:10px;padding:3px 10px;background:#fff;color:#12303f;font:inherit;cursor:pointer';
-  pill.style.flexWrap = 'wrap';
+  pairBtn.style.cssText = 'border:0;border-radius:10px;padding:1px 8px;background:#fff;color:#12303f;font:inherit;cursor:pointer';
   const startBtn = document.createElement('button');
   startBtn.type = 'button';
   startBtn.style.cssText = 'border:0;border-radius:10px;padding:6px 16px;background:#ffd23f;color:#12303f;font:inherit;font-weight:700;font-size:1.15em;cursor:pointer';
@@ -5765,24 +5776,28 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   let state = 'connecting', last = '', count = 0, ws = null, retry = 3000, current = null;
   function paint() {
     const zh = document.documentElement.lang === 'zh';
-    const word = state === 'open' ? (zh ? '答题器已连接' : 'Пульты подключены')
-      : state === 'connecting' ? (zh ? '正在连接答题器…' : 'Подключение…') : (zh ? '答题器未连接' : 'Пульты не подключены');
+    const word = state === 'open' ? (zh ? '已连接' : 'подкл.')
+      : state === 'connecting' ? (zh ? '连接中…' : 'подкл…') : (zh ? '未连接' : 'нет связи');
     pill.style.background = state === 'open' ? '#1d6a35' : state === 'connecting' ? '#8a6a00' : '#8a2b2b';
-    pillText.textContent = `● ${word}${last ? ` · ${zh ? '最近' : 'посл.'} ${last}` : ''}${count ? ` · ${count}` : ''}` +
-      (pairing ? ` · ${zh ? '已配对' : 'сопряжено'} ${paired.size}` : '') +
-      ` · ${VERSION}` + ` · bs ${ADAPTER.baseSn ? ADAPTER.baseSn + (ADAPTER.bsGuess ? ' ?' : '') : '?'}` +
-      ` · session ${ADAPTER.ack === undefined ? '-' : (ADAPTER.awaitAck ? 'sent' : 'ack ' + ADAPTER.ack)}` +
-      ` · tx ${lastTx || '-'} · rx ${ADAPTER.lastFun || '-'}${lastKey ? ' ' + lastKey : ''}`;
-    panelPre.textContent = (ADAPTER.frames || []).join('\n');
+    const sess = ADAPTER.awaitAck ? 'startQAChoice …' : (replyText || '-');
+    const open = questionOpen ? (zh ? ' · 基站已开题 · 等按键' : ' · вопрос открыт · ждём нажатий') : '';
+    const dev = `SDK ${ADAPTER.sdk || '?'} · base ${ADAPTER.model || '?'} · fw ${ADAPTER.fw || '?'}`;
+    pillText.textContent = `● ${word} · ${VERSION} · ${dev}${open} · ${sess}${count ? ` · ${count}` : ''}` +
+      (pairing ? ` · ${zh ? '已配对' : 'сопряжено'} ${paired.size}` : '');
+    panelPre.textContent = `${dev}\nbs ${ADAPTER.baseSn ? ADAPTER.baseSn + (ADAPTER.bsGuess ? ' ?' : '') : '?'} · session ${sess}${last ? ` · ${zh ? '最近' : 'посл.'} ${last}` : ''}\n` +
+      `ack raw: ${ADAPTER.ackRaw || '-'}\n` +
+      `tx ${lastTx || '-'} · rx ${ADAPTER.lastFun || '-'}${lastKey ? ' ' + lastKey : ''}\n` +
+      `--- rx ${(ADAPTER.frames || []).length} ---\n` + (ADAPTER.frames || []).join('\n');
     pairBtn.textContent = pairing ? (zh ? '完成配对' : 'Готово') : (zh ? '配对' : 'Сопряжение');
     pairBtn.disabled = state !== 'open' || !ADAPTER.baseSn;
     startBtn.textContent = zh ? '开始答题' : 'Начать ответы';
     startBtn.disabled = state !== 'open';
     pill.title = url;
   }
-  let startTimer = 0, sessionOpen = false, retried = false;
+  let startTimer = 0, sessionOpen = false, retried = false, replyText = '', questionOpen = false, awaitStop = false, restopped = false;
   function stopSession() { if (sessionOpen) { send(ADAPTER.stop()); sessionOpen = false; } }
   function sendStart() {
+    startTimer = 0;
     if (!current || pairing) return;
     send(ADAPTER.start(current)); sessionOpen = true;
   }
@@ -5790,7 +5805,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     clearTimeout(startTimer);
     if (!current || !ADAPTER.baseSn || pairing) return;
     stopPairIfStarted(); send(ADAPTER.stop()); sessionOpen = false;   // v0.7: as t3863: stopKpVote, startQAChoice 500 ms later
-    retried = false;
+    retried = false; restopped = false;
     startTimer = setTimeout(sendStart, 500);
   }
   function stopPairIfStarted() { if (pairStarted) { send(ADAPTER.pairStop()); pairStarted = false; } }   // no scan is ever started by the page
@@ -5801,31 +5816,46 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     clearTimeout(startTimer); pairing = false;
     stopPairIfStarted(); send(ADAPTER.stop()); sessionOpen = false;
     if (!current) current = { source: 'manual', id: 'manual', qtype: 'single', keys: ['A', 'B', 'C', 'D'] };
-    retried = false;
+    retried = false; restopped = false;
     startTimer = setTimeout(sendStart, 500);
     paint();
   });
-  ADAPTER.onState = code => {
-    if (code === 30001 && !retried && current && !pairing) {   // base still in a quiz: stop once, start again
-      retried = true; clearTimeout(startTimer);
-      send(ADAPTER.stop()); sessionOpen = false;
-      startTimer = setTimeout(sendStart, 500);
-      return;
+  ADAPTER.onReply = (fn, n, raw) => {   // v1.0: every sEvtStateCode
+    const ok = n === 0;
+    replyText = `${fn || '?'} ${ok ? '✓' : '✗' + (Number.isFinite(n) ? n : '?')}`;
+    const isStart = fn === 'startQAChoice' || (!fn && ADAPTER.awaitAck);
+    if (isStart) { ADAPTER.awaitAck = false; ADAPTER.ackRaw = raw; ADAPTER.ack = Number.isFinite(n) ? n : 'no code'; questionOpen = ok; }
+    else if (awaitStop) {   // first reply after our stopKpVote: another funName (e.g. stopGetKpOnline) = base was busy -> stopKpVote once more before the start
+      awaitStop = false;
+      if (fn && fn !== 'stopKpVote' && !restopped && startTimer && current && !pairing) {
+        restopped = true; clearTimeout(startTimer);
+        send(ADAPTER.stop()); awaitStop = true;
+        startTimer = setTimeout(sendStart, 500);
+      }
     }
-    last = `err ${code}`; paint();
+    if (Number.isFinite(n) && n !== 0) {
+      console.warn('hbp-bridge state', fn, n);
+      if (n === 30001 && isStart && !retried && current && !pairing) {   // base still in a quiz: stop once, start again
+        retried = true; clearTimeout(startTimer);
+        send(ADAPTER.stop()); sessionOpen = false;
+        startTimer = setTimeout(sendStart, 500);
+      } else last = `err ${fn} ${n}`;
+    }
+    paint();
   };
   function send(msg) {
     if (msg == null || !ws || ws.readyState !== 1) return;
     const text = typeof msg === 'string' ? msg : JSON.stringify(msg);
     lastTx = msg?.fun || 'raw';
-    if (msg?.fun === 'startQAChoice') { ADAPTER.awaitAck = true; ADAPTER.ack = ADAPTER.ack ?? null; }
+    if (msg?.fun === 'startQAChoice') { ADAPTER.awaitAck = true; ADAPTER.ack = ADAPTER.ack ?? null; questionOpen = false; }
+    if (msg?.fun === 'stopKpVote') { awaitStop = true; questionOpen = false; }
     console.info('hbp-bridge tx', text);
     try { ws.send(text); } catch (e) { console.warn('hbp-bridge send', e); }
   }
   function connect() {
     state = 'connecting'; paint();
     try { ws = new WebSocket(url); } catch (e) { console.warn('hbp-bridge url', e); state = 'closed'; paint(); return; }
-    ws.onopen = () => { state = 'open'; paint(); ADAPTER.baseSn = ''; ADAPTER.bsGuess = false; sessionOpen = false; send(ADAPTER.hello()); send(ADAPTER.heartbeat());
+    ws.onopen = () => { state = 'open'; paint(); ADAPTER.baseSn = ''; ADAPTER.bsGuess = false; sessionOpen = false; send(ADAPTER.hello()); send(ADAPTER.heartbeat()); send(ADAPTER.sdk());   // v1.0: once per connection
       const me = ws; setTimeout(() => { if (ws === me && ws.readyState === 1 && !ADAPTER.baseSn) { ADAPTER.baseSn = BS_FALLBACK; ADAPTER.bsGuess = true; ADAPTER.onBase(); } }, 2000); };
     ws.onmessage = ev => {
       let items = [];
@@ -5834,6 +5864,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
         const k = String(key).trim().toUpperCase();
         last = `${deviceId}:${k}`; lastKey = `${deviceId} ${k}`; count++;
         window.dispatchEvent(new CustomEvent('hbp-bridge-key', { detail: { deviceId: String(deviceId).trim(), key: k } }));
+        roster.vote(deviceId, k);
       }
       paint();
     };
@@ -5846,11 +5877,58 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
     if (d.action === 'send') {
       const keys = d.keys || (d.options || []).map(o => o.letter);
       current = { source: d.source || 'lesson', id: d.questionId, qtype: d.qtype || (keys.length === 2 ? 'truefalse' : 'single'), keys };
+      roster.newCard();
       startCurrent();
     } else if (d.action === 'collect' && current) {
       clearTimeout(startTimer); stopSession(); current = null;
     }
   });
+  // ===== v0.8 roster: every keypad seen (online msgs + votes), editable name/seat in localStorage, lights up when it voted on the current card =====
+  const roster = (() => {
+    const KEY = 'hbp-clicker-roster-v1';
+    let names = {}; try { names = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { names = {}; }
+    const seen = new Map();   // keySn -> last key on the current card ('' = not voted)
+    try { for (const sn of Object.keys(names)) seen.set(sn, ''); } catch {}
+    const box = document.createElement('details');
+    box.id = 'hbp-roster'; box.open = false;   // v0.9: starts collapsed, bottom-right above the pill zone
+    box.style.cssText = 'position:fixed;right:12px;bottom:2px;z-index:60;max-width:min(300px,46vw);max-height:min(34vh,260px);overflow:auto;padding:4px 10px;box-sizing:border-box;' +
+      'border-radius:12px;background:rgba(18,48,63,.88);color:#fff;font:13px/1.3 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)';
+    const sum = document.createElement('summary'); sum.style.cssText = 'cursor:pointer;font-weight:700';
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:6px';
+    box.append(sum, grid); document.body.append(box);
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(names)); } catch {} }
+    function render() {
+      const zh = document.documentElement.lang === 'zh';
+      const all = [...seen.keys()].sort((a, b) => String(names[a] || a).localeCompare(String(names[b] || b), 'zh', { numeric: true }));
+      const voted = all.filter(sn => seen.get(sn)).length;
+      sum.textContent = `${zh ? '答题器' : 'Пульты'} ${voted}/${all.length}`;
+      grid.replaceChildren(...all.map(sn => {
+        const k = seen.get(sn), b = document.createElement('button');
+        b.type = 'button'; b.dataset.sn = sn; b.className = 'hbp-seat' + (k ? ' voted' : '');
+        b.title = `${sn} · ${zh ? '点击改名' : 'нажмите, чтобы назвать'}`;
+        b.style.cssText = 'border:0;border-radius:8px;padding:5px 4px;font:inherit;cursor:pointer;text-align:center;' +
+          (k ? 'background:#ffd23f;color:#12303f;font-weight:700' : 'background:rgba(255,255,255,.14);color:#fff');
+        b.textContent = (names[sn] || sn.slice(-4)) + (k ? ' ✔' : '');
+        b.addEventListener('click', () => {
+          const v = window.prompt(`${zh ? '名字/座位' : 'Имя/место'} · ${sn}`, names[sn] || '');
+          if (v === null) return;
+          const t = v.trim().slice(0, 24);
+          if (t) names[sn] = t; else delete names[sn];
+          save(); render();
+        });
+        return b;
+      }));
+    }
+    function add(sn) { sn = String(sn ?? '').trim(); if (!sn || sn === '0' || sn === '65535') return; if (!seen.has(sn)) { seen.set(sn, ''); render(); } }
+    function vote(sn, key) { sn = String(sn).trim(); seen.set(sn, key || '✔'); render(); }
+    function newCard() { for (const sn of seen.keys()) seen.set(sn, ''); render(); }
+    function online(data) { const list = Array.isArray(data) ? data : (Array.isArray(data?.list) ? data.list : [data]); for (const x of list) add(x?.keySn ?? x?.sn ?? (typeof x === 'string' || typeof x === 'number' ? x : '')); }
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    render();
+    return { add, vote, newCard, online };
+  })();
+  ADAPTER.onOnline = data => roster.online(data);
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   connect();
 })();
