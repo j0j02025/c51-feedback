@@ -5689,7 +5689,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
       const data = q.qtype === 'multi'
         ? { keySns: [], count: 1, options: n, optionalN: n, mode, lessMode: 0, allowModify: 1, tip: '可多选' }
         : { keySns: [], count: 1, options: n, optionalN: 1, mode, lessMode: 0, allowModify: 1, tip: '请选择' };
-      return { fun: 'startQAChoice', dataTag: 'q_' + (q.id || 'x'), baseSn: this.baseSn, data };
+      return { fun: 'startQAChoice', dataTag: '1', baseSn: this.baseSn, data };
     },
     // raw frame -> [{ deviceId, key }]; also learns baseSn and reports state codes
     parse(raw) {
@@ -5723,7 +5723,7 @@ body[data-perf='true'] #petPicker { backdrop-filter: none; }
   pill.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;padding:6px 12px;border-radius:14px;' +
     'font:700 13px/1.3 system-ui,"PingFang SC",sans-serif;color:#fff;background:#8a2b2b;box-shadow:0 4px 12px rgba(0,0,0,.25);' +
     'display:flex;align-items:center;gap:8px';
-  const VERSION = 'v0.6.2 · 默认中文';
+  const VERSION = 'v0.6.3 · dataTag=1';
   const BS_FALLBACK = qs.get('bs') || '2026070019';   // Pro base sn, used if no baseSn 2 s after open
   const pillText = document.createElement('span');
   const panel = document.createElement('details');
