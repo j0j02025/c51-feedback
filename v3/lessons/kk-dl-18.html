@@ -266,8 +266,24 @@ function docIcon(x,y,w,col='#ffffff',band='#5a8fd8'){const h=w*1.25;Rp(x,y,w,h,3
 function picIcon(x,y,w){const h=w*.8;Rp(x,y,w,h,3,'#e6f2ff','#7a8fb0',1.5);ctx.fillStyle='#5fae73';ctx.beginPath();ctx.moveTo(x+2,y+h-2);ctx.lineTo(x+w*.4,y+h*.4);ctx.lineTo(x+w*.7,y+h*.7);ctx.lineTo(x+w*.85,y+h*.55);ctx.lineTo(x+w-2,y+h-2);ctx.fill()}
 function vidIcon(x,y,w){const h=w*.8;Rp(x,y,w,h,3,'#3b4458','#22293a',1.5);ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(x+w*.4,y+h*.3);ctx.lineTo(x+w*.68,y+h*.5);ctx.lineTo(x+w*.4,y+h*.7);ctx.closePath();ctx.fill()}
 function audIcon(x,y,w){const h=w*1.1;Rp(x,y,w,h,3,'#f3e8ff','#8a6fb0',1.5);ctx.fillStyle=C.wave;ctx.beginPath();ctx.arc(x+w*.38,y+h*.7,w*.14,0,TAU);ctx.fill();line(x+w*.5,y+h*.7,x+w*.5,y+h*.25,C.wave,2);line(x+w*.5,y+h*.25,x+w*.75,y+h*.33,C.wave,2)}
-function slideIcon(x,y,w){const h=w*1.1;Rp(x,y,w,h,3,'#fbe3db',C.ppt,1.5);Rp(x+w*.18,y+h*.3,w*.64,h*.4,2,'#ffffff',C.ppt,1)}
-function fileIcon(k,x,y){if(k==='f')folderIcon(x,y+4,26);else if(k==='p')picIcon(x,y+5,26);else if(k==='v')vidIcon(x,y+5,26);else if(k==='a')audIcon(x+3,y+1,20);else if(k==='s')slideIcon(x+3,y+1,20);else docIcon(x+4,y,19,'#ffffff',k==='t'?'#8a93a5':'#5a8fd8')}
+// ccc-3970 #219: presentation file = white page with a folded corner, orange-red band with "PPTX" (stroked letters), a slide with a small chart
+function glyph(ch,x,y,s,col,lw){ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+ if(ch==='P'){ctx.moveTo(x,y+s);ctx.lineTo(x,y);ctx.lineTo(x+s*.42,y);ctx.arc(x+s*.42,y+s*.27,s*.27,-Math.PI/2,Math.PI/2);ctx.lineTo(x,y+s*.54)}
+ else if(ch==='T'){ctx.moveTo(x,y);ctx.lineTo(x+s*.66,y);ctx.moveTo(x+s*.33,y);ctx.lineTo(x+s*.33,y+s)}
+ else if(ch==='X'){ctx.moveTo(x,y);ctx.lineTo(x+s*.62,y+s);ctx.moveTo(x+s*.62,y);ctx.lineTo(x,y+s)}
+ ctx.stroke()}
+function slideIcon(x,y,w){const h=w*1.3,f=w*.3,P='#d9542b';
+ ctx.save();ctx.beginPath();ctx.moveTo(x+1,y);ctx.lineTo(x+w-f,y);ctx.lineTo(x+w,y+f);ctx.lineTo(x+w,y+h-1);ctx.quadraticCurveTo(x+w,y+h,x+w-1,y+h);ctx.lineTo(x+1,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-1);ctx.lineTo(x,y+1);ctx.closePath();
+ ctx.fillStyle='#ffffff';ctx.fill();ctx.strokeStyle='#a9b1bf';ctx.lineWidth=1.2;ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x+w-f,y);ctx.lineTo(x+w-f,y+f);ctx.lineTo(x+w,y+f);ctx.closePath();ctx.fillStyle='#e4e8ee';ctx.fill();ctx.stroke();
+ // the slide with a little bar chart
+ const sx=x+w*.14,sy=y+h*.24,sw=w*.6,sh=h*.32;ctx.fillStyle='#fde7dd';ctx.fillRect(sx,sy,sw,sh);ctx.strokeStyle=P;ctx.lineWidth=1;ctx.strokeRect(sx,sy,sw,sh);
+ ctx.fillStyle=P;[.45,.75,.3].forEach((v,i)=>{const bw=sw*.16;ctx.fillRect(sx+sw*(.16+i*.26),sy+sh*(.9-v*.8),bw,sh*v*.8)});
+ // the orange-red band with "PPTX"
+ const by=y+h*.64,bh=h*.3;ctx.fillStyle=P;ctx.fillRect(x+1,by,w-2,bh);
+ const s=bh*.52,gx=x+w*.5-s*1.5,gy=by+(bh-s)/2,lw=Math.max(.8,s*.16);[['P',0],['P',.8],['T',1.58],['X',2.38]].forEach(([c,o])=>glyph(c,gx+o*s,gy,s,'#ffffff',lw));
+ ctx.restore()}
+function fileIcon(k,x,y){if(k==='f')folderIcon(x,y+4,26);else if(k==='p')picIcon(x,y+5,26);else if(k==='v')vidIcon(x,y+5,26);else if(k==='a')audIcon(x+3,y+1,20);else if(k==='s')slideIcon(x+2,y-1,22);else docIcon(x+4,y,19,'#ffffff',k==='t'?'#8a93a5':'#5a8fd8')}
 // ---------- material thumbnails (bitmaps from W2 v1: photo, diagram, blur; the sound wave and the kobyz drawn in code) ----------
 function waveArt(x,y,w,h,tt=0,live=false){Rp(x,y,w,h,4,'#f6effc',null);const n=22,bw=w/(n*1.6);ctx.fillStyle=C.wave;
  for(let i=0;i<n;i++){const a=.25+.7*Math.abs(Math.sin(i*1.7+.4)*Math.cos(i*.53))*(live?(.75+.25*Math.sin(tt*9+i)):1),bh=h*.8*a;Rp(x+w*.08+i*bw*1.6*.92,y+h/2-bh/2,bw,bh,bw/2,C.wave)}}
@@ -351,7 +367,7 @@ function explorer(tt){
   const nm=r[0]===PROJ?typed(PROJ,A.proj,tt,20):r[0];
   const nw=T(nm,300,ry+RH/2,20,C.txt,'left',700);
   if(r[2]&&!pane)T(r[2],rx1-14,ry+RH/2,20,wide?C.ink:C.grey,'right',wide?700:400);
-  if(out){const k=eo(K(A.need+.3,.35,tt));line(296,ry+RH/2,296+(nw+8)*k,ry+RH/2,C.red,2.5)}
+  // ccc-3970 #218: no strike line (a real screen cannot draw one); the dimmed row (alpha .45 above) is the "not chosen" mark
   // sentence 4: the names alone do not tell the content: a "?" bubble beside each found picture
   if(tt>=A.name-.2&&tt<A.prev-.2&&(r[1]==='p')){const k=back(K(A.name-.2+i*.12,.35,tt));ctx.save();ctx.translate(320+nw,ry+RH/2);ctx.scale(Math.min(1,k),Math.min(1,k));Rp(-14,-13,28,26,13,C.goldS,C.gold,1.8);T('?',0,1,20,C.inkD,'center',900);ctx.restore()}
   // sentence 7: the type is shown at the end of the name (three rows in turn)
@@ -375,18 +391,31 @@ function explorer(tt){
  if(fq(tt)==='*.pptx'&&rows.length)sweep(250,ROW0+2,rx1-250,rows.length*RH-4,A.ppt8+.6,CUE(9),tt,1.0);
  if(inP(tt,P2)&&fq(tt)==='*.pptx')sweep(250,ROW0+2,rx1-250,2*RH-4,A.pptx15+.4,CUE(16),tt,1.0);
  if(tt>=A.area8-.1&&tt<CUE(9))gold(120,60,510,28,A.area8-.1,tt,A.ppt8+.2,6);
- if(tt>=A.ppt8-.1&&tt<CUE(9)&&fq(tt)==='*.pptx')rows.forEach((r,i)=>{const b=1+.35*Math.max(pulse(A.ppt8-.1+i*.3,.9,tt),tt>A.ppt8+.8?Math.max(0,Math.sin((tt-A.ppt8)*4+i*1.6)):0);if(b>1){ctx.save();ctx.translate(272,ROW0+i*RH+RH/2);ctx.scale(b,b);slideIcon(-10,-11,20);ctx.restore()}});
+ if(tt>=A.ppt8-.1&&tt<CUE(9)&&fq(tt)==='*.pptx')rows.forEach((r,i)=>{const b=1+.35*Math.max(pulse(A.ppt8-.1+i*.3,.9,tt),tt>A.ppt8+.8?Math.max(0,Math.sin((tt-A.ppt8)*4+i*1.6)):0);if(b>1){ctx.save();ctx.translate(272,ROW0+i*RH+RH/2);ctx.scale(b,b);slideIcon(-11,-15,22);ctx.restore()}});
  // the found set breathes gold once when a search lands
  for(const t0 of[A.dom+.75,A.pat+.45,A.ans+1.0]){if(tt>=t0&&tt<t0+1.1&&rows.length)gold(250,ROW0+2,rx1-250,rows.length*RH-4,t0,tt,t0+1.1,6)}
- if(l==='docs'&&tt<A.where){const pk=[[A.photo,0,'photo'],[A.diag,0,'diagram'],[A.snd,1,'wave']];pk.forEach(([t0,ri,kind],j)=>{const k=back(K(t0,.45,tt))*(1-K(A.where-.4,.4,tt));if(k<=0)return;
-  const bx=660+j*112,by=rowC(ri)+Math.sin(tt*3.2+j*2)*8;ctx.save();ctx.globalAlpha*=Math.min(1,k);line(470,rowC(ri),bx-48,by,C.gold,2);ctx.translate(bx,by);ctx.rotate(Math.sin(tt*2.4+j)*.08);ctx.scale(Math.min(1,k),Math.min(1,k));
-  Rp(-46,-34,92,68,6,'#ffffff',C.gold,2);photo(kind,-40,-28,80,56,tt);ctx.restore()})}
  if(pane)previewPane(tt);
  if(inP(tt,P2)&&tt>=A.pptx15+.3&&tt<CUE(16)){const dx=Math.sin((tt-A.pptx15)*5)*14,k=eo(K(A.pptx15+.3,.3,tt));ctx.save();ctx.globalAlpha*=k;line(616+dx,160,560+dx,ROW0+RH,C.gold,4);ctx.fillStyle=C.gold;ctx.beginPath();ctx.moveTo(552+dx,ROW0+RH-6);ctx.lineTo(572+dx,ROW0+RH-2);ctx.lineTo(560+dx,ROW0+RH+12);ctx.closePath();ctx.fill();ctx.restore()}
  if(tt>=QZ[0]&&tt<QZ[1]){const L0=LAYER;LAYER=2;quizCard(tt);LAYER=L0}
  // sentence 20: the three chosen files travel into the project folder (they come from the tray, see FLY)
  if(tt>=A.coll+1.6){const tgt=idxOf(tt,PROJ);if(tgt>=0){const b=back(K(A.coll+1.6,.35,tt));ctx.save();ctx.translate(560,rowC(tgt));ctx.scale(b,b);Rp(-16,-12,32,24,12,C.goldF,C.gold,1.5);T('3',0,0,20,C.inkD,'center',900);ctx.restore()}}
 }
+// ---------- ccc-3970 #215/#216: the three needed materials as a strip at the top of the screen (no lines across the list);
+// each card opens on the word that names it in the voice now playing (kk / en / zh anchors through TMAP) ----------
+// Word starts in each voice (seconds of that voice), measured with faster-whisper medium word timestamps on the embedded tracks
+// (ccc-3970): en "photo" 0.32 / "construction" 1.14 / "sound" 3.08; zh 照片 1.74 / 结构图 2.46 / 声音 3.12; kk keeps the lesson anchors
+// (A.photo / A.diag / A.snd = 1.94 / 2.70 / 4.08; ASR kk 1.70 / 2.88 / 3.94).
+const EXV={en:[0.32,1.14,3.08],zh:[1.74,2.46,3.12]};
+const EXB={x:40,y:24,w:920,h:84};
+function exAt(j){const lg=(window.__lang&&window.__lang.cur)||LG;if(lg===TLG||!EXV[lg])return[A.photo,A.diag,A.snd][j];return TMAP.a2s(EXV[lg][j])}
+function exOn(tt){const t0=exAt(0);return tt<t0-.05||tt>=A.where?0:eo(K(t0-.05,.2,tt))*(1-K(A.where-.4,.4,tt))}
+function examples(tt){const k=exOn(tt);ctx.save();ctx.globalAlpha*=k;R(EXB.x,EXB.y,EXB.w,EXB.h,10,C.card,C.gold,2);
+ for(let j=0;j<3;j++){const t0=exAt(j),a=back(K(t0,.4,tt));if(a<=0)continue;const cx=EXB.x+18+j*300,cy=EXB.y+8;
+  ctx.save();ctx.translate(cx+140,cy+34);ctx.scale(Math.min(1,a),Math.min(1,a));ctx.translate(-(cx+140),-(cy+34));ctx.globalAlpha*=Math.min(1,a);
+  R(cx,cy,280,68,8,'#ffffff','#c9d3e3',1.5);photo(KIND3[j],cx+8,cy+6,92,56,tt);T(WD(LAB3[j]),cx+114,cy+35,22,C.inkD,'left',700,HF);
+  const g=pulse(t0,.8,tt);if(g>0){ctx.save();ctx.globalAlpha*=g;Rp(cx-3,cy-3,286,74,10,null,C.goldF,4);ctx.restore()}
+  ctx.restore()}
+ ctx.restore()}
 // ---------- the preview pane (real Explorer: Alt+P) ----------
 function sweep(x,y,w,h,t0,t1,tt,per=1.1){if(tt<t0||tt>=t1)return;const u=((tt-t0)/per)%1,bw=Math.max(40,w*.3),bx=x-bw+(w+bw)*u;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
  const g=ctx.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,'rgba(243,201,79,0)');g.addColorStop(.5,'rgba(243,201,79,.55)');g.addColorStop(1,'rgba(243,201,79,0)');ctx.fillStyle=g;ctx.fillRect(bx,y,bw,h);ctx.restore()}
@@ -490,13 +519,18 @@ const FLY={
  c3:{t0:A.coll+.5,d:.8,from:()=>[SLOT[2].x+52,SLOT[2].y+36],to:()=>v2c(camAt(A.coll+1.0),330,rowC(0))}};
 const FKIND={photo:'photo',diagram:'diagram',wave:'wave',p1:'photo',p2:'diagram',p3:'wave',c1:'photo',c2:'diagram',c3:'wave'};
 function flyPos(f,tt){const k=eio(K(f.t0,f.d,tt)),a=f.from(),b=f.to();const lift=Math.sin(Math.PI*k)*110;return{x:lerp(a[0],b[0],k),y:lerp(a[1],b[1],k)-lift,k,rot:Math.sin(Math.PI*k)*.22}}
-function flightRects(tt){const out=[];for(const key in FLY){const f=FLY[key];if(tt<f.t0||tt>f.t0+f.d)continue;const p=flyPos(f,tt);out.push([p.x-70,p.y-55,p.x+70,p.y+55])}return out}
+// ccc-3970 #220: the filing ghosts (c1-c3) hide nothing under them
+function flightRects(tt){const out=[];for(const key in FLY){const f=FLY[key];if(key[0]==='c'||tt<f.t0||tt>f.t0+f.d)continue;const p=flyPos(f,tt);out.push([p.x-70,p.y-55,p.x+70,p.y+55])}return out}
 function drawFlights(tt){
  for(const key in FLY){const f=FLY[key];if(tt<f.t0||tt>f.t0+f.d)continue;const p=flyPos(f,tt);const sc=key[0]==='c'?1-.5*p.k:1;
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(sc,sc);
+  if(key[0]==='c'){ghost(FKIND[key]);ctx.restore();continue}
   Rp(-60,-42,128,96,8,'rgba(60,40,10,.18)');R(-64,-48,128,96,8,'#ffffff','#b9c0cc',2);photo(FKIND[key],-58,-42,116,84,tt);
   ctx.restore();
   for(let j=1;j<6;j++){const q=flyPos(f,tt-j*.05);ctx.save();ctx.globalAlpha=.5*(1-j/6);ctx.fillStyle=C.goldF;ctx.beginPath();ctx.arc(q.x,q.y,5-j*.6,0,TAU);ctx.fill();ctx.restore()}}}
+// ccc-3970 #220: a drag ghost like a real OS: a half-clear file icon (paths only), so the list and the tray under it stay drawn
+function ghost(kind){ctx.save();ctx.globalAlpha*=.82;Rp(-34,-30,68,60,8,'rgba(205,227,250,.55)','#5b8fd6',1.5);
+ if(kind==='wave')audIcon(-12,-15,24);else picIcon(-17,-14,34);ctx.restore()}
 function panel(x,y,w,h,r,fill,stroke,lw=2){ctx.save();ctx.shadowColor=C.shadow;ctx.shadowBlur=16;ctx.shadowOffsetX=4;ctx.shadowOffsetY=7;Rp(x,y,w,h,r,fill,null);ctx.restore();R(x,y,w,h,r,fill,stroke,lw)}
 function drawTray(tt){
  const k=eo(K(A.intro-.3,.6,tt));if(k<=0)return;ctx.save();ctx.globalAlpha*=k;
@@ -606,8 +640,10 @@ function renderScene(tt){
   CLIP=[SCR.x,SCR.y,SCR.x+SCR.w,SCR.y+SCR.h];screenT(cam);ctx.globalAlpha=on;
   for(const r of flightRects(tt))OCC.push([99,r]);
   if(tt>=QZ[0]&&tt<QZ[1]){const a=v2c(cam,250,100),b=v2c(cam,950,492);OCC.push([2,[a[0],a[1],b[0],b[1]]])}   // the quiz card hides the rows under it
+  if(exOn(tt)>0){const a=v2c(cam,EXB.x,EXB.y),b=v2c(cam,EXB.x+EXB.w,EXB.y+EXB.h);OCC.push([2,[a[0],a[1],b[0],b[1]]])}   // ccc-3970: the examples strip hides the window chrome under it
   LAYER=0;wallpaper(tt);
   LAYER=1;const k=openK(1.0,tt);if(k>0)scaled(k,500,260,()=>explorer(tt));
+  if(exOn(tt)>0){LAYER=2;examples(tt)}   // ccc-3970 #215/#216: the examples strip (own layer, shown even while the window opens)
   LAYER=7;taskbar(tt);
   ctx.setTransform(1,0,0,1,0,0);
   if(tt>=.8)drawCursor(tt,cam);
@@ -1104,6 +1140,19 @@ html.cv-compact #cvReplay svg{width:34px;height:34px}
 #cvBar button.cv-hint{box-shadow:0 0 0 2px ${C.accent};animation:cvHint 1.1s ease-in-out infinite}
 @keyframes cvHint{50%{box-shadow:0 0 0 4px ${C.accent}}}
 @media (prefers-reduced-motion:reduce){#cvBar button.cv-hint{animation:none}}
+/* ccc-053 (C89, JCC 261130): portrait window (html.cv-port, innerHeight > innerWidth, set by setPortrait below). The shell's title row (.top = title, sub,
+   timer badge) and the sound-hint pill leave the frame and stand in the column above it; the title and sub keep one line (ellipsis). A shell without the
+   caption switch (no fitCaption / html.cap-below) also gets its caption band under the frame. The frame keeps 16:9 and gives up the measured height of
+   what moved (--cvph). Landscape (and every 1280x720 / 1920x1080 window): nothing moves, the old layout. */
+html.cv-port .stage{flex-direction:column}
+html.cv-port.cv-port .card{width:min(100vw,calc((100vh - var(--cvh,0px) - var(--caph,0px) - var(--cvph,0px)) * 1.777777));height:min(calc(100vh - var(--cvh,0px) - var(--caph,0px) - var(--cvph,0px)),56.25vw)}
+html.cv-port:not(.cap-below) #cvBar{width:min(100vw,calc((100vh - var(--cvh,0px) - var(--caph,0px) - var(--cvph,0px)) * 1.777777))}
+html.cv-port .stage>.top{position:relative;left:auto;right:auto;top:auto;bottom:auto;flex:none;width:100vw;max-width:100vw;padding:0 3% 4px;gap:8px;align-items:flex-end;z-index:auto}
+html.cv-port .stage>.top>div:first-child{min-width:0;flex:1 1 auto}
+html.cv-port .stage>.top .title,html.cv-port .stage>.top .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;padding-bottom:.12em}
+html.cv-port .stage>.top .badge:empty{display:none}
+html.cv-port .stage>#soundHint{position:relative;left:auto;top:auto;bottom:auto;transform:none;flex:none;align-self:center;margin:0 0 4px;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+html.cv-port .stage>.bottom{position:relative;left:auto;right:auto;bottom:auto;top:auto;flex:none;width:100vw}
 `;document.head.appendChild(st);
 const CV_COMPACT_W=600,CV_TRACK_MIN=80;
 // < 600 px: compact (bar + language row + hint, as before). >= 600 px: cv-tight when the full-size bar would not fit = every item at its full width + a track
@@ -1143,7 +1192,28 @@ document.querySelector('.stage').appendChild(bar);
 const rp=document.createElement('button');rp.type='button';rp.id='cvReplay';rp.dataset.cvControls='replay';rp.dataset.cvCtl='replay';rp.hidden=true;rp.setAttribute('aria-label','重放');rp.title='重放';rp.innerHTML=svg('replay');
 document.querySelector('.card').appendChild(rp);
 document.documentElement.classList.add('cv-on');
-setCompact();addEventListener('resize',()=>{setCompact();requestAnimationFrame(setCompact)});   // rAF: after the shell / lang4 resize handlers moved the frame
+// ---- ccc-053 portrait: the title row / sound hint (/ an old shell's caption band) stand above (below) the frame instead of on it; see the CSS note ----
+const PCARD=document.querySelector('.card'),PSTG=document.querySelector('.stage');
+const PMOVE=[document.querySelector('.card>.top'),document.querySelector('#soundHint'),typeof fitCaption==='function'?null:document.querySelector('.card>.bottom')]
+ .filter(e=>e&&PCARD&&PCARD.contains(e)).map(e=>({e,p:e.parentNode,n:e.nextSibling}));
+let portKey='';
+function setPortrait(){
+ if(!PCARD||!PSTG)return;
+ const root=document.documentElement,on=innerHeight>innerWidth&&root.classList.contains('cv-on');
+ if(on!==root.classList.contains('cv-port')){
+  root.classList.toggle('cv-port',on);
+  if(on){for(const m of PMOVE){if(m.e.classList.contains('bottom'))PSTG.insertBefore(m.e,PCARD.nextSibling);else PSTG.insertBefore(m.e,PCARD)}}
+  else{for(const m of PMOVE.slice().reverse()){if(m.n&&m.n.parentNode===m.p)m.p.insertBefore(m.e,m.n);else m.p.appendChild(m.e)}root.style.removeProperty('--cvph')}
+ }
+ if(!on)return;
+ // reserve = what now stands in the column (hidden pill = 0); an old shell's caption keeps room for 2 lines so the frame does not jump per sentence
+ let h=0;for(const m of PMOVE){const r=m.e.getBoundingClientRect(),cs=getComputedStyle(m.e);if(cs.display==='none')continue;
+  h+=r.height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
+  if(m.e.classList.contains('bottom')){const c=m.e.querySelector('#caption')||m.e,lh=parseFloat(getComputedStyle(c).lineHeight)||parseFloat(getComputedStyle(c).fontSize)*1.2;h+=Math.max(0,2*lh+6-r.height)}}
+ const v=Math.ceil(h)+'px';if(root.style.getPropertyValue('--cvph')!==v)root.style.setProperty('--cvph',v);
+}
+function portTick(){const sh=document.querySelector('#soundHint'),k=[innerWidth,innerHeight,document.documentElement.className,sh&&sh.hidden,sh&&sh.textContent].join('|');if(k!==portKey){portKey=k;setPortrait()}}
+setCompact();setPortrait();addEventListener('resize',()=>{setCompact();setPortrait();requestAnimationFrame(()=>{setCompact();setPortrait()})});   // rAF: after the shell / lang4 resize handlers moved the frame
 const $=n=>bar.querySelector(`[data-cv-ctl="${n}"]`);
 // ---- 点控制条不触发外壳「点一下回开头带声重播」;静音中第一次点控制条只顺手开声 ----
 for(const el of[bar,rp]){
@@ -1222,11 +1292,12 @@ function paint(){
  }
  paintSpeed();
  paintAudio();   // after the label block: the collapse toggle may carry the sound hint (r2)
+ portTick();     // ccc-053: portrait column follows the hint (shown / hidden) and class changes (cap-below, cv-compact)
  requestAnimationFrame(paint);
 }
 paint();
 // 逐帧渲染(出 MP4)时整条拆掉,画面回到满幅
-const R0=window.render;window.render=s=>{if(document.documentElement.classList.contains('cv-on')){bar.remove();rp.remove();st.remove();document.documentElement.classList.remove('cv-on','cv-min','cv-compact','cv-tight')}return R0(s)};
+const R0=window.render;window.render=s=>{if(document.documentElement.classList.contains('cv-on')){document.documentElement.classList.remove('cv-on');setPortrait();bar.remove();rp.remove();st.remove();document.documentElement.classList.remove('cv-on','cv-min','cv-compact','cv-tight')}return R0(s)};
 // qa H21 读这里:档位、默认、当前真实倍速(= 媒体 playbackRate)
 window.__cvControls={segments:SEG.slice(),version:2,speed:{rates:CV_RATES.map(x=>({label:x.label,rate:x.rate})),authored:1,default:CV_RATE_DEFAULT,get rate(){return rate},set:setRate}};
 const S0=window.__state;if(typeof S0==='function')window.__state=()=>Object.assign(S0(),{rate});
