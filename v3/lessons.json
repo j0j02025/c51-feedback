@@ -177,10 +177,10 @@
         "kk": "Сабақ сөз формалары туралы: жалғаулары түспен белгіленген тақта жеткілікті."
       },
       "formatVoteId": "kk-lang-70",
-      "style": "羊毛毡(K 261129 试做)· 哈 / 英 / 中三轨 · R32 Gemini Leda 正式配音 · 速度 125 / 100 / 75 · 返修 r2:出题段完整问句与 A/B/C 全程在画面、s21 离格 -нен / 工具格 -мен 念对 · 复核 t3627(小毛病:揭晓时 B/C 淡到 45%,下轮改)· qa 哈 100 · ccc-049 32f11bc7",
+      "style": "羊毛毡(K 261129 试做)· 哈 / 英 / 中三轨 · R32 Gemini Leda 正式配音 · 速度 125 / 100 / 75 · 返修 r3 t3974(评论 #202) · 复审 t3979 PASS · qa 哈 100 · 英 100 · 中 100 · codex/t3974 9e60c694",
       "status": "待评审",
       "file": "lessons/kk-lang-70.html",
-      "thumb": "thumbs/kk-lang-70.jpg?c51-sha=e91eda989d3936557518d9458bd2d60175e9b05361b5dd9e2fc8af24acd334d2"
+      "thumb": "thumbs/kk-lang-70.jpg?c51-sha=18c751b31ea5260e85e545ecd374af910d0f48a8a1fc7bf1c8a9794053e8b915"
     },
     {
       "no": 18,
