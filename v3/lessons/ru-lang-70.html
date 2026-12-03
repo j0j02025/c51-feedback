@@ -445,7 +445,9 @@ function sQuiz(T){cloth();hemSeam(T);motes(T,8,470,520);
  const EY=462,ES=40;
  arrive(T,147.09,()=>{const w=wordCard('я',ORANGE,110,EY,ES,pulse(T,147.2,1.4));strip(LT({ru:'себя',en:'oneself',zh:'自己'}),110+w+14,EY,30)});
  arrive(T,149.446,()=>{const w=wordCard('ты',INDIGO,450,EY,ES,pulse(T,149.5,1.4));strip(LT({ru:'собеседник',en:'listener',zh:'对方'}),450+w+14,EY,30)});
- arrive(T,156.618,()=>{const w=onWord([['',null],['а',157.121]],810,EY,ES,T);strip(LT({ru:'3-е лицо',en:'3rd person',zh:'第三人称'}),810+wordW('он',ES)+ES*.1+endW('а',ES)+14,EY,30)});
+ // она as one whole word card from the first frame of the shot (comment 223-0); the W2 v1 swish (157.121)
+ // and pop (158.071) of this shot light the card up instead of swapping an ending tab
+ arrive(T,156.618,()=>{tablePronoun('она','а',810,EY,ES,Math.max(pulse(T,157.121,.95),pulse(T,158.071,1.4)));strip(LT({ru:'3-е лицо',en:'3rd person',zh:'第三人称'}),810+wordW('он',ES)+ES*.1+endW('а',ES)+14,EY,30)});
  if(T<REVEAL)idleNeedle(T,1010,410)}
 
 // ---------- s32-s37 · the subject: Солнце / Оно, then "ask yourself: about whom?" (158.78 - end) ----------

@@ -291,10 +291,10 @@
         "kk": "Сабақ есімдіктер мен жалғаулар туралы: жалғаулары түспен белгіленген тақта жеткілікті."
       },
       "formatVoteId": "ru-lang-70",
-      "style": "羊毛毡试做 · 俄 / 英 / 中三轨 · R32 Gemini Leda 正式配音 · 速度 125 / 100 / 75 · 返修 r4 t3975(评论 #223) · 复审 t3980 PASS · qa 俄 100 · 英 100 · 中 100 · codex/t3975 4f780067",
+      "style": "羊毛毡试做 · 俄 / 英 / 中三轨 · R32 Gemini Leda 正式配音 · 速度 125 / 100 / 75 · 返修 w2r1 ccc-1008(评论 #223) · 复审 t4042 PASS · qa 俄 100 · 英 100 · 中 100 · ccc/w2r1-ru-lang-70 fd6db183",
       "status": "待评审",
       "file": "lessons/ru-lang-70.html",
-      "thumb": "thumbs/ru-lang-70.jpg?c51-sha=90c8c74cebd6f2392645acc6e08038bde8452bb9ad34ef759c466fd276cfbd39"
+      "thumb": "thumbs/ru-lang-70.jpg?c51-sha=9df6131f6a69dc6ee8a0377a3080fbc1a472da935e66617799517d1824c75ac0"
     }
   ]
 }
