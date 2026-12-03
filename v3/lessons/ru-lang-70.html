@@ -285,13 +285,13 @@ function wordCard(s,fill,x,y,size,glow=0){const w=wordW(s,size),h=CH(size);glowU
  const light=fill===CARD;felt(x,y-h/2,w,h,fill,light?THREAD:'#fff3cf99',14);cardText(s,x+w/2,y+size*.04,size,light?STEMINK:'#fff8e6');return w}
 // forms = [[word, fill, at]] (at = null: from the start). The old word slides off, the new one drops in
 // and snaps (lands at at + 0.95 s, the W2 v1 "pop" moment).
-function swapCard(forms,x,y,size,T,glow=0){
+function swapCard(forms,x,y,size,T,glow=0,drawCard=wordCard){
  let j=0;for(let k=1;k<forms.length;k++)if(forms[k][2]!=null&&T>=forms[k][2])j=k;
  const [s,f,at]=forms[j];
  if(j>0&&T<at+.95){const [ps,pf]=forms[j-1],pOut=lin(T,at,at+.45),pIn=lin(T,at+.45,at+.95);NOBOX=true;
-  if(pOut<1)layer(1-pOut,()=>{g.save();g.translate(pOut*34,0);wordCard(ps,pf,x,y,size);g.restore()});NOBOX=false;
-  if(pIn>0){g.save();g.translate(0,-(1-backOut(pIn))*26);layer(Math.min(1,pIn*3),()=>wordCard(s,f,x,y,size,glow));g.restore()}}
- else wordCard(s,f,x,y,size,glow);
+  if(pOut<1)layer(1-pOut,()=>{g.save();g.translate(pOut*34,0);drawCard(ps,pf,x,y,size);g.restore()});NOBOX=false;
+  if(pIn>0){g.save();g.translate(0,-(1-backOut(pIn))*26);layer(Math.min(1,pIn*3),()=>drawCard(s,f,x,y,size,glow));g.restore()}}
+ else drawCard(s,f,x,y,size,glow);
  return wordW(s,size)}
 // the он stem (teal) + its ending tab (zero = grey dashed slot); ends = [[end, at]]
 function endW(e,size){return e?textWidth(e,size,'bold')+2*PADX(size)*.8:size*1.0}
@@ -308,6 +308,17 @@ function onWord(ends,x,y,size,T,glow=0){
   if(pIn>0){g.save();g.translate(0,-(1-backOut(pIn))*24);layer(Math.min(1,pIn*3),()=>endingCard(e,ex,y,size));g.restore()}}
  else endingCard(e,ex,y,size);
  return sw+gap+endW(e,size)}
+// Write each form as a single word; the suffix keeps its teaching colour.
+function tablePronoun(s,suffix,x,y,size,glow=0){
+ if(!suffix)return onWord([['',null]],x,y,size,0,glow);
+ const w=wordW(s,size),h=CH(size);
+ glowUnder(x,y-h/2,w,h,glow);
+ felt(x,y-h/2,w,h,CARD,THREAD,14);
+ const boundary=x+PADX(size)+textWidth('он',size,'bold');
+ const ink=g.createLinearGradient(boundary-1,0,boundary+1,0);
+ ink.addColorStop(0,TEAL);ink.addColorStop(1,ENDC[suffix]);
+ cardText(s,x+w/2,y+size*.04,size,ink);
+ return w}
 function chip(s,x,y,size,fill=QBLUE,ink='#fff8e6',thread='#fff3cf99'){const w=textWidth(s,size,'bold')+2*PADX(size),h=CH(size);felt(x,y-h/2,w,h,fill,thread,h/2);cardText(s,x+w/2,y+size*.04,size,ink);return w}
 function strip(s,x,y,size,glow=0,ink=STEMINK,max=1100){let sz=size;while(sz>14&&textWidth(s,sz,'')+2*PADX(sz)>max)sz-=1;
  const w=textWidth(s,sz,'')+2*PADX(sz),h=CH(sz);glowUnder(x,y-h/2,w,h,glow);felt(x,y-h/2,w,h,'#f7ecd2',THREAD,12);cardText(s,x+w/2,y+sz*.04,sz,ink,'');return w}
@@ -381,7 +392,7 @@ const LX=90,SGX=290,PLX=790,BX=935,RY=[150,230,310],CSZ=38;
 const ROWL=[[{ru:'1-е лицо',en:'1st person',zh:'第一人称'},70.31],[{ru:'2-е лицо',en:'2nd person',zh:'第二人称'},77.87],[{ru:'3-е лицо',en:'3rd person',zh:'第三人称'},83.5]];
 const ON_X=[SGX,SGX+130,SGX+260],ON_E=[['',84.529],['а',85.29],['о',86.26]];
 const GEN=[[{ru:'м. р.',en:'masc.',zh:'阳性'},113.32,'#e9e4d8',STEMINK],[{ru:'ж. р.',en:'fem.',zh:'阴性'},114.9,'#f7d9e9',MAG],[{ru:'ср. р.',en:'neut.',zh:'中性'},116.49,'#efe2cc',BROWN]];
-const BIG=[['',null],['а',85.29],['о',86.26],['и',87.01],['',113.32],['а',114.9],['о',116.49]];
+const BIG=[['',null],['а',85.29],['о',86.26],['и',87.01],['',113.32],['а',114.9],['о',116.49]].map(([e,t])=>['он'+e,e,t]);
 const ZW3=[[83.5,92.14,690,RY[2],1.12],[108.23,118.73,690,335,1.12]];
 function sTable(T){cloth();hemSeam(T);motes(T,8,470,520);
  const c=cam(T,ZW3);g.save();zoom(c.cx,c.cy,c.z);
@@ -394,10 +405,10 @@ function sTable(T){cloth();hemSeam(T);motes(T,8,470,520);
   arrive(T,71.874,()=>wordCard('мы',ORANGE,PLX,RY[0],CSZ,pulse(T,72,1.4)));
   arrive(T,78.978,()=>wordCard('ты',INDIGO,SGX,RY[1],CSZ,pulse(T,79,1.4)));
   arrive(T,79.366,()=>wordCard('вы',INDIGO,PLX,RY[1],CSZ,pulse(T,79.4,1.4)))});
- ON_E.forEach(([e,t0],i)=>arrive(T,t0,()=>onWord([[e,null]],ON_X[i],RY[2],CSZ,T,pulse(T,t0+.1,1.4))));
- arrive(T,87.01,()=>onWord([['и',null]],PLX,RY[2],CSZ,T,pulse(T,87.1,1.4)));
+ ON_E.forEach(([e,t0],i)=>arrive(T,t0,()=>tablePronoun('он'+e,e,ON_X[i],RY[2],CSZ,pulse(T,t0+.1,1.4))));
+ arrive(T,87.01,()=>tablePronoun('они','и',PLX,RY[2],CSZ,pulse(T,87.1,1.4)));
  // the big он on the right changes its ending: ∅ -> а -> о -> и, and again for gender
- arrive(T,84.529,()=>onWord(BIG,BX,200,48,T),.5,0,-40);
+ arrive(T,84.529,()=>swapCard(BIG,BX,200,48,T,0,tablePronoun),.5,0,-40);
  ring(T,97.11,103.84,SGX-14,RY[0]-36,ON_X[2]+128-SGX,RY[2]-RY[0]+72);
  ring(T,103.84,108.23,PLX-14,RY[0]-36,150,RY[2]-RY[0]+72);
  GEN.forEach(([l,t0,f,ink],i)=>arrive(T,t0,()=>{const s=LT(l),w=textWidth(s,22,'bold')+2*PADX(22);chip(s,ON_X[i]+52-w/2,368,22,f,ink,THREAD)},.5,0,-24));
