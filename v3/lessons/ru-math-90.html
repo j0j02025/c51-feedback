@@ -678,7 +678,19 @@ function problemCard(lang){
 }
 // Lines 14-19: full problem on the board; the three choices below the road. Zoom stays 1.
 function question(i,q,elapsed,lang){
-  txt(L.ask,72,124,fitSize(L.ask,1700,48),'left',CREAM);
+  const askSize=fitSize(L.ask,1700,48);
+  if(i===14){
+    // line 14 (the question is read): a soft gold glow breathes around the whole question line (2.3 s period, width only,
+    // so it never reaches the conditions panel below), then a gold underline draws under the "50" and pulses (1.6 s)
+    font(askSize);const aw=ctx.measureText(L.ask).width, w=Math.sin(2*Math.PI*elapsed/2.3), e=8+8*w;
+    box(72-16-e,124-askSize*.62-4,aw+32+2*e,askSize*1.24+8,16,rgba(GLD,smooth(elapsed/.4)*(.2+.1*w)));
+  }
+  txt(L.ask,72,124,askSize,'left',CREAM);
+  if(i===14){
+    font(askSize);const k=L.ask.indexOf('50'), ux=72+ctx.measureText(L.ask.slice(0,k)).width, uw=ctx.measureText('50').width;
+    const d=Math.min(1,.15+1.7*q), pulse=.65+.35*Math.sin(2*Math.PI*elapsed/1.6);
+    if(k>=0)cased(ux,124+askSize*.62,ux+uw*d,124+askSize*.62,rgba(GLD,pulse),6);
+  }
   conditions(lang,160,104,30,30,76);
   dataRow(284,54,32);
   txt(EQ,960,385,fitSize(EQ,1600,44),'center',CREAM);
@@ -686,17 +698,15 @@ function question(i,q,elapsed,lang){
     const active=i===15+index, correct=i===19&&index===1&&q>.29;
     const x=80+index*590+(active?30*(1-q):0), y=736+(active?8*(1-q):0);
     if(active)box(x-8,y-8,566,86,26,rgba(GLD,.55));
+    // line 19 (the answer is B): a soft gold glow breathes around B, then around the green B after the reveal
+    // (same box style as the active option; size breathes on 1.6 s, brightness on 2.3 s, so frames 1 s apart never match)
+    if(i===19&&index===1){const w=Math.sin(2*Math.PI*elapsed/1.6),v=Math.sin(2*Math.PI*elapsed/2.3),g=smooth(elapsed/.4)*(.45+.2*v),s=5+5*w;box(x-8-s,y-8-s,566+2*s,86+2*s,26+s,rgba(GLD,g))}
     pill(letter+'  '+name,x,y,550,70,36,correct?GRN:'neutral');
   });
   if(i===18){
     const n=Math.max(1,3-Math.floor(elapsed));
     box(620,830,680,70,22,rgba(CREAM,.16));box(660,884,Math.max(1,600*(1-q)),8,4,GLD);
     txt(L.think+'  '+n,960,858,40,'center',GLD);
-  }else{
-    // Dana's 50 piece comes to the question, then parks under B.
-    const x=i===19?mix(680,960,q):mix(380,1460,q), linked=i===19&&q>.29;
-    if(linked)cased(960,812,x,836,GRN,6);
-    pill('50',x-66,836,132,60,40,linked?GRN:'neutral');
   }
 }
 function solve(i,q,lang){
