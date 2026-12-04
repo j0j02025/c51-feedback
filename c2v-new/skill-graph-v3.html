@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>josh-code2video c2v-v0.6.3 · a55bc3cbd</title>
+<style>
+  :root { --make:#1f5fbf; --check:#216944; --people:#9b5517; --loop:#a72e21; --ink:#222; --muted:#505c69; --line:#d6dbe1; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fafafa; color:var(--ink); font:14px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  header,.legend,.wrap,footer { width:min(100%,1500px); margin-inline:auto; padding-inline:28px; }
+  header { padding-top:22px; }
+  h1 { font-size:23px; line-height:1.25; margin:0 0 8px; overflow-wrap:anywhere; }
+  h2 { font-size:16px; margin:0 0 8px; }
+  p { margin:0 0 8px; }
+  .sub { color:var(--muted); }
+  .legend { display:flex; gap:8px 18px; padding-top:8px; padding-bottom:14px; font-size:13px; flex-wrap:wrap; }
+  .legend span::before { content:""; display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; background:var(--swatch); }
+  .wrap { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:26px; align-items:start; }
+  .flow,.side { min-width:0; }
+  .side { position:sticky; top:12px; }
+  .flow button { appearance:none; display:block; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-left:7px solid var(--make); border-radius:9px; padding:8px 12px; cursor:pointer; font:inherit; color:inherit; overflow-wrap:anywhere; }
+  .flow button:hover,.flow button[aria-pressed="true"] { box-shadow:0 0 0 2px var(--accent,var(--make)); }
+  :focus-visible { outline:3px solid var(--make); outline-offset:3px; }
+  .node-title,.out,.check,.node-source { display:block; }
+  .node-title { font-size:16px; font-weight:700; margin-bottom:2px; }
+  .out { color:var(--muted); }
+  .check { color:var(--check); margin-top:2px; }
+  .node-source { color:var(--muted); font-size:12px; margin-top:4px; }
+  .flow .input { border-left-color:#8493a3; background:#f4f7f9; --accent:#8493a3; }
+  .flow .gate { border:1px dashed var(--people); border-left-width:7px; background:#fff7ef; --accent:var(--people); }
+  .gate .node-title { color:var(--people); }
+  .flow .loop { border:1px dashed var(--loop); border-left-width:7px; background:#fdf0ee; --accent:var(--loop); }
+  .loop .node-title { color:var(--loop); }
+  .arrow { color:var(--muted); text-align:center; font-size:12px; line-height:24px; }
+  .pair,.split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .split { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); }
+  .pass { color:var(--check); }
+  .return { color:var(--loop); }
+  .flow-end { text-align:center; margin:8px 0 0; font-size:13px; }
+  a { color:var(--make); text-underline-offset:3px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:9px; padding:13px 15px; margin-bottom:13px; }
+  .card:last-child { margin-bottom:0; }
+  .card p:last-child { margin-bottom:0; }
+  #detail { scroll-margin-top:12px; }
+  .refs { margin:6px 0 0; padding-left:21px; color:var(--muted); font-size:12.5px; }
+  .refs li { margin:2px 0; }
+  .evidence { display:block; color:var(--muted); margin-top:3px; font-size:12px; }
+  code { font:0.93em ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th,td { border:1px solid #e1e5ea; padding:6px 8px; text-align:left; vertical-align:top; }
+  thead th { background:#f3f5f8; }
+  tbody th { width:25%; color:var(--make); }
+  .voice-list { padding-left:19px; margin:0 0 8px; }
+  .voice-list li + li { margin-top:5px; }
+  details summary { cursor:pointer; font-weight:650; }
+  .ref-table { margin-top:8px; }
+  footer { color:var(--muted); font-size:12px; padding-top:14px; padding-bottom:22px; overflow-wrap:anywhere; }
+  @media (max-width:860px) {
+    header,.legend,.wrap,footer { padding-inline:16px; }
+    .wrap { grid-template-columns:minmax(0,1fr); }
+    .side { position:static; }
+  }
+  @media (max-width:440px) {
+    .pair,.split { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .flow button { transition:box-shadow .14s; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>josh-code2video c2v-v0.6.3 · a55bc3cbd</h1>
+  <p class="sub">从终版 KLP 到离线课件交付。点左边节点，右栏显示做法、核验和对应出处。</p>
+</header>
+<div class="legend" aria-label="图例">
+  <span style="--swatch:var(--make)">制作步骤</span>
+  <span style="--swatch:var(--check)">完成后核验</span>
+  <span style="--swatch:var(--people)">独立把关</span>
+  <span style="--swatch:var(--loop)">退回重做</span>
+</div>
+<main class="wrap">
+  <section class="flow" aria-label="C2V 制作流程">
+<button class="input" id="input" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">终版 KLP ＋ 课本页</strong>
+  <span class="out">当期真实课号与旁白，配对应课本卷册和页码。</span>
+  <span class="check">KLP 工作簿 SHA-256 与课本页写入开工卡。</span>
+  <span class="node-source"><code>references/flow.md</code> · Flow · 输入 · L16–17</span>
+</button><div class="arrow " aria-hidden="true">▼ </div><button class="step" id="s0" type="button" aria-pressed="true" aria-controls="detail">
+  <strong class="node-title">0 接单</strong>
+  <span class="out">klp.md、签过的 gate.json 条目；确定课型、风格和语轨。</span>
+  <span class="check">gate.py 退出 0，开工卡有 KLP SHA-256 和课本页。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 0 步 · L15</span>
+</button><div class="arrow " aria-hidden="true">▼ </div><button class="step" id="s1" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">1 教学设计</strong>
+  <span class="out">design.md，写开场钩子、一个教学对象、板书和推理步骤映射。</span>
+  <span class="check">每个 KLP 推理步骤都有板书行和可见变化。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 1 步 · L16</span>
+</button><div class="arrow " aria-hidden="true">▼ </div><button class="step" id="s2" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">2 逐句分镜</strong>
+  <span class="out">storyboard.md、beats.json，逐句写画面、板书、落词、动作、镜头、音效和关键帧。</span>
+  <span class="check">validate.py --kind beats --strict 打印 PASS，记录第二读者答复。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 2 步 · L17</span>
+</button><div class="arrow " aria-hidden="true">▼ </div><button class="gate" id="reader" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">第二读者 · 读分镜</strong>
+  <span class="out">另一位 agent 对照 KLP，看板书、动作落词、出题全景和红线。</span>
+  <span class="check">四项书面答复和评审角色记入 storyboard.md。</span>
+  <span class="node-source"><code>references/flow.md</code> · Flow · 从分镜到出图和配音 · L19–23</span>
+</button><div class="arrow " aria-hidden="true">▼ 3、4 并行</div><div class="pair"><button class="step" id="s3" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">3 出图</strong>
+  <span class="out">assets/、原图 assets/src/、prompts.md。</span>
+  <span class="check">清单齐图、模型与档位有记录；抠图四角全透明。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 3 步 · L18</span>
+</button><button class="step" id="s4" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">4 配音与逐词对齐</strong>
+  <span class="out">voice/lines.json、逐句 WAV、voice/takes.json、words.json。</span>
+  <span class="check">retake: 0；逐句响度达标；数字锚点全为 heard。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 4 步 · L19</span>
+</button></div><div class="arrow " aria-hidden="true">▼ 出图和配音齐后汇合</div><button class="step" id="s5" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">5 课件数据与构建</strong>
+  <span class="out">lesson.json、离线 index.html、narration-check.json。</span>
+  <span class="check">数据和构建报 PASS；成品旁白复听 differ: 0。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 5 步 · L20</span>
+</button><div class="arrow " aria-hidden="true">▼ </div><button class="step" id="s6" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">6 自审与交付验收</strong>
+  <span class="out">qa/&lt;run&gt;.json、loop.md，记录机检、四维、红线与证据。</span>
+  <span class="check">交付 SHA 跑一次 delivery；俄、哈交付轨 100，派单审阅轨至少 80。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 6 步 · L21</span>
+</button><div class="arrow " aria-hidden="true">▼ </div><button class="gate" id="reviewer" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">独立复审 · 看成品</strong>
+  <span class="out">另一条评审线复跑核验、看交付轨和出题停顿，给出 PASS 或 REVISE。</span>
+  <span class="check">复审 SHA 与交付 SHA 一致；结论和证据进 loop.md。</span>
+  <span class="node-source"><code>references/flow.md</code> · Flow · 独立复审分流 · L25–29</span>
+</button><div class="split"><div><div class="arrow return" aria-hidden="true">▼ REVISE</div><button class="loop" id="return" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">REVISE · 退回对应步骤</strong>
+  <span class="out">按问题回接单、教学设计／分镜、出图、配音或构建。</span>
+  <span class="check">重建，定点复查，最终 SHA 重跑第 6 步。</span>
+  <span class="node-source"><code>references/flow.md</code> · Flow · REVISE · L25–28</span>
+</button></div><div><div class="arrow pass" aria-hidden="true">▼ PASS</div><button class="step" id="s7" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">7 提交课件</strong>
+  <span class="out">课件目录推到派单指定的私有仓分支，附回执。</span>
+  <span class="check">git ls-remote 查到课件提交，回执七项齐全。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 7 步 · L22</span>
+</button></div></div><div class="split"><div></div><div><div class="arrow " aria-hidden="true">▼ </div><button class="gate" id="teachers" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">评审页 · 老师与本地审阅</strong>
+  <span class="out">老师和本地审阅人在评审页留意见；返修及签核后进入交付目录。</span>
+  <span class="check">返修前确认课件仍列在评审页，且尚未最终签核。</span>
+  <span class="node-source"><code>references/flow.md</code> · Flow · 老师评审至返修 · L29–31</span>
+</button><div class="arrow " aria-hidden="true">▼ </div><button class="step" id="s8" type="button" aria-pressed="false" aria-controls="detail">
+  <strong class="node-title">8 评论返修</strong>
+  <span class="out">评论分档、单句 patch、新页面和逐条回复。</span>
+  <span class="check">compare_lesson.py 退出 0，定点与全量 QA 通过，评审页显示新 SHA。</span>
+  <span class="node-source"><code>SKILL.md</code> · Always-on panel · 第 8 步 · L23</span>
+</button>
+<p class="flow-end"><a href="#s6" id="back-to-review">返修后回第 6 步</a></p></div></div>
+  </section>
+  <aside class="side" aria-label="节点详情与参考">
+    <section class="card" id="detail" aria-live="polite" tabindex="-1">
+<h2>0 接单</h2><p>先判课型。适合 C2V 的内容有顺序、数量变化或可演出的情境；其他按开工表分流。风格及理由写进 klp.md。</p><p>按派单确定语轨，课件主语种排在第一位。gate.py 退出 2 时等签字或裁定，退出 1 时修表格格式。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 0 步 · L15</li><li><code>references/flow.md</code> · Flow · 第 0 步 · L36</li><li><code>references/intake.md</code> · Suitability / Style by content / Start card · L38–109</li></ul>
+    </section>
+    <section class="card">
+      <h2>配音与验收的听写分工</h2>
+      <ul class="voice-list">
+        <li>付费 Gemini ASR 听「说了什么」：第 4 步逐条听录音，第 5 步复听成品旁白，第 6 步供 Q6/Q7 核对语句和选项字母。</li>
+        <li>第二听者只复听有疑点的片段：如录音数字对不上、对齐缺数字，或 Q6/Q7 需要确认。默认 <code>gemini-3.1-pro-preview</code>，按回执记录实际使用的模型。</li>
+        <li>本地 faster-whisper 词钟定「何时说」：第 4 步 <code>align.py</code> 生成词时，第 6 步 Q8 按对应时点验揭示。</li>
+      </ul>
+<ul class="refs"><li><code>references/voice.md</code> · Record and check · L96–137</li><li><code>references/reveal.md</code> · Word times · L116–150</li><li><code>references/review.md</code> · Running checks · Q6–Q8 · L27–42</li><li><code>scripts/README.md</code> · Listener · Gemini 与第二听者 · L215–224</li><li><code>scripts/qa/listeners.json</code> · 默认模型 · L3–10</li></ul>
+    </section>
+    <section class="card">
+      <h2>四种风格 · 第 0 步选择</h2>
+<table><thead><tr><th scope="col">风格</th><th scope="col">适用内容与出处</th></tr></thead><tbody><tr><th scope="row">暖纸 warm-paper</th><td>纸上计算、竖式、图表或软件操作。新课由暖纸包加布局数据构建。<span class="evidence"><code>references/intake.md</code> · Style by content · L69–88</span><span class="evidence"><code>references/style-warm-paper.md</code> · Look · L10–16</span><span class="evidence"><code>references/style-warm-paper.md</code> · Build · L89–115</span></td></tr><tr><th scope="row">写实 realistic</th><td>车或人相遇、追及、相背等双移动主体题。<span class="evidence"><code>references/intake.md</code> · Style by content · L73–78</span><span class="evidence"><code>references/style-realistic.md</code> · Look · L14–20</span></td></tr><tr><th scope="row">羊毛毡 felt</th><td>情境式、故事式课件；用毡布、缝线和固定角色。<span class="evidence"><code>references/intake.md</code> · Style by content · L73–78</span><span class="evidence"><code>references/style-felt.md</code> · Look / Font · L10–18</span></td></tr><tr><th scope="row">小绿人 green-man</th><td>步行行程、计数或比较；固定毡艺小人和绘画背景。<span class="evidence"><code>references/intake.md</code> · Style by content · L73–78</span><span class="evidence"><code>references/style-green-man.md</code> · Look · L10–16</span></td></tr></tbody></table>
+    </section>
+    <section class="card">
+      <h2>一节课的四层 · 第 5 步合成</h2>
+<table><thead><tr><th scope="col">层</th><th scope="col">组成与出处</th></tr></thead><tbody><tr><th scope="row">课件数据</th><td>lesson.json、beats.json 和本课素材。<span class="evidence"><code>references/flow.md</code> · Layers · Lesson data · L55–64</span></td></tr><tr><th scope="row">配音</th><td>逐句读稿、WAV 和词时，供课件数据使用。<span class="evidence"><code>references/flow.md</code> · Layers · Voice · L50–56</span><span class="evidence"><code>references/flow.md</code> · Layers · Voice changes · L61</span></td></tr><tr><th scope="row">风格包</th><td>画法、固定角色、引擎及风格资源。<span class="evidence"><code>references/flow.md</code> · Layers · Style package · L54–63</span></td></tr><tr><th scope="row">公共播放器</th><td>播放、进度、变速、静音、切语种、全屏、载入和混音。<span class="evidence"><code>references/flow.md</code> · Layers · Shared kit · L53–62</span><span class="evidence"><code>SKILL.md</code> · What a lesson is · Player · L41</span></td></tr></tbody></table>
+    </section>
+    <details class="card" id="source-audit">
+      <summary>14 个流程节点的出处核对表</summary>
+<table class="ref-table">
+  <thead><tr><th scope="col">节点</th><th scope="col">文件与段落</th></tr></thead>
+  <tbody><tr><th scope="row">终版 KLP ＋ 课本页</th><td><ul class="refs"><li><code>references/flow.md</code> · Flow · 输入 · L16–17</li><li><code>references/intake.md</code> · Inputs · L27–36</li><li><code>references/textbook-map.md</code> · How to use · L12–18</li></ul></td></tr><tr><th scope="row">0 接单</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 0 步 · L15</li><li><code>references/flow.md</code> · Flow · 第 0 步 · L36</li><li><code>references/intake.md</code> · Suitability / Style by content / Start card · L38–109</li></ul></td></tr><tr><th scope="row">1 教学设计</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 1 步 · L16</li><li><code>references/flow.md</code> · Flow · 第 1 步 · L37</li><li><code>references/teaching-design.md</code> · Lesson arc / One beat per reasoning step · L25–55</li><li><code>references/teaching-design.md</code> · What design.md holds / 核验 · L110–121</li></ul></td></tr><tr><th scope="row">2 逐句分镜</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 2 步 · L17</li><li><code>references/flow.md</code> · Flow · 第 2 步 · L38</li><li><code>references/storyboard.md</code> · Beat table / Keyframes · L18–41</li><li><code>references/storyboard.md</code> · Second reader / 核验 · L108–127</li><li><code>references/reveal.md</code> · Storyboard / Board growth · L23–49</li><li><code>references/motion.md</code> · Camera · L72–81</li></ul></td></tr><tr><th scope="row">第二读者 · 读分镜</th><td><ul class="refs"><li><code>references/flow.md</code> · Flow · 从分镜到出图和配音 · L19–23</li><li><code>references/storyboard.md</code> · Second reader · L108–119</li><li><code>SKILL.md</code> · Working rules · 制作与复审分开 · L101</li></ul></td></tr><tr><th scope="row">3 出图</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 3 步 · L18</li><li><code>SKILL.md</code> · Scripts and when to run them · cutout.py · L80</li><li><code>references/flow.md</code> · Flow · 第 3 步 · L39</li><li><code>references/images.md</code> · Asset list / Generating / Cut-outs · L10–44</li><li><code>references/images.md</code> · 出图核验 · L61</li></ul></td></tr><tr><th scope="row">4 配音与逐词对齐</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 4 步 · L19</li><li><code>SKILL.md</code> · Scripts and when to run them · 配音三脚本 · L77–79</li><li><code>references/flow.md</code> · Flow · 第 4 步 · L40</li><li><code>references/voice.md</code> · Voices / Lines file · L10–37</li><li><code>references/voice.md</code> · Record and check / Loudness / After the takes are chosen · L96–155</li><li><code>references/reveal.md</code> · Word times · L116–150</li><li><code>scripts/README.md</code> · 脚本表 · make_lines / take_check / align · L28–30</li><li><code>scripts/qa/listeners.json</code> · first / second / workers · L3–10</li></ul></td></tr><tr><th scope="row">5 课件数据与构建</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 5 步 · L20</li><li><code>SKILL.md</code> · Scripts and when to run them · 数据核对与成品复听 · L74–78</li><li><code>references/flow.md</code> · Flow · 第 5 步 · L41</li><li><code>references/build.md</code> · Data checks / Build · L74–111</li><li><code>references/build.md</code> · 构建核验 · L135</li><li><code>scripts/take_check.py</code> · main() · --page / --lesson · L825–837</li></ul></td></tr><tr><th scope="row">6 自审与交付验收</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 6 步 · L21</li><li><code>SKILL.md</code> · Four dimensions · L27</li><li><code>SKILL.md</code> · Scripts and when to run them · qa.py · L82</li><li><code>references/flow.md</code> · Flow · 第 6 步 · L42</li><li><code>references/review.md</code> · Running checks / Per-track bar · L14–55</li><li><code>references/review.md</code> · Dimension loop / Red lines · L57–81</li><li><code>references/review.md</code> · Review record / 核验 · L113–119</li><li><code>scripts/README.md</code> · Listener · Gemini 与第二听者 · L215–224</li></ul></td></tr><tr><th scope="row">独立复审 · 看成品</th><td><ul class="refs"><li><code>references/flow.md</code> · Flow · 独立复审分流 · L25–29</li><li><code>references/review.md</code> · Independent review · L83–97</li><li><code>references/review.md</code> · 交付核验 · L119</li></ul></td></tr><tr><th scope="row">REVISE · 退回对应步骤</th><td><ul class="refs"><li><code>references/flow.md</code> · Flow · REVISE · L25–28</li><li><code>references/review.md</code> · Where a finding goes · L99–111</li></ul></td></tr><tr><th scope="row">7 提交课件</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 7 步 · L22</li><li><code>references/flow.md</code> · Flow · 第 7 步 · L43</li><li><code>references/handoff.md</code> · Lesson folder / Receipt · L10–45</li><li><code>references/handoff.md</code> · After the lesson passes / 核验 · L76–86</li></ul></td></tr><tr><th scope="row">评审页 · 老师与本地审阅</th><td><ul class="refs"><li><code>references/flow.md</code> · Flow · 老师评审至返修 · L29–31</li><li><code>references/handoff.md</code> · After the lesson passes · L76–84</li><li><code>references/revision.md</code> · Before any rework · L10–15</li></ul></td></tr><tr><th scope="row">8 评论返修</th><td><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 8 步 · L23</li><li><code>SKILL.md</code> · Scripts and when to run them · 返修 · L81–85</li><li><code>references/flow.md</code> · Flow · 返修回第 6 步 · L29–31</li><li><code>references/flow.md</code> · Flow · 第 8 步 · L44–46</li><li><code>references/revision.md</code> · Triage / Fix one beat / Close the comment · L17–67</li></ul></td></tr></tbody>
+</table>
+    </details>
+  </aside>
+</main>
+<footer>出处相对路径从 <code>.claude/skills/josh-code2video/</code> 起算。行号对应 <code>c2v-v0.6.3</code>。</footer>
+<template id="detail-input"><h2>终版 KLP ＋ 课本页</h2><p>从终版 KLP 工作簿取课号和逐句旁白，按课本核对方法、术语与例题版式。若两者的情境不同，以 KLP 为准，把差异记进 klp.md。</p><ul class="refs"><li><code>references/flow.md</code> · Flow · 输入 · L16–17</li><li><code>references/intake.md</code> · Inputs · L27–36</li><li><code>references/textbook-map.md</code> · How to use · L12–18</li></ul></template>
+<template id="detail-s0"><h2>0 接单</h2><p>先判课型。适合 C2V 的内容有顺序、数量变化或可演出的情境；其他按开工表分流。风格及理由写进 klp.md。</p><p>按派单确定语轨，课件主语种排在第一位。gate.py 退出 2 时等签字或裁定，退出 1 时修表格格式。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 0 步 · L15</li><li><code>references/flow.md</code> · Flow · 第 0 步 · L36</li><li><code>references/intake.md</code> · Suitability / Style by content / Start card · L38–109</li></ul></template>
+<template id="detail-s1"><h2>1 教学设计</h2><p>让开场的问题和结尾的回答落在同一个教学对象上。把 KLP 的每步推理映射到旁白、板书与画面变化。读者只看 design.md 也能说出方法。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 1 步 · L16</li><li><code>references/flow.md</code> · Flow · 第 1 步 · L37</li><li><code>references/teaching-design.md</code> · Lesson arc / One beat per reasoning step · L25–55</li><li><code>references/teaching-design.md</code> · What design.md holds / 核验 · L110–121</li></ul></template>
+<template id="detail-s2"><h2>2 逐句分镜</h2><p>用旁白里的词指定每项揭示的时点，已知条件留在板上，解题步骤逐步累积。题目、选项、停顿和答案用全景呈现完整信息。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 2 步 · L17</li><li><code>references/flow.md</code> · Flow · 第 2 步 · L38</li><li><code>references/storyboard.md</code> · Beat table / Keyframes · L18–41</li><li><code>references/storyboard.md</code> · Second reader / 核验 · L108–127</li><li><code>references/reveal.md</code> · Storyboard / Board growth · L23–49</li><li><code>references/motion.md</code> · Camera · L72–81</li></ul></template>
+<template id="detail-reader"><h2>第二读者 · 读分镜</h2><p>分镜就绪后向调度申请第二读者，在 storyboard.md 底部留记录。单人派单可以带着申请记录继续，收到答复后补齐。这里检查分镜的教学表达。</p><ul class="refs"><li><code>references/flow.md</code> · Flow · 从分镜到出图和配音 · L19–23</li><li><code>references/storyboard.md</code> · Second reader · L108–119</li><li><code>SKILL.md</code> · Working rules · 制作与复审分开 · L101</li></ul></template>
+<template id="detail-s3"><h2>3 出图</h2><p>按分镜列出人物、道具和背景。风格包已有的固定人物与场景照用；本课旁白点名的物件逐个生成。用 Image Gen 2.5，同课用同一模型。</p><p>cutout.py check 对抠图报 transparent、退出 0；成页后用 Q5 核对零网络请求且能播到底。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 3 步 · L18</li><li><code>SKILL.md</code> · Scripts and when to run them · cutout.py · L80</li><li><code>references/flow.md</code> · Flow · 第 3 步 · L39</li><li><code>references/images.md</code> · Asset list / Generating / Cut-outs · L10–44</li><li><code>references/images.md</code> · 出图核验 · L61</li></ul></template>
+<template id="detail-s4"><h2>4 配音与逐词对齐</h2><p>make_lines.py 从 lesson.json 把 {name} 展开成逐句读稿。按派单语轨在公司 Mac 合成：俄、哈、中用 Gemini TTS Leda，英语用 edge-tts。</p><p>take_check.py 用付费 Gemini 云端 ASR 逐条听录音，默认 8 路。数字与原稿不一致才触发第二听者复听该条，默认 gemini-3.1-pro-preview；无可用模型或单条复听失败时用本地大模型。主听写遇到拒转或云端不可用时，记录实际使用的本地听者。</p><p>根据 retake.lines.json 重录；俄、哈单句最多三遍，审阅语轨最多两遍，仍需人工听的 ear 行进回执。选定 WAV 归一到 −16 LUFS ±1、真峰值 ≤−1.5 dBTP。</p><p>align.py --takes 默认以本地 faster-whisper 作逐词计时。复用已有词时，补听剩下的锚点句；缺失数字交第二听者复听。输出 words.json，数字全为 heard 才退出 0。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 4 步 · L19</li><li><code>SKILL.md</code> · Scripts and when to run them · 配音三脚本 · L77–79</li><li><code>references/flow.md</code> · Flow · 第 4 步 · L40</li><li><code>references/voice.md</code> · Voices / Lines file · L10–37</li><li><code>references/voice.md</code> · Record and check / Loudness / After the takes are chosen · L96–155</li><li><code>references/reveal.md</code> · Word times · L116–150</li><li><code>scripts/README.md</code> · 脚本表 · make_lines / take_check / align · L28–30</li><li><code>scripts/qa/listeners.json</code> · first / second / workers · L3–10</li></ul></template>
+<template id="detail-s5"><h2>5 课件数据与构建</h2><p>每个数值只在数据里定义一次，旁白、字幕与标注用 {name} 引用。跑 validate.py、resolve.py、klp_align.py 建引用和逐句对照。</p><p>用对应的风格构建器把课件数据、风格包和公共播放器拼成一个 HTML。带配音构建后，take_check.py --page 再逐句听成品各轨旁白；有差异的句子回第 4 步再构建。</p><p>核对 Q1 公共播放器版本、Q2 学科与年级、Q4 控件和三档速度、Q5 离线播放。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 5 步 · L20</li><li><code>SKILL.md</code> · Scripts and when to run them · 数据核对与成品复听 · L74–78</li><li><code>references/flow.md</code> · Flow · 第 5 步 · L41</li><li><code>references/build.md</code> · Data checks / Build · L74–111</li><li><code>references/build.md</code> · 构建核验 · L135</li><li><code>scripts/take_check.py</code> · main() · --page / --lesson · L825–837</li></ul></template>
+<template id="detail-s6"><h2>6 自审与交付验收</h2><p>修整时跑 qa.py --iterate，定点修复加 --scope；交付时在最终 HTML SHA 上跑一次完整 qa.py，记录所有语轨结果、RED、WARN 和 SKIP。Q14–Q18 的参考读数在交付跑。</p><p>Q6/Q7 以付费 Gemini 听写判旁白和选项字母，必要时交第二听者确认；Q8 用词钟时点检查揭示。回执记录实际听者及替代情况。</p><p>四维依次看教学效果、画面服务知识点、四年级吸引力、哈萨克斯坦本地化。另查每句每镜的红线，如世俗场景、用词、角色与屏幕内容。断网从头播放并试操作。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 6 步 · L21</li><li><code>SKILL.md</code> · Four dimensions · L27</li><li><code>SKILL.md</code> · Scripts and when to run them · qa.py · L82</li><li><code>references/flow.md</code> · Flow · 第 6 步 · L42</li><li><code>references/review.md</code> · Running checks / Per-track bar · L14–55</li><li><code>references/review.md</code> · Dimension loop / Red lines · L57–81</li><li><code>references/review.md</code> · Review record / 核验 · L113–119</li><li><code>scripts/README.md</code> · Listener · Gemini 与第二听者 · L215–224</li></ul></template>
+<template id="detail-reviewer"><h2>独立复审 · 看成品</h2><p>复审先看 KLP，再复跑检查并与制作方结果对比；以 100% 速度看片，逐项复核四维及红线。REVISE 逐条标出句子编号、语轨、观察与退回步骤。</p><ul class="refs"><li><code>references/flow.md</code> · Flow · 独立复审分流 · L25–29</li><li><code>references/review.md</code> · Independent review · L83–97</li><li><code>references/review.md</code> · 交付核验 · L119</li></ul></template>
+<template id="detail-return"><h2>REVISE · 退回对应步骤</h2><p>课型或风格回第 0 步；教学、板书、钩子回第 1～2 步；落词和动作回对应分镜参考；图回第 3 步，读法和响度回第 4 步，布局、字段和播放器回第 5 步。</p><ul class="refs"><li><code>references/flow.md</code> · Flow · REVISE · L25–28</li><li><code>references/review.md</code> · Where a finding goes · L99–111</li></ul></template>
+<template id="detail-s7"><h2>7 提交课件</h2><p>交回分支、提交与成页 SHA、语轨检查、四维与红线、制作及复审记录。保留源文件、课件和证据，并记本轮 skill 更新日志。通过后的课件由调度放上评审页。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 7 步 · L22</li><li><code>references/flow.md</code> · Flow · 第 7 步 · L43</li><li><code>references/handoff.md</code> · Lesson folder / Receipt · L10–45</li><li><code>references/handoff.md</code> · After the lesson passes / 核验 · L76–86</li></ul></template>
+<template id="detail-teachers"><h2>评审页 · 老师与本地审阅</h2><p>评审页由调度维护。收到评论进入第 8 步；返修并签核后，由调度把最终课件放入交付目录。</p><ul class="refs"><li><code>references/flow.md</code> · Flow · 老师评审至返修 · L29–31</li><li><code>references/handoff.md</code> · After the lesson passes · L76–84</li><li><code>references/revision.md</code> · Before any rework · L10–15</li></ul></template>
+<template id="detail-s8"><h2>8 评论返修</h2><p>评论分 A 必改、B 确认后同批改、C 解释原因并保留；locate.py 找句子编号，patch.py 按单句修，compare_lesson.py --expect-sentences 确认影响范围。</p><p>改音频就重新对齐词时。先用 qa.py --iterate --scope 核定点，再回第 6 步在新 SHA 上跑全量交付验收，由另一条线复审。调度更换页面、回复评论并记录轮次。</p><ul class="refs"><li><code>SKILL.md</code> · Always-on panel · 第 8 步 · L23</li><li><code>SKILL.md</code> · Scripts and when to run them · 返修 · L81–85</li><li><code>references/flow.md</code> · Flow · 返修回第 6 步 · L29–31</li><li><code>references/flow.md</code> · Flow · 第 8 步 · L44–46</li><li><code>references/revision.md</code> · Triage / Fix one beat / Close the comment · L17–67</li></ul></template>
+<script>
+  const nodes = [...document.querySelectorAll(".flow button")];
+  const detail = document.getElementById("detail");
+
+  function showNode(id) {
+    const template = document.getElementById("detail-" + id);
+    if (!template) return;
+    for (const node of nodes) {
+      node.setAttribute("aria-pressed", String(node.id === id));
+    }
+    detail.replaceChildren(template.content.cloneNode(true));
+  }
+
+  for (const node of nodes) {
+    node.addEventListener("click", () => {
+      showNode(node.id);
+      if (matchMedia("(max-width: 860px)").matches) detail.focus();
+    });
+  }
+
+  document.getElementById("back-to-review").addEventListener("click", () => {
+    showNode("s6");
+    document.getElementById("s6").focus({preventScroll:true});
+  });
+</script>
+</body>
+</html>
