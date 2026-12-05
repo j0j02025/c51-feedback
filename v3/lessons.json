@@ -234,10 +234,10 @@
         "kk": "Жеңіл көлік пен автобус бір жерден бір мезгілде бір бағытта шығады, арақашықтық әр сағат сайын қадам-қадаммен өседі — мұны қысқа оқиғамен көрсеткен ыңғайлы."
       },
       "formatVoteId": "math-89",
-      "style": "写实小汽车(复用哈数 89 样例课 v0.9.6 画面)· 俄语单轨 · 旁白逐字取终版 KLP Урок 89 · R32 Gemini Leda 配音 · 选项字母按英文念 · 返修 r2 w2r1 ccc-1008(评论 #275 选项 B 改英文念) · 复审 t4056 PASS · qa 俄 100 · ccc/w2r1-ru-math-89 693346b3",
+      "style": "写实小汽车(复用哈数 89 样例课 v0.9.6 画面)· 俄语单轨 · 旁白逐字取终版 KLP Урок 89 · R32 Gemini Leda 配音 · 选项字母按英文念 · 返修 r2 w2r1 ccc-1008(评论 #275 选项 B 改英文念) · 复审 t4056 PASS · qa 俄 100 · ccc/w2r1-ru-math-89 693346b3 · 返修 ccc-068(评论 #305–#309 改 4 句 · R32 Gemini Leda 重配)+ s19 +25 时机小修 · 复审 t4298 · qa 俄 100 · ccc/ccc-068 af3698da",
       "status": "待评审",
       "file": "lessons/ru-math-89.html",
-      "thumb": "thumbs/ru-math-89.jpg?c51-sha=6cc9ffb8bbfad237bfff91c3f91884d38bd9dc43aabcd85873a173b0bc112afb"
+      "thumb": "thumbs/ru-math-89.jpg?c51-sha=3d92d2c532957e20ee2b883f08065e7fb5343e1444d5980f437bc8104cc748c0"
     },
     {
       "no": 88,
