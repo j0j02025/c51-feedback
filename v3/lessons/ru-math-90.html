@@ -438,9 +438,83 @@ function clock(gone,cx=1806,cy=160){
 }
 
 // ---------- walkers: the 85 rider bitmaps on a walking rig (px space, 85 scale S) ----------
-// Torso bitmaps carry the far arm stretched to the handlebar: walking keeps only shirt + shorts (clip, rig units).
-const TORSO_CLIP={a:[[130,75],[270,75],[270,130],[250,145],[230,175],[218,226],[130,226]],
-                  b:[[347,87],[212,87],[210,125],[232,150],[262,180],[262,229],[347,229]]};
+// Torso bitmaps carry the far arm stretched to the handlebar and its sleeve, and the lap of the shorts along the
+// cycling thigh: walking keeps only the shirt body + near sleeve + seat (clip, rig units).
+// The front cut of the seat (below the jersey hem) is the walking-frame vertical 22 rig px in front of the hip (the lap would swing up to the waist).
+const TORSO_CLIP={a:[[130,75],[225,75],[238,89],[250,95],[251,122],[232,124],[230,150],[220,172],[201,178],[171,211],[163,220],[160,226],[130,226]],
+                  b:[[347,87],[226,87],[234,98],[240,108],[238,128],[248,138],[240,152],[245,168],[250,174],[268,180],[301,213],[310,222],[312,229],[347,229]]};
+// The head bitmaps also carry the jersey round the neck (b: the whole upper back). Those pixels belong to the torso:
+// split once into a cloth layer (drawn rigid with the torso) and the head layer (head, neck, hair).
+const HEAD_SPLIT={};
+// The head bitmaps have no neck under the jersey; the head is drawn upright while the collar turns with the torso,
+// so the nape opened a wedge of background above the collar. Fill the neck base (rig units, head bitmap) with skin
+// continued from the neck's own pixels; the head layer is drawn under the collar, so only the nape shows.
+// The jersey edge of the collar band (rig Y) closes 2 rig px outward where the cloth is solid (no notch at the collar top or sides).
+const COLLAR_BAND={a:[60,86],b:[68,100]};
+const NECK_BASE={a:[[228,62],[221,64],[219,72],[220,90],[254,90],[254,86],[250,82],[248,70]],
+               b:[[244,62],[262,64],[263,80],[255,94],[229,94],[229,88],[232,85],[236,70]]};
+function headSplit(slot){
+  if(HEAD_SPLIT[slot])return HEAD_SPLIT[slot];
+  const im=LAY[slot+'-head'];if(!(im&&im.complete&&im.naturalWidth))return null;
+  const b=RIG85[slot].parts.head,w=im.naturalWidth,h=im.naturalHeight;
+  const mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+  const src=mk(),sx=src.getContext('2d');sx.drawImage(im,0,0);
+  const D=sx.getImageData(0,0,w,h),cloth=sx.createImageData(w,h),head=sx.createImageData(w,h);
+  const zone=new Uint8Array(w*h),P=NECK_BASE[slot];
+  const inPoly=(X,Y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];
+    if((yi>Y)!==(yj>Y)&&X<(xj-xi)*(Y-yi)/(yj-yi)+xi)c=!c}return c};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=4*(y*w+x),r=D.data[i],g=D.data[i+1],bl=D.data[i+2],al=D.data[i+3];
+    const X=b[0]+(x+.5)*(b[2]-b[0])/w,Y=b[1]+(y+.5)*(b[3]-b[1])/h;   // rig units; jersey = below the helmet, by colour
+    const jersey=slot==='a'?Y>64&&X<258&&((r-g>110&&bl<40)||(r-bl>150&&g<100)||(g<70&&bl<30&&r>90))
+                           :Y>72&&bl>g&&bl>=r-70&&bl>100;
+    const T=jersey?cloth:head;for(let k=0;k<4;k++)T.data[i+k]=D.data[i+k];
+    if(inPoly(X,Y)){const skin=al>250&&!jersey&&r>140&&r<245&&g>.5*r&&g<.72*r&&bl>.55*g&&bl<.78*g, hair=al>250&&!jersey&&r<110&&bl<r+30;
+      zone[y*w+x]=skin?2:hair?3:1}}                       // 1 = to fill (clear, jersey or jersey fringe), 2 = skin seed, 3 = hair (kept)
+  const H=head.data,FILLED=new Uint8Array(w*h);for(let z=0;z<w*h;z++)FILLED[z]=zone[z]===1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(zone[y*w+x]===1){const i=4*(y*w+x);H[i+3]=0}
+  for(let pass=0,left=1;left&&pass<400;pass++){left=0;const add=[];
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const z=y*w+x;if(zone[z]!==1)continue;
+      let n=0,R=0,G=0,B=0,near=0;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const yy=y+dy,xx=x+dx;if(yy<0||xx<0||yy>=h||xx>=w)continue;const q=yy*w+xx;
+        if(zone[q]===2){const j=4*q;R+=H[j];G+=H[j+1];B+=H[j+2];n++;if(Math.abs(dx)<2&&Math.abs(dy)<2)near=1}}if(!near)n=0;
+      if(n)add.push([z,R/n,G/n,B/n]);else left++}
+    for(const [z,R,G,B] of add){const i=4*z;H[i]=R;H[i+1]=G;H[i+2]=B;H[i+3]=255;zone[z]=2}
+    if(!add.length)break}
+  for(let pass=0;pass<3;pass++){const out=new Float32Array(H.length);      // soften the filled skin (filled pixels only)
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const z=y*w+x;if(!FILLED[z])continue;let R=0,G=0,B=0,n=0;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const j=4*(z+dy*w+dx);if(H[j+3]>250){R+=H[j];G+=H[j+1];B+=H[j+2];n++}}
+      out[4*z]=R/n;out[4*z+1]=G/n;out[4*z+2]=B/n}
+    for(let z=0;z<w*h;z++)if(FILLED[z]){H[4*z]=out[4*z];H[4*z+1]=out[4*z+1];H[4*z+2]=out[4*z+2]}}
+  // close the collar edge: grow the cloth (jersey) up to 2 rig px into clear pixels of the collar band where a quarter of the disk is solid jersey
+  // (the edge moves out, lone specks do not), colour of the nearest jersey pixel
+  {const CD=cloth.data,rx=w/(b[2]-b[0]),R=Math.max(1,Math.round(2*rx)),band=COLLAR_BAND[slot],src=new Uint8ClampedArray(CD);
+   for(let y=0;y<h;y++){const Y=b[1]+(y+.5)*(b[3]-b[1])/h;if(Y<band[0]||Y>band[1])continue;
+    for(let x=0;x<w;x++){const i=4*(y*w+x);if(src[i+3]>8)continue;let best=1e9,bi=-1,n=0,A=0;
+      for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const yy=y+dy,xx=x+dx;if(yy<0||xx<0||yy>=h||xx>=w)continue;const j=4*(yy*w+xx);
+        const d2=dx*dx+dy*dy;if(d2>R*R)continue;A++;if(src[j+3]>250){n++;if(d2<best){best=d2;bi=j}}}
+      if(bi>=0&&n>=.25*A){CD[i]=src[bi];CD[i+1]=src[bi+1];CD[i+2]=src[bi+2];CD[i+3]=255}}}}
+  const C=mk(),Hc=mk();C.getContext('2d').putImageData(cloth,0,0);Hc.getContext('2d').putImageData(head,0,0);
+  return HEAD_SPLIT[slot]={cloth:C,head:Hc};
+}
+function headLayer(slot,which){const L=headSplit(slot),b=RIG85[slot].parts.head;
+  if(L)ctx.drawImage(L[which],b[0]*S,b[1]*S,(b[2]-b[0])*S,(b[3]-b[1])*S);else if(which==='head')part85(slot,'head')}
+// Leg bitmaps carry bits of the cycling pose (the seat and calf on the thigh, a sliver of the other leg on the shin,
+// pedal bits on the shoe). Walking draws each leg part inside a capsule round its own bone (radii in rig px), the shoe
+// inside its own outline, so every joint is a round overlap and nothing sticks out of it.
+const LEG_R={a:{thigh:[28,18],shin:[15,14]},b:{thigh:[28,18],shin:[15,14]}};
+const THIGH_TOP={a:172,b:186};                          // b: the jersey hem and a seat strap lie on the thigh's top edge
+const SHOE_CLIP={a:[[198,296],[267,296],[267,347],[198,347]],
+                 b:[[204,299],[271,299],[271,345],[204,345],[204,334],[217,331],[217,317],[204,317]]};
+function capsule(p0,p1,r0,r1){const a=ang(p0,p1),n=24;ctx.beginPath();
+  for(let k=0;k<=n;k++){const t=a+Math.PI/2+Math.PI*k/n;ctx.lineTo(p0[0]+Math.cos(t)*r0,p0[1]+Math.sin(t)*r0)}
+  for(let k=0;k<=n;k++){const t=a-Math.PI/2+Math.PI*k/n;ctx.lineTo(p1[0]+Math.cos(t)*r1,p1[1]+Math.sin(t)*r1)}
+  ctx.closePath();ctx.clip()}
+function legPart(slot,name){const d=RIG85[slot];ctx.save();
+  if(name==='shoe'){ctx.beginPath();SHOE_CLIP[slot].forEach((p,k)=>{const q=sp(p);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.clip()}
+  else{const r=LEG_R[slot][name],j=name==='thigh'?['hip','knee']:['knee','ankle'];capsule(sp(d[j[0]]),sp(d[j[1]]),r[0]*S,r[1]*S);
+    if(name==='thigh'){const b=d.parts.thigh;ctx.beginPath();ctx.rect(b[0]*S,THIGH_TOP[slot]*S,(b[2]-b[0])*S,(b[3]-THIGH_TOP[slot])*S);ctx.clip()}}
+  part85(slot,name);ctx.restore()}
+// limb() with the part drawn through legPart
+function legLimb(slot,name,from,to,start,end){ctx.save();ctx.translate(start[0],start[1]);ctx.rotate(ang(start,end)-ang(from,to));ctx.translate(-from[0],-from[1]);legPart(slot,name);ctx.restore()}
 const GAIT={};
 function gaitOf(slot){
   if(GAIT[slot])return GAIT[slot];
@@ -485,14 +559,18 @@ function walker(slot,x,ground,dr,still,start,tt,k=1){
     const b=a+g.fwd*.28;return [el,[el[0]+Math.sin(b)*g.fa,el[1]+Math.cos(b)*g.fa]]};
   const legPts=f=>ik(g,H,[g.fwd*f.rel,-g.sole-f.lift*.12*g.Lw]);
   const limbs=(f,isLeg)=>{
-    if(isLeg){const [k,ft]=legPts(f);limb(slot,'thigh',sp(d.hip),sp(d.knee),H,k);limb(slot,'shin',sp(d.knee),sp(d.ankle),k,ft);
-      const an=sp(d.ankle);ctx.save();ctx.translate(ft[0]-an[0],ft[1]-an[1]);part85(slot,'shoe');ctx.restore()}
+    if(isLeg){const [k,ft]=legPts(f);legLimb(slot,'shin',sp(d.knee),sp(d.ankle),k,ft);   // shin, shoe, then the thigh: its round knee end covers the joint
+      const an=sp(d.ankle);ctx.save();ctx.translate(ft[0]-an[0],ft[1]-an[1]);legPart(slot,'shoe');ctx.restore();
+      legLimb(slot,'thigh',sp(d.hip),sp(d.knee),H,k)}
     else{const [el,wr]=arm(f);limb(slot,'upperarm',sp(d.shoulder),sp(d.elbow),sh,el);limb(slot,'forearm',sp(d.elbow),sp(d.wrist),el,wr)}};
+  const torsoFrame=()=>{ctx.translate(H[0],H[1]);ctx.rotate(beta);ctx.translate(-hp0[0],-hp0[1])};
   ctx.save();ctx.filter='brightness(0.88)';limbs(P.far,false);limbs(P.far,true);ctx.restore();   // far side: 12% darker, behind
-  ctx.save();ctx.translate(H[0],H[1]);ctx.rotate(beta);ctx.translate(-hp0[0],-hp0[1]);
-  ctx.beginPath();TORSO_CLIP[slot].forEach((p,k)=>{const q=sp(p);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.clip();
+  // head first: its neck goes under the collar of the torso
+  const n0=sp(d.neck);ctx.save();ctx.translate(nk[0],nk[1]);ctx.rotate(.025*P.arm*Math.sin(ph)+.015*Math.sin(tt*1.7));ctx.translate(-n0[0],-n0[1]);headLayer(slot,'head');ctx.restore();
+  ctx.save();torsoFrame();
+  ctx.save();ctx.beginPath();TORSO_CLIP[slot].forEach((p,k)=>{const q=sp(p);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.clip();
   part85(slot,'torso');ctx.restore();
-  const n0=sp(d.neck);ctx.save();ctx.translate(nk[0],nk[1]);ctx.rotate(.025*P.arm*Math.sin(ph)+.015*Math.sin(tt*1.7));ctx.translate(-n0[0],-n0[1]);part85(slot,'head');ctx.restore();
+  headLayer(slot,'cloth');ctx.restore();                  // the jersey from the head bitmap, rigid with the torso
   limbs(P.near,true);limbs(P.near,false);
   ctx.restore();
   // sole x of each foot in screen px (for the slide check) and the drawn box

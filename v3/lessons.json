@@ -215,10 +215,10 @@
         "kk": "Екеуі бір жерден бір бағытта шығады, арақашықтық қадам-қадаммен өседі — мұны қысқа оқиғамен көрсеткен ыңғайлы."
       },
       "formatVoteId": "math-90",
-      "style": "写实(K 261129 改写实)· 俄哈双语一节(俄 / 哈 / 英 / 中四轨)· R32 Gemini Leda 正式配音(英 edge-tts)· 速度 125 / 100 / 75 · 返修 r4:同时出发、表盘剩余分钟数不再多报、核对步骤与旁白一致、选项字母按英文念 · 复核 t3644 PASS · qa 俄 100 · 哈 100 · ccc-048 85db18ba",
+      "style": "写实(K 261129 改写实)· 俄哈双语一节(俄 / 哈 / 英 / 中四轨)· R32 Gemini Leda 正式配音(英 edge-tts)· 速度 125 / 100 / 75 · 返修 r4:同时出发、表盘剩余分钟数不再多报、核对步骤与旁白一致、选项字母按英文念 · 复核 t3644 PASS · qa 俄 100 · 哈 100 · ccc-048 85db18ba · 返修 ccc-067 r2(评论 #315 领口缝)· qa 俄 / 哈 100 · ccc/ccc-067 c5c9fc73",
       "status": "待评审",
       "file": "lessons/ru-math-90.html",
-      "thumb": "thumbs/ru-math-90.jpg?c51-sha=a686edc77e66e01271ee43e49c8dabc5cf3fa2fc3a2eb00c1d8c7ccbf918c2a6"
+      "thumb": "thumbs/ru-math-90.jpg?c51-sha=a8a1ef0702bd40e4e28d512b2040699f90bc051e7c6f341fbe2abc5b586d99cd"
     },
     {
       "no": 89,
