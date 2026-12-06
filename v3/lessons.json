@@ -240,6 +240,25 @@
       "thumb": "thumbs/ru-math-91.jpg?c51-sha=cca7b42c1d0a50000134222ce6244d286ba0630fecbfadc247083f20a3132f66"
     },
     {
+      "no": 93,
+      "subject": "俄语数学",
+      "title": "假的，也可能是数学陈述",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "数一数每箱里的瓶子，就能一步步判断一句话是真是假；假的话也是数学陈述。",
+        "en": "Counting the bottles in each box shows step by step whether a sentence is true or false; a false sentence is still a mathematical statement.",
+        "ru": "Пересчитывая бутылки в ящиках, по шагам видно, верно высказывание или ложно; ложное — тоже высказывание.",
+        "kk": "Жәшіктердегі бөтелкелерді санап, сөйлемнің ақиқат не жалған екенін қадам-қадаммен көреміз; жалған сөйлем де математикалық пікір."
+      },
+      "formatVoteId": "ru-math-93",
+      "style": "暖纸 · 俄 / 中双轨 · qa 俄 100 · 中 96.3 · ccc/ccc-072-ru-math-93 5945a7716 · ccc-073-ru93-review-page-r2",
+      "status": "待评审",
+      "file": "lessons/ru-math-93.html",
+      "thumb": "thumbs/ru-math-93.jpg?c51-sha=7d7c0b23447370ccacad6e9bdacbbb907983f31263634a26a4c3b55c7546cc4e"
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
