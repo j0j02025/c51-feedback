@@ -253,10 +253,10 @@
         "kk": "Екеуі бір жерден бір бағытта шығады, арақашықтық қадам-қадаммен өседі — мұны қысқа оқиғамен көрсеткен ыңғайлы."
       },
       "formatVoteId": "math-90",
-      "style": "写实(K 261129 改写实)· 俄哈双语一节(俄 / 哈 / 英 / 中四轨)· R32 Gemini Leda 正式配音(英 edge-tts)· 速度 125 / 100 / 75 · 返修 r4:同时出发、表盘剩余分钟数不再多报、核对步骤与旁白一致、选项字母按英文念 · 复核 t3644 PASS · qa 俄 100 · 哈 100 · ccc-048 85db18ba · 返修 ccc-067 r2(评论 #315 领口缝)· qa 俄 / 哈 100 · ccc/ccc-067 c5c9fc73",
+      "style": "写实(K 261129 改写实)· 俄哈双语一节(俄 / 哈 / 英 / 中四轨)· R32 Gemini Leda 正式配音(英 edge-tts)· 速度 125 / 100 / 75 · 返修 r4:同时出发、表盘剩余分钟数不再多报、核对步骤与旁白一致、选项字母按英文念 · 复核 t3644 PASS · qa 俄 100 · 哈 100 · ccc-048 85db18ba · 返修 ccc-067 r2(评论 #315 领口缝)· qa 俄 / 哈 100 · ccc/ccc-067 c5c9fc73 · W2 慢节奏 ccc-069 r1-rebuild(俄 3.97 / 哈 3.87 音节/秒 · 静音视频时钟)· qa 俄 100 · 哈 100 · 静止段仅记录 · ccc/ccc-069-ru-math-90 4c24bca45",
       "status": "待评审",
       "file": "lessons/ru-math-90.html",
-      "thumb": "thumbs/ru-math-90.jpg?c51-sha=a8a1ef0702bd40e4e28d512b2040699f90bc051e7c6f341fbe2abc5b586d99cd"
+      "thumb": "thumbs/ru-math-90.jpg?c51-sha=6cd15b1cbf2cf58644c3932aad3c57446383f6bc122df7063e3dabb683a22bc8"
     },
     {
       "no": 89,
