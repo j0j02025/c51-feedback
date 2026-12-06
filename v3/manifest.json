@@ -219,6 +219,14 @@
    "title": "求整条路线，还是求两段长度之差？",
    "file": "lessons/ru-math-95.html",
    "sha": "e58df4603f0386458c54f89ca6f06b263c0ecb9869c10f36807fdd51f88794c1"
+  },
+  {
+   "id": "ru-math-94",
+   "no": 94,
+   "subject": "俄语数学",
+   "title": "检查\"且\"，再否定整句话",
+   "file": "lessons/ru-math-94.html",
+   "sha": "0ca820f4252b2c48ee4576c21905834f93d98eb8cbe2fdd5fdc5c67d083bd6da"
   }
  ]
 }
