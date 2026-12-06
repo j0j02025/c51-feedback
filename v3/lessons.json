@@ -221,6 +221,25 @@
       "thumb": "thumbs/kk-dl-19.jpg?c51-sha=a1b2a55fe2e0da397878236d483640fe6c4a35f5b011db0ef7d59d9ef8d900b9"
     },
     {
+      "no": 91,
+      "subject": "俄语数学",
+      "title": "追及问题：出发时间不同",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "气象员晚出发但速度更快，两人的距离逐小时缩短，适合讲成一个追赶小故事。",
+        "en": "The meteorologist starts later but rides faster, so the shrinking gap makes a short chase story.",
+        "ru": "Синоптик выезжает позже, но едет быстрее, и расстояние сокращается с каждым часом, как в короткой истории о погоне.",
+        "kk": "Синоптик кешірек шықса да жылдам жүреді, ал арақашықтықтың сағат сайын қысқаруы шағын оқиғаға арқау болады."
+      },
+      "formatVoteId": "ru-math-91",
+      "style": "暖纸 · 俄 / 中双轨 · qa 俄 100 (72/72) · ccc/ccc-072-ru-math-91 cc90d7c63 · ccc-072-ru-math-91-swap-r3",
+      "status": "待评审",
+      "file": "lessons/ru-math-91.html",
+      "thumb": "thumbs/ru-math-91.jpg?c51-sha=cca7b42c1d0a50000134222ce6244d286ba0630fecbfadc247083f20a3132f66"
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
