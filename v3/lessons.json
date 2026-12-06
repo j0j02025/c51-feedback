@@ -335,6 +335,25 @@
       "thumb": "thumbs/ru-math-94.jpg?c51-sha=17028459728deab0be5dcebfdb6c5b83c9da82b1d254507fa103a9dbf0a6c248"
     },
     {
+      "no": 94,
+      "subject": "哈语数学",
+      "title": "“所有长方形都是正方形”，哪一个图形能推翻这句话？",
+      "week": 3,
+      "styleShort": "羊毛毡 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "“所有长方形都是正方形”放到方格纸上检验：图А（4×2）和图Ә（2×2）都有四个直角，但图А相邻两边4格和2格不相等，不是正方形；一个反例就推翻了这句关于“所有”的话，同一个图А又证明了真命题“至少有一个长方形不是正方形”。边长标签和直角标记一步步出现、保留。",
+        "en": "The claim «Every rectangle is a square» is tested on grid paper: figure А (4 × 2) and figure Ә (2 × 2) both have four right angles, but А's adjacent sides, 4 and 2, are not equal, so it is not a square; this one counterexample overturns the claim about every rectangle, and the same А proves the true statement «At least one rectangle is not a square». The side labels and right-angle marks appear and stay step by step.",
+        "ru": "Утверждение «Каждый прямоугольник — квадрат» проверяем на клетчатой бумаге: у фигуры А (4 × 2) и фигуры Ә (2 × 2) по четыре прямых угла, но соседние стороны А, 4 и 2, не равны, значит, А не квадрат; один контрпример опровергает утверждение обо всех прямоугольниках, а та же фигура А доказывает верное утверждение «Хотя бы один прямоугольник не квадрат». Подписи сторон и отметки прямых углов появляются и остаются шаг за шагом.",
+        "kk": "«Әрбір тіктөртбұрыш — шаршы» деген пікір торкөз қағазда тексеріледі: А (4 × 2) мен Ә (2 × 2) фигураларының төрт бұрышы да тік, бірақ А-ның іргелес қабырғалары, 4 пен 2, тең емес, сондықтан А шаршы емес; осы бір қарсы мысал барлық тіктөртбұрыш туралы пікірді жоққа шығарады, ал сол А фигурасы «Кемінде бір тіктөртбұрыш шаршы емес» деген ақиқат пікірді дәлелдейді. Қабырға белгілері мен тік бұрыш таңбалары қадам-қадаммен шығып, сақталады."
+      },
+      "formatVoteId": "kk-math-94",
+      "style": "羊毛毡 · 哈 / 中双轨 · qa 哈 100 · 中 100 · ccc/ccc-072-kk-math-94 49de7bd2 · ccc-072-kk-math-94-review-page",
+      "status": "待评审",
+      "file": "lessons/kk-math-94.html",
+      "thumb": "thumbs/kk-math-94.jpg?c51-sha=4250f2ca586dc2a8d57c37dda9794d5e25cd714de451bfede5a9fdbc70ab5244"
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
