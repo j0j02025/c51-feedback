@@ -195,6 +195,14 @@
    "title": "假的，也可能是数学陈述",
    "file": "lessons/ru-math-93.html",
    "sha": "2c8a2d97994c5fac8f87949f6bdbac1b27a83e13bd9df02f14cc51c31acf9a2c"
+  },
+  {
+   "id": "ru-dl-18",
+   "no": 18,
+   "subject": "俄语数字素养",
+   "title": "让自然图片有声音：插入并控制音频",
+   "file": "lessons/ru-dl-18.html",
+   "sha": "54281cb08ae38ea3e11260e34c5468c8eb4a7d63ec64cff885420976d179db57"
   }
  ]
 }
