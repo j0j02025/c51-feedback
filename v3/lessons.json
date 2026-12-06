@@ -316,6 +316,25 @@
       "thumb": "thumbs/ru-math-95.jpg?c51-sha=ed2b446075293460bc77e43687136da7d46787759234d41685b47b4fc900922c"
     },
     {
+      "no": 94,
+      "subject": "俄语数学",
+      "title": "检查\"且\"，再否定整句话",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "“27能被9整除并且大于30”拆成两部分分别检查，再判断“并且”的连接；然后在整句前加“并非……”作完整否定，并和改正区分开。卡片上的真/假标记一步步变化、保留。",
+        "en": "The sentence “27 is divisible by 9 and greater than 30” is split into its two parts and each is checked; then the «and» link is judged, and the whole sentence is negated with «It is not true that…», kept apart from a correction. The true/false marks on the cards change and stay step by step.",
+        "ru": "Высказывание «27 делится на 9 и больше 30» разбираем по частям и проверяем каждую отдельно; затем оцениваем связку «и» и отрицаем всю фразу словами «Неверно, что…», не путая отрицание с исправлением. Отметки И/Л на карточках меняются и сохраняются шаг за шагом.",
+        "kk": "«27 саны 9-ға бөлінеді және 30-дан үлкен» деген пікір екі бөлікке ажыратылып, әрқайсысы жеке тексеріледі; содан кейін «және» байланысы бағаланады, бүкіл пікір «…деген дұрыс емес» сөздерімен толық терістеледі, бұл түзетуден бөлек. Карточкалардағы ақиқат/жалған белгілері қадам-қадаммен өзгеріп, сақталады."
+      },
+      "formatVoteId": "ru-math-94",
+      "style": "暖纸 · 俄 / 中双轨 · qa 俄 100 · 中 100 · ccc/ccc-072-ru-math-94 6aacd4ae · ccc-072-ru-math-94-review-page",
+      "status": "待评审",
+      "file": "lessons/ru-math-94.html",
+      "thumb": "thumbs/ru-math-94.jpg?c51-sha=17028459728deab0be5dcebfdb6c5b83c9da82b1d254507fa103a9dbf0a6c248"
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
