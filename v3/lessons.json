@@ -221,6 +221,25 @@
       "thumb": "thumbs/kk-dl-19.jpg?c51-sha=a1b2a55fe2e0da397878236d483640fe6c4a35f5b011db0ef7d59d9ef8d900b9"
     },
     {
+      "no": 18,
+      "subject": "俄语数字素养",
+      "title": "让自然图片有声音：插入并控制音频",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "插入声音、裁剪、设为单击播放并调音量是一步步的 PowerPoint 操作，适合在纸面窗口里的电脑录屏中演示。",
+        "en": "Inserting a sound, trimming it and setting On click and volume are step-by-step PowerPoint actions that show well as a computer recording in a paper-style window.",
+        "ru": "Вставка звука, обрезка, запуск по щелчку и громкость — пошаговые действия в PowerPoint, их удобно показать записью экрана в бумажном окне.",
+        "kk": "Дыбысты кірістіру, қысқарту, шерткенде ойнату және дыбыс деңгейін баптау — PowerPoint-тағы қадамдық әрекеттер, оларды қағаз терезедегі экран жазбасымен көрсеткен ыңғайлы."
+      },
+      "formatVoteId": "ru-dl-18",
+      "style": "暖纸 · 俄 / 中 / 英三轨 · qa 俄 100(交付轨)· 中 Q19 · 英 Q7 复核轨小项 · ccc/ccc-072-dl18-s4fix f314ec7a0 · ccc-072-dl18-review-page",
+      "status": "待评审",
+      "file": "lessons/ru-dl-18.html",
+      "thumb": "thumbs/ru-dl-18.jpg?c51-sha=46c26ce16d5c67514a0d9db849f9c38d57c0618fd2144eb42009b04b81a17324"
+    },
+    {
       "no": 91,
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
