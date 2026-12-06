@@ -297,6 +297,25 @@
       "thumb": "thumbs/kk-math-92.jpg?c51-sha=a42b28367f58d7fe5e4f4bd80235e840155f0d0ae66e8b5bc3993094de1adeba"
     },
     {
+      "no": 93,
+      "subject": "哈语数学",
+      "title": "含数学内容的命题：真命题与假命题",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "桌上三张卡片逐一判断：“15是5的3倍”算一算为真，贴“真”；“47减39等于18”算出差是8，为假；“x小于3”不知道x时没法贴标签，取x=2和x=5，各得到一个真命题和一个假命题。真/假标签一步步贴上、保留。",
+        "en": "Three cards are judged one by one: «15 is 3 times 5» is checked and labelled true; «47 − 39 = 18» gives 8, so it is false; «x is less than 3» cannot be labelled while x is unknown, and x = 2 and x = 5 turn it into one true and one false statement. The true/false labels go on and stay step by step.",
+        "ru": "Три карточки проверяем по очереди: «15 в 3 раза больше 5» проверяем вычислением и ставим метку «истинно»; «47 − 39 = 18» даёт 8, значит, это ложно; «x меньше 3» нельзя оценить, пока x неизвестно, а при x = 2 и x = 5 получаются одно истинное и одно ложное высказывание. Метки И/Л ставятся и остаются шаг за шагом.",
+        "kk": "Үш карточка кезекпен тексеріледі: «15 саны 5-тен 3 есе артық» есептеп тексеріліп, «Ақиқат» белгісі қойылады; «47 азайту 39 тең 18» — айырмасы 8, сондықтан жалған; «Икс үштен кем» икстің мәні белгісіз кезде бағаланбайды, ал икс 2-ге және 5-ке тең болғанда бір ақиқат және бір жалған пікір шығады. Ақиқат/жалған белгілері қадам-қадаммен қойылып, сақталады."
+      },
+      "formatVoteId": "kk-math-93",
+      "style": "暖纸 · 哈 / 中双轨 · qa 哈 100 · 中 100 · ccc/ccc-072-kk-math-93 d39de55d · ccc-072-kk-math-93-review-page",
+      "status": "待评审",
+      "file": "lessons/kk-math-93.html",
+      "thumb": "thumbs/kk-math-93.jpg?c51-sha=0fdc293c0c5d9f3fe3bd71e78dff9673246016fc2a3f081e16f99d1132b9fb3c"
+    },
+    {
       "no": 95,
       "subject": "俄语数学",
       "title": "求整条路线，还是求两段长度之差？",
