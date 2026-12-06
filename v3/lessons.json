@@ -278,6 +278,44 @@
       "thumb": "thumbs/ru-math-93.jpg?c51-sha=7d7c0b23447370ccacad6e9bdacbbb907983f31263634a26a4c3b55c7546cc4e"
     },
     {
+      "no": 92,
+      "subject": "哈语数学",
+      "title": "速度差都是20，为什么一组越走越远，一组越走越近？",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "两组车同向行驶、速度差都是20：一组距离缩小，算出追上要几小时；另一组距离拉大，算出2小时后相距多远。距离怎样变化，一步步看得见。",
+        "en": "Two pairs of cars go the same way with the same speed difference of 20: in one pair the gap shrinks to a catch-up time, in the other it grows over 2 hours, and the changing gap is shown step by step.",
+        "ru": "Две пары машин едут в одном направлении с одинаковой разностью скоростей 20: в одной паре расстояние сокращается до встречи, в другой за 2 часа растёт; как меняется расстояние, видно шаг за шагом.",
+        "kk": "Екі жұп көлік бір бағытта жүреді, жылдамдықтар айырмасы бірдей — 20: бір жұпта ара қысқарып, қуып жетеді, екіншісінде 2 сағатта ара өседі; ара қалай өзгеретінін қадам-қадаммен көреміз."
+      },
+      "formatVoteId": "kk-math-92",
+      "style": "暖纸 · 哈 / 中双轨 · qa 哈 100 · 中 100 · 板书第4行用 · 非 × · s12 末段标 -20 км(小项)· ccc/ccc-072-kk-math-92 ac0f56b6 · ccc-072-w3-review-page-r1",
+      "status": "待评审",
+      "file": "lessons/kk-math-92.html",
+      "thumb": "thumbs/kk-math-92.jpg?c51-sha=a42b28367f58d7fe5e4f4bd80235e840155f0d0ae66e8b5bc3993094de1adeba"
+    },
+    {
+      "no": 95,
+      "subject": "俄语数学",
+      "title": "求整条路线，还是求两段长度之差？",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "点沿A—B—C路线一段段走，长度累加成整条路线；两段长度并排成条形，差一眼看出，再逐条判断陈述真假。",
+        "en": "A dot walks the A–B–C route leg by leg, so the lengths add up to the whole route; the two legs side by side as bars show the difference, then each statement is checked true or false.",
+        "ru": "Точка проходит маршрут A–B–C по участкам, и длины складываются в весь путь; два участка рядом в виде полос показывают разность, затем каждое высказывание проверяется: верно или неверно.",
+        "kk": "Нүкте A–B–C жолын бөлік-бөлікпен жүріп өтеді, ұзындықтар қосылып бүкіл жолды береді; екі бөлік жолақ болып қатар тұрып айырманы көрсетеді, содан кейін әр пікірдің ақиқат не жалған екені тексеріледі."
+      },
+      "formatVoteId": "ru-math-95",
+      "style": "暖纸 · 俄 / 中双轨 · qa 俄 96.15 · 中 100 · ccc/ccc-072-ru-math-95 39252aa7 · ccc-072-w3-review-page-r1",
+      "status": "待评审",
+      "file": "lessons/ru-math-95.html",
+      "thumb": "thumbs/ru-math-95.jpg?c51-sha=ed2b446075293460bc77e43687136da7d46787759234d41685b47b4fc900922c"
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
