@@ -187,6 +187,14 @@
    "title": "追及问题：出发时间不同",
    "file": "lessons/ru-math-91.html",
    "sha": "303d14c296949ee4aa275ee2c8e2128857aff797abc97cb418be86035bf396db"
+  },
+  {
+   "id": "ru-math-93",
+   "no": 93,
+   "subject": "俄语数学",
+   "title": "假的，也可能是数学陈述",
+   "file": "lessons/ru-math-93.html",
+   "sha": "2c8a2d97994c5fac8f87949f6bdbac1b27a83e13bd9df02f14cc51c31acf9a2c"
   }
  ]
 }
