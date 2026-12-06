@@ -227,6 +227,14 @@
    "title": "检查\"且\"，再否定整句话",
    "file": "lessons/ru-math-94.html",
    "sha": "0ca820f4252b2c48ee4576c21905834f93d98eb8cbe2fdd5fdc5c67d083bd6da"
+  },
+  {
+   "id": "kk-math-94",
+   "no": 94,
+   "subject": "哈语数学",
+   "title": "“所有长方形都是正方形”，哪一个图形能推翻这句话？",
+   "file": "lessons/kk-math-94.html",
+   "sha": "e0324b97282466a4e2a1163d949e623be79f8116922cd31b8fa5fdf70c3dc2f9"
   }
  ]
 }
