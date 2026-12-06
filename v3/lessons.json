@@ -202,6 +202,25 @@
       "thumb": "thumbs/kk-dl-18.jpg?c51-sha=6816353a778e681d9ce2b93709e95e969de845ece83ac4d55364646b02f16467"
     },
     {
+      "no": 19,
+      "subject": "哈语数字素养",
+      "title": "让冬不拉发出声音：插入、裁剪与播放音频",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "在电脑上找素材、排演示页是一步步的软件操作,适合在纸面窗口里演示",
+        "en": "Finding materials and planning slides are step-by-step computer tasks that show well in a paper-style window.",
+        "ru": "Поиск материалов и план слайдов — пошаговые действия на компьютере, их удобно показать в бумажном окне.",
+        "kk": "Материал іздеу мен слайд жоспарлау — компьютердегі қадамдық әрекеттер, оларды қағаз терезеде көрсеткен ыңғайлы."
+      },
+      "formatVoteId": "kk-dl-19",
+      "style": "暖纸 · 哈 / 英 / 中三轨 · build ccc-072-kd19-build · qa kk 100 (Q6 22/22) · ccc/ccc-072-kk-dl-19-build 526006d2b · ccc-072-kd19-swap-r1",
+      "status": "待评审",
+      "file": "lessons/kk-dl-19.html",
+      "thumb": "thumbs/kk-dl-19.jpg?c51-sha=a1b2a55fe2e0da397878236d483640fe6c4a35f5b011db0ef7d59d9ef8d900b9"
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
