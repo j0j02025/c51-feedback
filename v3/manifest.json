@@ -203,6 +203,22 @@
    "title": "让自然图片有声音：插入并控制音频",
    "file": "lessons/ru-dl-18.html",
    "sha": "54281cb08ae38ea3e11260e34c5468c8eb4a7d63ec64cff885420976d179db57"
+  },
+  {
+   "id": "kk-math-92",
+   "no": 92,
+   "subject": "哈语数学",
+   "title": "速度差都是20，为什么一组越走越远，一组越走越近？",
+   "file": "lessons/kk-math-92.html",
+   "sha": "7237eb026ea757dd4a42925dc90e753e28b1cfc65cc47837a0c84d890db54aab"
+  },
+  {
+   "id": "ru-math-95",
+   "no": 95,
+   "subject": "俄语数学",
+   "title": "求整条路线，还是求两段长度之差？",
+   "file": "lessons/ru-math-95.html",
+   "sha": "e58df4603f0386458c54f89ca6f06b263c0ecb9869c10f36807fdd51f88794c1"
   }
  ]
 }
