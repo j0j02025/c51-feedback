@@ -598,7 +598,7 @@
       "subject": "俄语数学",
       "title": "假的，也可能是数学陈述",
       "week": 3,
-      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "styleShort": "羊毛毡 · W3 · 12月7日改",
       "format": "c2v",
       "formatWhy": {
         "zh": "数一数每箱里的瓶子，就能一步步判断一句话是真是假；假的话也是数学陈述。",
@@ -606,12 +606,11 @@
         "ru": "Пересчитывая бутылки в ящиках, по шагам видно, верно высказывание или ложно; ложное — тоже высказывание.",
         "kk": "Жәшіктердегі бөтелкелерді санап, сөйлемнің ақиқат не жалған екенін қадам-қадаммен көреміз; жалған сөйлем де математикалық пікір."
       },
-      "redo": "羊毛毡",
       "formatVoteId": "ru-math-93",
-      "style": "暖纸 · 俄 / 中双轨 · qa 俄 100 · 中 96.3 · ccc/ccc-072-ru-math-93 5945a7716 · ccc-073-ru93-review-page-r2 · W3 本地时钟重建 lc1(仅词时)· qa 俄 100 · 中 98.15 · ccc/ccc-072-ru-math-93 7a5dad9d1 · ccc-072-ru-math-93-review-swap",
+      "style": "羊毛毡 · 俄 / 中双轨 · 全部生图羊毛毡(Image Gen 2.5)· 旁白与数字不变 · qa 俄 100 · 中 98.15 · ccc/t4450-ru-math-93 18079a0db · t4450",
       "status": "待评审",
       "file": "lessons/ru-math-93.html",
-      "thumb": "thumbs/ru-math-93.jpg?c51-sha=e979478f8d1b9503d1be5616101a0932db275a474cdab254d323c4a82130b58b"
+      "thumb": "thumbs/ru-math-93.jpg?c51-sha=b0267cab2916fa51e93746bbb9d02e43f62bade0724a633ed017fe188b87e2b0"
     },
     {
       "no": 92,
