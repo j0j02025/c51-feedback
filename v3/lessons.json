@@ -555,6 +555,26 @@
       "thumb": "thumbs/ru-dl-19.jpg?c51-sha=43376ac97e30e3435d7995b145024e813a5114d5ea18d57ef34087e703563247"
     },
     {
+      "no": 78,
+      "subject": "哈语",
+      "title": "工具格 Көмектес септік:-мен / -пен / -бен(按关键帧制作)",
+      "week": 4,
+      "styleShort": "羊毛毡 · W4 · 12月7日新课 · 按关键帧",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "阿里洗胡萝卜、切胡萝卜、喂兔子，都是真实动作，每个动作带出一个「用什么做」的词形;画面照教研组的 8 张关键帧做。",
+        "en": "Ali washes, cuts and feeds a carrot to a rabbit: real actions, each one brings out a 'with what' word form. The scenes follow the teaching team's 8 key frames.",
+        "ru": "Али моет, режет морковь и кормит кролика: реальные действия, каждое даёт форму «чем?». Кадры сделаны по 8 ключевым кадрам методистов.",
+        "kk": "Әли сәбізді жуады, турайды, қоянды қоректендіреді: нақты әрекеттер, әрқайсысы «немен?» сұрағына жауап береді. Көріністер әдістемешілердің 8 негізгі кадры бойынша жасалды."
+      },
+      "formatVoteId": "kk-lang-78",
+      "style": "羊毛毡 · 按教研关键帧(8 张)制作 · 哈 / 中 / 英三轨 · Gemini Leda(哈、中)+ edge-tts(英)· qa 哈 100(c4538-11;c4538-12 复听 97.44,哈语轨字节未变)· 中 87 · 英 77(英句里的哈语词,不重录)· 复审 t4538-rev-r2 PASS · ccc/t4538-kk-lang-78 · t4538",
+      "status": "待评审",
+      "file": "lessons/kk-lang-78.html",
+      "thumb": "thumbs/kk-lang-78.jpg?c51-sha=162ac3840d1a9b8b47a243dc02bffba0eb2a71487df8a0c77169456ef4e1f71b",
+      "by": "ccc"
+    },
+    {
       "no": 91,
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
