@@ -186,7 +186,7 @@
    "subject": "俄语数学",
    "title": "追及问题：出发时间不同",
    "file": "lessons/ru-math-91.html",
-   "sha": "303d14c296949ee4aa275ee2c8e2128857aff797abc97cb418be86035bf396db"
+   "sha": "8870ac17dd29b9bd71c17ba92b34355d7fe6cf0b389d5ce69a9da2f9e8b7f8b9"
   },
   {
    "id": "ru-math-93",
@@ -194,7 +194,7 @@
    "subject": "俄语数学",
    "title": "假的，也可能是数学陈述",
    "file": "lessons/ru-math-93.html",
-   "sha": "d8b74b8e4b51e4ee1b1ee9c41a453d3f2abea1811d0d9dfb24f4e2e04940bbdf"
+   "sha": "dbbe5f82d5866106510a1153e4ff9a1aef0ae655aeb983cf5b1e203c6bbf9f45"
   },
   {
    "id": "ru-dl-18",
@@ -210,7 +210,7 @@
    "subject": "哈语数学",
    "title": "速度差都是20，为什么一组越走越远，一组越走越近？",
    "file": "lessons/kk-math-92.html",
-   "sha": "7237eb026ea757dd4a42925dc90e753e28b1cfc65cc47837a0c84d890db54aab"
+   "sha": "0d5963f284d71445464d238c30a1def24b575ee9aa7bca566c34ec6f7ec96b59"
   },
   {
    "id": "ru-math-95",
@@ -242,7 +242,7 @@
    "subject": "哈语数学",
    "title": "含数学内容的命题：真命题与假命题",
    "file": "lessons/kk-math-93.html",
-   "sha": "44a5a04f77a43f82957208095005b6cd6273ebfccab6959443ea175ec2d74aff"
+   "sha": "31844f71ff113325dfa94c3a98c195558b23d7489d9e4592657f1bfe37611aec"
   },
   {
    "id": "kk-math-91",
@@ -250,7 +250,7 @@
    "subject": "哈语数学",
    "title": "同向运动：追及与落后",
    "file": "lessons/kk-math-91.html",
-   "sha": "261cd772b96c5e32ca499430d82d2f62bdc2359f389e20a59af3d7e1916ed310"
+   "sha": "643913a971bf4a3d2393b5692e7c1e55d01ae0944e0308203203b5ba6ff8d02a"
   }
  ]
 }
