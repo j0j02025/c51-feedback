@@ -243,6 +243,14 @@
    "title": "含数学内容的命题：真命题与假命题",
    "file": "lessons/kk-math-93.html",
    "sha": "44a5a04f77a43f82957208095005b6cd6273ebfccab6959443ea175ec2d74aff"
+  },
+  {
+   "id": "kk-math-91",
+   "no": 91,
+   "subject": "哈语数学",
+   "title": "同向运动：追及与落后",
+   "file": "lessons/kk-math-91.html",
+   "sha": "261cd772b96c5e32ca499430d82d2f62bdc2359f389e20a59af3d7e1916ed310"
   }
  ]
 }
