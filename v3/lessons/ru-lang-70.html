@@ -353,7 +353,7 @@ const LX=90,SGX=290,PLX=790,BX=935,RY=[150,230,310],CSZ=38;
 const ROWL=[[{ru:'1-е лицо',en:'1st person',zh:'第一人称'},70.31],[{ru:'2-е лицо',en:'2nd person',zh:'第二人称'},77.87],[{ru:'3-е лицо',en:'3rd person',zh:'第三人称'},83.5]];
 const ON_X=[SGX,SGX+130,SGX+260],ON_E=[['',84.529],['а',85.29],['о',86.26]];
 const GEN=[[{ru:'м. р.',en:'masc.',zh:'阳性'},113.32,'#e9e4d8',STEMINK],[{ru:'ж. р.',en:'fem.',zh:'阴性'},114.9,'#f7d9e9',MAG],[{ru:'ср. р.',en:'neut.',zh:'中性'},116.49,'#efe2cc',BROWN]];
-const BIG=[['',null],['а',85.29],['о',86.26],['и',87.01],['',113.32],['а',114.9],['о',116.49]].map(([e,t])=>['он'+e,e,t]);
+const BIG=[['',null],['а',85.29],['о',86.26],['',113.32],['а',114.9],['о',116.49]].map(([e,t])=>['он'+e,e,t]);
 const ZW3=[[83.5,92.14,690,RY[2],1.12],[108.23,118.73,690,335,1.12]];
 function sTable(T){cloth();hemSeam(T);motes(T,8,470,520);
  const c=cam(T,ZW3);g.save();zoom(c.cx,c.cy,c.z);
@@ -369,7 +369,8 @@ function sTable(T){cloth();hemSeam(T);motes(T,8,470,520);
  ON_E.forEach(([e,t0],i)=>arrive(T,t0,()=>tablePronoun('он'+e,e,ON_X[i],RY[2],CSZ,pulse(T,t0+.1,1.4))));
  arrive(T,87.01,()=>tablePronoun('они','и',PLX,RY[2],CSZ,pulse(T,87.1,1.4)));
  // the big он on the right changes its ending: ∅ -> а -> о -> и, and again for gender
- arrive(T,84.529,()=>swapCard(BIG,BX,200,48,T,0,tablePronoun),.5,0,-40);
+ // t4517 (final review, 97.1 s): no big они outside the table; the big card leaves at 87.01, comes back for gender (113.32) and leaves again after the last gender word, done before the next sentence (117.95-118.4)
+ arrive(T,84.529,()=>layer(T<100?1-lin(T,87.01,87.46):T<113.77?0:1-lin(T,117.95,118.4),()=>swapCard(BIG,BX,200,48,T,0,tablePronoun)),.5,0,-40);
  ring(T,97.11,103.84,SGX-14,RY[0]-36,ON_X[2]+128-SGX,RY[2]-RY[0]+72);
  ring(T,103.84,108.23,PLX-14,RY[0]-36,150,RY[2]-RY[0]+72);
  GEN.forEach(([l,t0,f,ink],i)=>arrive(T,t0,()=>{const s=LT(l),w=textWidth(s,22,'bold')+2*PADX(22);chip(s,ON_X[i]+52-w/2,368,22,f,ink,THREAD)},.5,0,-24));
