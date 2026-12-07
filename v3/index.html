@@ -46,6 +46,7 @@ button{border:0;border-radius:12px;cursor:pointer;background:#eef1f5;color:var(-
 #weekTabs button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);font-weight:700}
 #weekTabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 #weekNote{margin:8px 0 4px}
+.week-again{display:inline-block;margin:3px 0;padding:2px 9px;border-radius:999px;background:#c62828;color:#fff;font-size:12px;font-weight:800}
 .grp{padding:6px 16px 2px;font-size:13px;color:var(--mute);font-weight:700;letter-spacing:.04em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:8px 16px 24px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:92px}
@@ -438,7 +439,11 @@ const AUTH_SITE=location.hostname==="review.ooii.top" ||
 let reviewerRole=null, reviewerAdmin=false, roleSaving=false, roleError="";
 const KEY="c51tl:"+PAGE_ID;
 let FEISHU_NAME="", DATA=null, SHA={}, accountKey="";
-let selectedWeek=1;
+let selectedWeek=2;
+// J 261206:第二周由终审审全部;提过意见、还没点通过的老师,在自己那几节继续评审。
+const SIGN_OFF="Kaiyrgazy Akazhanov";
+const W2_OPEN={"sia-ru-72-pronouns": ["Botagoz Toleuovna", "汤心怡", "胡紫薇"], "sia-kk-atauseptik": ["Dilda Duisenbek"], "aiavatar-shikun-ru71": ["Botagoz Toleuovna"], "aiavatar-shikun-kk69": ["Dilda Duisenbek", "Nadiya Kadyrzhan"], "aiavatar-shikun-kkmath88": ["Dilda Duisenbek", "Nadiya Kadyrzhan", "叶尔那尔·波学"], "aiavatar-shikun-rumath86": ["Botagoz Toleuovna"], "aiavatar-sia-ru69": ["Botagoz Toleuovna"], "ru-dl-17": ["Botagoz Toleuovna", "汤心怡"], "kk-lang-70": ["Nadiya Kadyrzhan"], "kk-dl-18": ["胡紫薇"], "ru-math-90": ["Botagoz Toleuovna", "汤心怡"], "ru-math-89": ["Botagoz Toleuovna"], "ru-math-88": ["Botagoz Toleuovna", "汤心怡"], "kk-math-86": ["Nadiya Kadyrzhan"], "ru-lang-70": ["Botagoz Toleuovna"]};
+const canRecheck=l=>lessonWeek(l)===2&&(W2_OPEN[lid(l)]??[]).includes(FEISHU_NAME.trim());
 const lessonWeek=lesson=>Number(lesson.week??1)||1;
 const weekNoteKey=week=>week===1?"weekClosed":week===2?"weekFinal":"weekOpen";
 const draftKey=()=>accountKey?KEY+":"+accountKey:KEY;
@@ -524,7 +529,7 @@ const pickLang=()=>{try{const q=new URLSearchParams(location.search).get("lang")
 let LANG=pickLang();
 const REVIEW_UI={
   zh:{reviewWeeks:"评审周次",weekClosed:"本周已封版，不再收评审。",
-    weekFinal:"本周等终审 Kaiyrgazy Akazhanov 最后一审，其他老师不再评审。",weekOpen:"开放评审，所有老师都可以评。",
+    weekAgain:"等你再看",weekFinal:"本周等终审 Kaiyrgazy Akazhanov 最后一审；提过意见、还没点通过的老师，可以在标着「等你再看」的课上继续评审。",weekOpen:"开放评审，所有老师都可以评。",
     recheck:"待复查",stY:"没判",fixing:"修复中 · 意见将排入下一批",pending:"待处理",
     queued:"排队下一批",queuedBy:b=>"批次 "+b+" 结束后转待处理",wip:"本批修复中",sia:"待 Sia 判断",
     avatarPending:"待世昆处理",avatarQueuedBy:b=>"批次 "+b+" 结束后转待世昆处理",
@@ -542,7 +547,7 @@ const REVIEW_UI={
     formatVoteError:"投票未确认，请重试。",formatNoCount:"票数暂未加载",
     docT:(g,r,c,a)=>"看课评审 · 通过 "+g+" · 不通过 "+r+" · 待复查 "+c+" / "+a},
   en:{reviewWeeks:"Review weeks",weekClosed:"This week is closed and no longer accepts reviews.",
-    weekFinal:"Only Kaiyrgazy Akazhanov can complete the final review this week.",weekOpen:"Review is open to all teachers.",
+    weekAgain:"Please recheck",weekFinal:"This week is waiting for the final sign-off by Kaiyrgazy Akazhanov. If you left comments and have not passed the lesson yet, you can still review the lessons marked “Please recheck”.",weekOpen:"Review is open to all teachers.",
     recheck:"Ready for recheck",stY:"Not reviewed",fixing:"Fixes in progress · New feedback goes to the next batch",
     pending:"Pending",queued:"Queued for the next batch",queuedBy:b=>"Pending once batch "+b+" closes",
     avatarPending:"Awaiting action by Shikun",avatarQueuedBy:b=>"Awaiting action by Shikun once batch "+b+" closes",
@@ -560,7 +565,7 @@ const REVIEW_UI={
     formatVoteError:"Could not confirm your vote. Try again.",formatNoCount:"Vote count is unavailable",
     docT:(g,r,c,a)=>"Lesson review · Passed "+g+" · Failed "+r+" · Ready for recheck "+c+" / "+a},
   ru:{reviewWeeks:"Недели проверки",weekClosed:"Проверка за эту неделю завершена. Новые замечания не принимаются.",
-    weekFinal:"На этой неделе итоговую проверку проводит только Kaiyrgazy Akazhanov.",weekOpen:"Проверка открыта для всех учителей.",
+    weekAgain:"Проверьте ещё раз",weekFinal:"Неделя ждёт финальной проверки Kaiyrgazy Akazhanov. Если вы оставляли замечания и ещё не приняли урок, проверьте уроки с пометкой «Проверьте ещё раз».",weekOpen:"Проверка открыта для всех учителей.",
     recheck:"На повторной проверке",stY:"Не оценено",fixing:"Идёт исправление · Новые замечания войдут в следующий пакет",
     pending:"Ожидает обработки",queued:"В очереди на следующий пакет",queuedBy:b=>"Ожидает завершения пакета "+b,
     avatarPending:"Ожидает действий Шикуна",avatarQueuedBy:b=>"Ожидает действий Шикуна после завершения пакета "+b,
@@ -578,7 +583,7 @@ const REVIEW_UI={
     formatVoteError:"Не удалось подтвердить голос. Попробуйте снова.",formatNoCount:"Число голосов пока недоступно",
     docT:(g,r,c,a)=>"Оценка уроков · Принято "+g+" · Не принято "+r+" · На повторной проверке "+c+" / "+a},
   kk:{reviewWeeks:"Сараптау апталары",weekClosed:"Бұл апта жабылды, жаңа пікірлер қабылданбайды.",
-    weekFinal:"Бұл аптадағы қорытынды сараптауды тек Kaiyrgazy Akazhanov жүргізеді.",weekOpen:"Сараптауға барлық мұғалім қатыса алады.",
+    weekAgain:"Қайта қараңыз",weekFinal:"Бұл апта Kaiyrgazy Akazhanov-тың соңғы тексеруін күтуде. Пікір қалдырып, сабақты әлі қабылдамаған болсаңыз, «Қайта қараңыз» белгісі бар сабақтарды тексере аласыз.",weekOpen:"Сараптауға барлық мұғалім қатыса алады.",
     recheck:"Қайта тексеруге дайын",stY:"Бағаланбаған",fixing:"Түзетіліп жатыр · Жаңа пікірлер келесі топтамаға қосылады",
     pending:"Өңдеуді күтуде",queued:"Келесі топтама кезегінде",queuedBy:b=>b+" топтамасы аяқталғанын күтуде",
     avatarPending:"Шикунның өңдеуін күтуде",avatarQueuedBy:b=>b+" топтамасы аяқталған соң Шикунның өңдеуін күтуде",
@@ -1346,10 +1351,12 @@ function renderLessonFormat(card,lesson){
 function setupWeekTabs(){
   const weeks=[...new Set([1,...DATA.lessons.map(lessonWeek)])].sort((a,b)=>a-b);
   const requested=Number(new URLSearchParams(location.search).get("week"));
-  selectedWeek=weeks.includes(requested)?requested:weeks[weeks.length-1];
+  // J 261206:页签顺序 2 → 3 → … → 1,默认第一个。
+  const order=[...weeks.filter(w=>w>1),1];
+  selectedWeek=weeks.includes(requested)?requested:order[0];
   const tabs=$("weekTabs");
   tabs.replaceChildren();
-  for(const week of weeks){
+  for(const week of order){
     const button=document.createElement("button");
     button.type="button";
     button.dataset.week=week;
@@ -1417,6 +1424,7 @@ function renderHome(){
         }
       }
       b.querySelector(".tt").textContent=tr(l.title);
+      if(ok&&canRecheck(l)){const again=document.createElement("div");again.className="week-again";again.textContent=T("weekAgain");b.querySelector(".hd").after(again)}
       const open=b.querySelector(".card-open");
       open.setAttribute("aria-label",[lbl(l),tr(l.title),label&&T(label)].filter(Boolean).join(" · "));
       open.disabled=!ok;
@@ -1670,7 +1678,7 @@ function discardDraft(l,it){
 }
 function reviewClosed(l){
   const week=lessonWeek(l);
-  return week===1||(week===2&&FEISHU_NAME.trim()!=="Kaiyrgazy Akazhanov");
+  return week===1||(week===2&&FEISHU_NAME.trim()!==SIGN_OFF&&!canRecheck(l));
 }
 function frozenBlock(l){
   if(!l||!reviewClosed(l))return false;
