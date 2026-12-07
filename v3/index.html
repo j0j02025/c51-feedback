@@ -949,6 +949,12 @@ function lessonFrameLoaded() {
   try {
     const href = frame.contentWindow.location.href;
     if (href === "about:blank") return;
+    // Archived Week 1 files load their verified HTML into the same player document.
+    if (frame.contentDocument.documentElement.hasAttribute("data-c51-archive-pending")) {
+      clearTimeout(lessonReadyTimer);
+      lessonReadyTimer = setTimeout(lessonFrameLoaded, 250);
+      return;
+    }
     viewing.ready = href === viewing.key &&
       !frame.contentDocument.documentElement.hasAttribute("data-c51-unavailable");
   } catch {

@@ -259,6 +259,110 @@
    "title": "用一段短片讲清过程：插入与裁剪视频",
    "file": "lessons/ru-dl-19.html",
    "sha": "5f54e6c835d1698e316977f0d9c7b56d9936f974b10a6e047ed774908c976566"
+  },
+  {
+   "id": "ru-lang-68-c",
+   "no": 68,
+   "subject": "俄语",
+   "title": "数词词组、句子与形态分析（第一课，含抄写）｜风的力量",
+   "file": "lessons/ru-lang-68-c.html",
+   "sha": "bb03a7eb814de20af60645e3d0e24ce9d86d5fe144aaed39769ca9b653303634"
+  },
+  {
+   "id": "ru-dl-16-c",
+   "no": 16,
+   "subject": "俄语数字素养",
+   "title": "演示文稿所需的信息",
+   "file": "lessons/ru-dl-16-c.html",
+   "sha": "b65afe00f63d0f48463f78f08ad28c7bf3fb09301d58a2019c3ab0b8f2a1430c"
+  },
+  {
+   "id": "ru-math-81-c",
+   "no": 81,
+   "subject": "俄语数学",
+   "title": "数量关系与圆形图",
+   "file": "lessons/ru-math-81-c.html",
+   "sha": "b25a6ff9654bade5ce237ee593de7f1525c1c63de3b916b04d04fe1793a7eade"
+  },
+  {
+   "id": "ru-math-83-c",
+   "no": 83,
+   "subject": "俄语数学",
+   "title": "单位面积产量（巩固）",
+   "file": "lessons/ru-math-83-c.html",
+   "sha": "004ef1e71b1163f8dbb0de41a3b565f7232de1c82ae73531c3057eb576478ad2"
+  },
+  {
+   "id": "ru-math-84-c",
+   "no": 84,
+   "subject": "俄语数学",
+   "title": "图像",
+   "file": "lessons/ru-math-84-c.html",
+   "sha": "ecde86cf333a01a8edaebcadf930353c89f066ae137afbe0b3cc5b594ff8e545"
+  },
+  {
+   "id": "ru-math-85-c",
+   "no": 85,
+   "subject": "俄语数学",
+   "title": "解决问题",
+   "file": "lessons/ru-math-85-c.html",
+   "sha": "151e250ddad32d0cf9fc14ff637de79a0c7f5ae5b5ee66643fa066f5d4943777"
+  },
+  {
+   "id": "kk-lang-65-c",
+   "no": 65,
+   "subject": "哈语",
+   "title": "词法世界之旅",
+   "file": "lessons/kk-lang-65-c.html",
+   "sha": "eea42752d772191382e464dbdc73860a3892c1ffb48fc0f475aa540255e9c8b2"
+  },
+  {
+   "id": "kk-lang-66-c",
+   "no": 66,
+   "subject": "哈语",
+   "title": "词类",
+   "file": "lessons/kk-lang-66-c.html",
+   "sha": "ef6e05ddfa08aa6c456a55e7108ef13145f0cf8c42ee5414efa4e1cdee2a529d"
+  },
+  {
+   "id": "kk-lang-67-rb",
+   "no": 67,
+   "subject": "哈语",
+   "title": "名词（第一课）(重构版)",
+   "file": "lessons/kk-lang-67-rb.html",
+   "sha": "d8abd94841e49e7d4c80049519653d5cc1b4653a0fd61178e441f223786e37e9"
+  },
+  {
+   "id": "kk-dl-17-c",
+   "no": 17,
+   "subject": "哈语数字素养",
+   "title": "演示文稿所需的信息",
+   "file": "lessons/kk-dl-17-c.html",
+   "sha": "071033f1c7de174cd12262ad8055326eea288d78681cacc968b286e99b7c3055"
+  },
+  {
+   "id": "kk-math-81",
+   "no": 81,
+   "subject": "哈语数学",
+   "title": "数量关系与圆形图",
+   "file": "lessons/kk-math-81.html",
+   "sha": "bb8a58aa4e7b1ce1fb861552c176170734520886601dd5924b61d85d0edb98b2"
+  },
+  {
+   "id": "kk-math-84-c",
+   "no": 84,
+   "subject": "哈语数学",
+   "title": "图像",
+   "file": "lessons/kk-math-84-c.html",
+   "sha": "7ab07b14c6c4143f4f48671c55134b017c262bc6ad614f689fd9f225ded1e845"
+  },
+  {
+   "id": "kk-math-85-c",
+   "no": 85,
+   "subject": "哈语数学",
+   "title": "解决问题",
+   "file": "lessons/kk-math-85-c.html",
+   "sha": "0827e43d4a2ea3a1a52fbc7e7e79f535de6aa68e5e1cb50126a658c0a9b09efd"
   }
  ]
 }
