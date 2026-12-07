@@ -266,7 +266,7 @@
    "subject": "俄语",
    "title": "数词词组、句子与形态分析（第一课，含抄写）｜风的力量",
    "file": "lessons/ru-lang-68-c.html",
-   "sha": "bb03a7eb814de20af60645e3d0e24ce9d86d5fe144aaed39769ca9b653303634"
+   "sha": "84439d70bd8881d280cb6f3b80b6ed93c15ca9a3821a86f8471b298d92f95c36"
   },
   {
    "id": "ru-dl-16-c",
@@ -274,7 +274,7 @@
    "subject": "俄语数字素养",
    "title": "演示文稿所需的信息",
    "file": "lessons/ru-dl-16-c.html",
-   "sha": "b65afe00f63d0f48463f78f08ad28c7bf3fb09301d58a2019c3ab0b8f2a1430c"
+   "sha": "3b92ac89222c2aa706d1fed74583ec0fb7066da5ed669d8d96dc25336f4e5f53"
   },
   {
    "id": "ru-math-81-c",
@@ -282,7 +282,7 @@
    "subject": "俄语数学",
    "title": "数量关系与圆形图",
    "file": "lessons/ru-math-81-c.html",
-   "sha": "b25a6ff9654bade5ce237ee593de7f1525c1c63de3b916b04d04fe1793a7eade"
+   "sha": "c388930e60340e95ce202bcbfd99a9f867f72c04104cdaa84bbd19b5b9b2c829"
   },
   {
    "id": "ru-math-83-c",
@@ -290,7 +290,7 @@
    "subject": "俄语数学",
    "title": "单位面积产量（巩固）",
    "file": "lessons/ru-math-83-c.html",
-   "sha": "004ef1e71b1163f8dbb0de41a3b565f7232de1c82ae73531c3057eb576478ad2"
+   "sha": "aa84bf23b0a202484279d68df3c1f3f35b71238c3ed854685e1244beb501327b"
   },
   {
    "id": "ru-math-84-c",
@@ -298,7 +298,7 @@
    "subject": "俄语数学",
    "title": "图像",
    "file": "lessons/ru-math-84-c.html",
-   "sha": "ecde86cf333a01a8edaebcadf930353c89f066ae137afbe0b3cc5b594ff8e545"
+   "sha": "82a5c3e63ecbff925727e4018108d9d69c11e5dc8ecf7f3a0e8f1d33ddad2aa7"
   },
   {
    "id": "ru-math-85-c",
@@ -306,7 +306,7 @@
    "subject": "俄语数学",
    "title": "解决问题",
    "file": "lessons/ru-math-85-c.html",
-   "sha": "151e250ddad32d0cf9fc14ff637de79a0c7f5ae5b5ee66643fa066f5d4943777"
+   "sha": "41ba4edbf626fce109fe1cb94cef652dfaf4ae791d3764bd77b5725380398605"
   },
   {
    "id": "kk-lang-65-c",
@@ -314,7 +314,7 @@
    "subject": "哈语",
    "title": "词法世界之旅",
    "file": "lessons/kk-lang-65-c.html",
-   "sha": "eea42752d772191382e464dbdc73860a3892c1ffb48fc0f475aa540255e9c8b2"
+   "sha": "c757a8de1534feb32b7e081f3ea57966434467143a458662e3ab16403f439e60"
   },
   {
    "id": "kk-lang-66-c",
@@ -322,7 +322,7 @@
    "subject": "哈语",
    "title": "词类",
    "file": "lessons/kk-lang-66-c.html",
-   "sha": "ef6e05ddfa08aa6c456a55e7108ef13145f0cf8c42ee5414efa4e1cdee2a529d"
+   "sha": "7178278186575bb229b518bab5960fb8c130b01549064b33d26f6cdb88abff9c"
   },
   {
    "id": "kk-lang-67-rb",
@@ -330,7 +330,7 @@
    "subject": "哈语",
    "title": "名词（第一课）(重构版)",
    "file": "lessons/kk-lang-67-rb.html",
-   "sha": "d8abd94841e49e7d4c80049519653d5cc1b4653a0fd61178e441f223786e37e9"
+   "sha": "c6227bbac5224178cb6792fd6f3342321c5f475013835f81e9bb8e50d0d66770"
   },
   {
    "id": "kk-dl-17-c",
@@ -338,7 +338,7 @@
    "subject": "哈语数字素养",
    "title": "演示文稿所需的信息",
    "file": "lessons/kk-dl-17-c.html",
-   "sha": "071033f1c7de174cd12262ad8055326eea288d78681cacc968b286e99b7c3055"
+   "sha": "9af86ec204e7708dc5902ab26f3c2c82b5b72db76f35e2d03de998f049a59062"
   },
   {
    "id": "kk-math-81",
@@ -346,7 +346,7 @@
    "subject": "哈语数学",
    "title": "数量关系与圆形图",
    "file": "lessons/kk-math-81.html",
-   "sha": "bb8a58aa4e7b1ce1fb861552c176170734520886601dd5924b61d85d0edb98b2"
+   "sha": "71d8b1108a771bb9f0fd42e03635d3de76dbe8a38eaa2f0d093cba9f7b289fe8"
   },
   {
    "id": "kk-math-84-c",
@@ -354,7 +354,7 @@
    "subject": "哈语数学",
    "title": "图像",
    "file": "lessons/kk-math-84-c.html",
-   "sha": "7ab07b14c6c4143f4f48671c55134b017c262bc6ad614f689fd9f225ded1e845"
+   "sha": "31ac077931be8f4b3db727e44229c6370178dedebf7dc5c5c47c490f3bb0bf1a"
   },
   {
    "id": "kk-math-85-c",
@@ -362,7 +362,7 @@
    "subject": "哈语数学",
    "title": "解决问题",
    "file": "lessons/kk-math-85-c.html",
-   "sha": "0827e43d4a2ea3a1a52fbc7e7e79f535de6aa68e5e1cb50126a658c0a9b09efd"
+   "sha": "b10627fded9ab93c511be844a0e5cb98c8164ba870e578c497dd0f9b7c2af410"
   }
  ]
 }
