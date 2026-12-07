@@ -235,6 +235,14 @@
    "title": "“所有长方形都是正方形”，哪一个图形能推翻这句话？",
    "file": "lessons/kk-math-94.html",
    "sha": "e0324b97282466a4e2a1163d949e623be79f8116922cd31b8fa5fdf70c3dc2f9"
+  },
+  {
+   "id": "kk-math-93",
+   "no": 93,
+   "subject": "哈语数学",
+   "title": "含数学内容的命题：真命题与假命题",
+   "file": "lessons/kk-math-93.html",
+   "sha": "44a5a04f77a43f82957208095005b6cd6273ebfccab6959443ea175ec2d74aff"
   }
  ]
 }
