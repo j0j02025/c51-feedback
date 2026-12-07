@@ -1,27 +1,3 @@
-<!doctype html>
-<html data-c51-archive-pending><head><meta charset="utf-8"><title>Week 1</title></head>
-<body>
-<p id="status" role="status">正在加载第一周课件 · Loading Week 1 lesson</p>
-<script>
-(async () => {
-  try {
-    const response = await fetch("https://raw.githubusercontent.com/j0j02025/c51-feedback/fe16e7970e49e3fc88b695002eab1d47768eb6f6/v3/lessons/kk-lang-66-c.html", {
-      credentials: "omit",
-      integrity: "sha256-cXgngYZXW7IptRi6tZYPuMEwsBVJBksz0m9s24ir/5w=",
-      signal: AbortSignal.timeout(90000),
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const lesson = await response.text();
-    document.open();
-    document.write(lesson);
-    document.close();
-  } catch (error) {
-    document.documentElement.removeAttribute("data-c51-archive-pending");
-    document.documentElement.setAttribute("data-c51-unavailable", "");
-    document.getElementById("status").textContent =
-      "课件加载失败，请刷新重试 · Could not load the lesson. Reload to retry.";
-    console.error(error);
-  }
-})();
-</script>
-</body></html>
+version https://git-lfs.github.com/spec/v1
+oid sha256:7178278186575bb229b518bab5960fb8c130b01549064b33d26f6cdb88abff9c
+size 38863918
