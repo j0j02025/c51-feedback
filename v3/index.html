@@ -41,6 +41,11 @@ button{border:0;border-radius:12px;cursor:pointer;background:#eef1f5;color:var(-
 .top .sp{flex:1}
 .last{outline:3px solid #f5b301;outline-offset:2px}
 #whoBtn{min-height:44px;padding:6px 14px;font-weight:700}
+#weekPicker{padding:12px 16px 0}
+#weekTabs{display:flex;flex-wrap:wrap;gap:8px}
+#weekTabs button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);font-weight:700}
+#weekTabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+#weekNote{margin:8px 0 4px}
 .grp{padding:6px 16px 2px;font-size:13px;color:var(--mute);font-weight:700;letter-spacing:.04em}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:8px 16px 24px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:92px}
@@ -350,6 +355,10 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
   <button id="switchRole" type="button" data-i="switchRole"></button>
 </div></div></div>
 <div id="loadNotice" role="status" hidden style="padding:10px 16px;background:#fff6db"><span id="loadNoticeText"></span> <button id="loadRetry" type="button"></button></div>
+<div id="weekPicker" hidden>
+  <div id="weekTabs" role="group"></div>
+  <p id="weekNote" role="status"></p>
+</div>
 <div id="home"></div>
 
 <div id="player">
@@ -429,6 +438,9 @@ const AUTH_SITE=location.hostname==="review.ooii.top" ||
 let reviewerRole=null, reviewerAdmin=false, roleSaving=false, roleError="";
 const KEY="c51tl:"+PAGE_ID;
 let FEISHU_NAME="", DATA=null, SHA={}, accountKey="";
+let selectedWeek=1;
+const lessonWeek=lesson=>Number(lesson.week??1)||1;
+const weekNoteKey=week=>week===1?"weekClosed":week===2?"weekFinal":"weekOpen";
 const draftKey=()=>accountKey?KEY+":"+accountKey:KEY;
 function readDraft(key){
   try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}
@@ -511,7 +523,9 @@ const pickLang=()=>{try{const q=new URLSearchParams(location.search).get("lang")
   const n=(navigator.language||"").toLowerCase().slice(0,2);return UI[n]?n:"zh"};
 let LANG=pickLang();
 const REVIEW_UI={
-  zh:{recheck:"待复查",stY:"没判",fixing:"修复中 · 意见将排入下一批",pending:"待处理",
+  zh:{reviewWeeks:"评审周次",weekClosed:"本周已封版，不再收评审。",
+    weekFinal:"本周等终审 Kaiyrgazy Akazhanov 最后一审，其他老师不再评审。",weekOpen:"开放评审，所有老师都可以评。",
+    recheck:"待复查",stY:"没判",fixing:"修复中 · 意见将排入下一批",pending:"待处理",
     queued:"排队下一批",queuedBy:b=>"批次 "+b+" 结束后转待处理",wip:"本批修复中",sia:"待 Sia 判断",
     avatarPending:"待世昆处理",avatarQueuedBy:b=>"批次 "+b+" 结束后转待世昆处理",
     batchLabel:b=>"批次 "+b,mergedInto:(sub,idx)=>"合并至 #"+sub+":"+idx,
@@ -527,7 +541,9 @@ const REVIEW_UI={
     formatQuestion:"认为这个展现形式适合本节课么?",formatUp:"适合",formatDown:"不适合",
     formatVoteError:"投票未确认，请重试。",formatNoCount:"票数暂未加载",
     docT:(g,r,c,a)=>"看课评审 · 通过 "+g+" · 不通过 "+r+" · 待复查 "+c+" / "+a},
-  en:{recheck:"Ready for recheck",stY:"Not reviewed",fixing:"Fixes in progress · New feedback goes to the next batch",
+  en:{reviewWeeks:"Review weeks",weekClosed:"This week is closed and no longer accepts reviews.",
+    weekFinal:"Only Kaiyrgazy Akazhanov can complete the final review this week.",weekOpen:"Review is open to all teachers.",
+    recheck:"Ready for recheck",stY:"Not reviewed",fixing:"Fixes in progress · New feedback goes to the next batch",
     pending:"Pending",queued:"Queued for the next batch",queuedBy:b=>"Pending once batch "+b+" closes",
     avatarPending:"Awaiting action by Shikun",avatarQueuedBy:b=>"Awaiting action by Shikun once batch "+b+" closes",
     wip:"Being fixed in this batch",sia:"Awaiting Sia’s decision",batchLabel:b=>"Batch "+b,mergedInto:(sub,idx)=>"Merged into #"+sub+":"+idx,
@@ -543,7 +559,9 @@ const REVIEW_UI={
     formatQuestion:"Do you think this format suits the lesson?",formatUp:"Suitable",formatDown:"Unsuitable",
     formatVoteError:"Could not confirm your vote. Try again.",formatNoCount:"Vote count is unavailable",
     docT:(g,r,c,a)=>"Lesson review · Passed "+g+" · Failed "+r+" · Ready for recheck "+c+" / "+a},
-  ru:{recheck:"На повторной проверке",stY:"Не оценено",fixing:"Идёт исправление · Новые замечания войдут в следующий пакет",
+  ru:{reviewWeeks:"Недели проверки",weekClosed:"Проверка за эту неделю завершена. Новые замечания не принимаются.",
+    weekFinal:"На этой неделе итоговую проверку проводит только Kaiyrgazy Akazhanov.",weekOpen:"Проверка открыта для всех учителей.",
+    recheck:"На повторной проверке",stY:"Не оценено",fixing:"Идёт исправление · Новые замечания войдут в следующий пакет",
     pending:"Ожидает обработки",queued:"В очереди на следующий пакет",queuedBy:b=>"Ожидает завершения пакета "+b,
     avatarPending:"Ожидает действий Шикуна",avatarQueuedBy:b=>"Ожидает действий Шикуна после завершения пакета "+b,
     wip:"Исправляется в текущем пакете",sia:"Ожидает решения Sia",batchLabel:b=>"Пакет "+b,mergedInto:(sub,idx)=>"Объединено с #"+sub+":"+idx,
@@ -559,7 +577,9 @@ const REVIEW_UI={
     formatQuestion:"Подходит ли этот формат для урока?",formatUp:"Подходит",formatDown:"Не подходит",
     formatVoteError:"Не удалось подтвердить голос. Попробуйте снова.",formatNoCount:"Число голосов пока недоступно",
     docT:(g,r,c,a)=>"Оценка уроков · Принято "+g+" · Не принято "+r+" · На повторной проверке "+c+" / "+a},
-  kk:{recheck:"Қайта тексеруге дайын",stY:"Бағаланбаған",fixing:"Түзетіліп жатыр · Жаңа пікірлер келесі топтамаға қосылады",
+  kk:{reviewWeeks:"Сараптау апталары",weekClosed:"Бұл апта жабылды, жаңа пікірлер қабылданбайды.",
+    weekFinal:"Бұл аптадағы қорытынды сараптауды тек Kaiyrgazy Akazhanov жүргізеді.",weekOpen:"Сараптауға барлық мұғалім қатыса алады.",
+    recheck:"Қайта тексеруге дайын",stY:"Бағаланбаған",fixing:"Түзетіліп жатыр · Жаңа пікірлер келесі топтамаға қосылады",
     pending:"Өңдеуді күтуде",queued:"Келесі топтама кезегінде",queuedBy:b=>b+" топтамасы аяқталғанын күтуде",
     avatarPending:"Шикунның өңдеуін күтуде",avatarQueuedBy:b=>b+" топтамасы аяқталған соң Шикунның өңдеуін күтуде",
     wip:"Осы топтамада түзетіліп жатыр",sia:"Sia шешімі күтілуде",batchLabel:b=>"Топтама "+b,mergedInto:(sub,idx)=>"#"+sub+":"+idx+" пікірімен біріктірілді",
@@ -1064,7 +1084,6 @@ function applyManifest(manifest, cached) {
     SHA = shas;
     loadReviewStatus();
     renderHome();
-    updatePreloadOrder();
     if (viewing && !viewing.pending) {
       const latest = preloadLessons.get(curLesson().file);
       $("pNewVersion").hidden = !latest || latest.key === viewing.key;
@@ -1251,7 +1270,8 @@ async function loadFormatVotes(){
 }
 
 async function saveFormatVote(id,vote){
-  if(formatVotePending.has(id))return;
+  const lesson=DATA.lessons.find(l=>lid(l)===id);
+  if(!lesson||frozenBlock(lesson)||formatVotePending.has(id))return;
   if(!AUTH_SITE){
     location.assign("https://review.ooii.top/v3/?"+new URLSearchParams({lang:LANG}));
     return;
@@ -1323,9 +1343,40 @@ function renderLessonFormat(card,lesson){
   paintFormatVote(card);
 }
 
+function setupWeekTabs(){
+  const weeks=[...new Set([1,...DATA.lessons.map(lessonWeek)])].sort((a,b)=>a-b);
+  const requested=Number(new URLSearchParams(location.search).get("week"));
+  selectedWeek=weeks.includes(requested)?requested:weeks[weeks.length-1];
+  const tabs=$("weekTabs");
+  tabs.replaceChildren();
+  for(const week of weeks){
+    const button=document.createElement("button");
+    button.type="button";
+    button.dataset.week=week;
+    button.textContent="Week "+week;
+    button.setAttribute("aria-controls","home");
+    button.onclick=()=>{
+      if(week===selectedWeek)return;
+      selectedWeek=week;
+      const url=new URL(location.href);
+      url.searchParams.set("week",String(week));
+      history.replaceState(history.state,"",url);
+      updateRoleView();
+    };
+    tabs.appendChild(button);
+  }
+  $("weekPicker").hidden=false;
+}
+
 function renderHome(){
+  $("weekTabs").setAttribute("aria-label",T("reviewWeeks"));
+  for(const button of $("weekTabs").children){
+    button.setAttribute("aria-pressed",String(Number(button.dataset.week)===selectedWeek));
+  }
+  const note=T(weekNoteKey(selectedWeek));
+  if($("weekNote").textContent!==note)$("weekNote").textContent=note;
   if(!AUTH_SITE)$("whoBtn").textContent=st.name?("👤 "+st.name):T("who");
-  const groups=[], lessons=visibleLessons();
+  const groups=[], lessons=visibleLessons().filter(l=>lessonWeek(l)===selectedWeek);
   lessons.forEach(l=>{let g=groups.find(x=>x.s===l.subject);if(!g)groups.push(g={s:l.subject,ls:[]});g.ls.push(l)});
   const h=$("home");
   // Status and language changes rebuild the cards. Keep cover requests in flight.
@@ -1387,6 +1438,7 @@ function renderHome(){
     h.appendChild(c);
   });
   document.title=AUTH_SITE&&reviewerRole===null?T("title"):T("docT")(ng,nr,nc,ready.length);
+  updatePreloadOrder();
   pumpThumbs();
 }
 
@@ -1519,6 +1571,7 @@ async function openLesson(l){
   st.cur=lid(l);save();
   $("player").classList.add("on");
   $("home").style.display="none";
+  $("weekPicker").hidden=true;
   document.querySelector(".top").style.display="none";
   setTtl(l);
   startLessonLoading(l);
@@ -1551,6 +1604,7 @@ async function closeLesson(){
   $("lesson").src="about:blank";
   document.querySelector(".top").style.display="";
   $("home").style.display="";
+  $("weekPicker").hidden=false;
   renderHome();
   loadSummary();
   loadFormatVotes();
@@ -1605,7 +1659,7 @@ function renderList(){
     d.querySelector(".tm").onclick=()=>{seek(it.s);pause()};
     addCommentActions(d,it,()=>{
       if(it.id)removeComment(it);
-      else discardDraft(l,it);
+      else if(!frozenBlock(l))discardDraft(l,it);
     });
     box.appendChild(d);
   }
@@ -1614,8 +1668,16 @@ function discardDraft(l,it){
   st.c[lid(l)]=(st.c[lid(l)]||[]).filter(comment=>comment!==it);
   save();renderList();
 }
-// 第一周封版，旧目录未标周次的课也属于第一周。
-function frozenBlock(l){if(!l||(l.week??1)!==1)return false;alert("已封版，此轮评论窗口关闭。\nThis review round is closed. / Бұл кезеңде пікір қабылдау жабылды. / Этот раунд проверки завершён, комментарии закрыты.");return true}
+function reviewClosed(l){
+  const week=lessonWeek(l);
+  return week===1||(week===2&&FEISHU_NAME.trim()!=="Kaiyrgazy Akazhanov");
+}
+function frozenBlock(l){
+  if(!l||!reviewClosed(l))return false;
+  alert(lessonWeek(l)===2?T("weekFinal"):
+    "已封版，此轮评论窗口关闭。\nThis review round is closed. / Бұл кезеңде пікір қабылдау жабылды. / Этот раунд проверки завершён, комментарии закрыты.");
+  return true;
+}
 function openComment(it=null){
   const l=curLesson();if(!l||(!it&&!viewing?.ready))return;
   if(frozenBlock(l))return;
@@ -1640,6 +1702,7 @@ function configureCommentForm(followup){
   else $("txt").removeAttribute("maxlength");
 }
 function openFollowup(l,reply){
+  if(frozenBlock(l))return;
   const sha=viewedSha(l);
   if(!viewing?.ready||!sha){toast(T("noSha"));return}
   followupDraft={lesson:lid(l),reply_id:reply.id,sha,account:accountKey};
@@ -1961,7 +2024,7 @@ function queueLegacyPasses(){
       if(record?.v!=="g"||record.migrated||typeof record.sha!=="string"||
           !/^(?:[a-f0-9]{8}|[a-f0-9]{64})$/.test(record.sha))continue;
       const lesson=lessons.get(id)??lessons.get(id+"-c");
-      if(!lesson||mine(lesson)!=="unreviewed")continue;
+      if(!lesson||reviewClosed(lesson)||mine(lesson)!=="unreviewed")continue;
       candidates.push({key,id,lesson:lid(lesson),sha:record.sha});
     }
   }
@@ -2142,8 +2205,6 @@ function updateRoleView(){
   if(!DATA)return;
   stopPreload();
   renderHome();
-  updatePreloadOrder();
-  schedulePreload();
 }
 
 async function chooseRole(role){
@@ -2221,9 +2282,7 @@ async function loadCatalog(){
     const r=await fetch("lessons.json",{cache:"no-cache"});
     if(!r.ok)throw new Error("Catalog unavailable");
     const d=await r.json(); if(!Array.isArray(d.lessons))throw new Error("Invalid catalog");
-    const WEEK=Number(new URLSearchParams(location.search).get("week"))||0;
-    if(WEEK)d.lessons=d.lessons.filter(l=>(l.week||1)===WEEK);
-    DATA=d; clearLoadError("catalog"); renderHome();
+    DATA=d; setupWeekTabs(); clearLoadError("catalog"); renderHome();
     loadSummary(); loadReviewStatus(); loadFormatVotes();
     // Covers go first; lessons start the moment the last cover settles.
     preloadStart=0;
