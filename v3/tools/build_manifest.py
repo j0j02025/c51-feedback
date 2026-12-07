@@ -10,15 +10,7 @@ V3 = Path(__file__).resolve().parents[1]
 PAGE = {"id": "c51-feedback-v3", "title": "C51 看课评审 v3"}
 
 
-POINTER = re.compile(rb"version https://git-lfs\.github\.com/spec/v1\noid sha256:([a-f0-9]{64})\nsize \d+\n?")
-
-
 def digest(path):
-    # t4509/t4521: a lesson moved to R2 is a pointer here (git-LFS text format); its sha is the oid (= sha256 of the HTML)
-    if path.stat().st_size < 400:
-        match = POINTER.fullmatch(path.read_bytes())
-        if match:
-            return match.group(1).decode()
     sha = hashlib.sha256()
     with path.open("rb") as source:
         for chunk in iter(lambda: source.read(1024 * 1024), b""):

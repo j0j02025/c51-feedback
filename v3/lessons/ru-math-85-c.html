@@ -1,3 +1,27 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:41ba4edbf626fce109fe1cb94cef652dfaf4ae791d3764bd77b5725380398605
-size 7356477
+<!doctype html>
+<html data-c51-archive-pending><head><meta charset="utf-8"><title>Week 1</title></head>
+<body>
+<p id="status" role="status">正在加载第一周课件 · Loading Week 1 lesson</p>
+<script>
+(async () => {
+  try {
+    const response = await fetch("https://raw.githubusercontent.com/j0j02025/c51-feedback/fe16e7970e49e3fc88b695002eab1d47768eb6f6/v3/lessons/ru-math-85-c.html", {
+      credentials: "omit",
+      integrity: "sha256-QbpO2/Ym/OEJ/hy5TO9lLfr0rnkdN2S9d7VyU4A5hgU=",
+      signal: AbortSignal.timeout(90000),
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const lesson = await response.text();
+    document.open();
+    document.write(lesson);
+    document.close();
+  } catch (error) {
+    document.documentElement.removeAttribute("data-c51-archive-pending");
+    document.documentElement.setAttribute("data-c51-unavailable", "");
+    document.getElementById("status").textContent =
+      "课件加载失败，请刷新重试 · Could not load the lesson. Reload to retry.";
+    console.error(error);
+  }
+})();
+</script>
+</body></html>
