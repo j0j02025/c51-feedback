@@ -463,12 +463,12 @@ let reviewerRole=null, reviewerAdmin=false, roleSaving=false, roleError="";
 const KEY="c51tl:"+PAGE_ID;
 let FEISHU_NAME="", DATA=null, SHA={}, accountKey="";
 let selectedWeek=2;
-// J 261206:第二周由终审审全部;提过意见、还没点通过的老师,在自己那几节继续评审。
+// 第二周 261207 封板(终审 Kaiyrgazy 已过,C518)。
 const SIGN_OFF="Kaiyrgazy Akazhanov";
-const W2_OPEN={"sia-ru-72-pronouns": ["Botagoz Toleuovna", "汤心怡", "胡紫薇"], "sia-kk-atauseptik": ["Dilda Duisenbek"], "aiavatar-shikun-ru71": ["Botagoz Toleuovna"], "aiavatar-shikun-kk69": ["Dilda Duisenbek", "Nadiya Kadyrzhan"], "aiavatar-shikun-kkmath88": ["Dilda Duisenbek", "Nadiya Kadyrzhan", "叶尔那尔·波学"], "aiavatar-shikun-rumath86": ["Botagoz Toleuovna"], "aiavatar-sia-ru69": ["Botagoz Toleuovna"], "ru-dl-17": ["Botagoz Toleuovna", "汤心怡"], "kk-lang-70": ["Nadiya Kadyrzhan"], "kk-dl-18": ["胡紫薇"], "ru-math-90": ["Botagoz Toleuovna", "汤心怡"], "ru-math-89": ["Botagoz Toleuovna"], "ru-math-88": ["Botagoz Toleuovna", "汤心怡"], "kk-math-86": ["Nadiya Kadyrzhan"], "ru-lang-70": ["Botagoz Toleuovna"]};
+const W2_OPEN={};
 const canRecheck=l=>lessonWeek(l)===2&&(W2_OPEN[lid(l)]??[]).includes(FEISHU_NAME.trim());
 const lessonWeek=lesson=>Number(lesson.week??1)||1;
-const weekNoteKey=week=>week===1?"weekClosed":week===2?"weekFinal":"weekOpen";
+const weekNoteKey=week=>week<=2?"weekClosed":"weekOpen";
 const draftKey=()=>accountKey?KEY+":"+accountKey:KEY;
 function readDraft(key){
   try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}
@@ -1715,11 +1715,11 @@ function discardDraft(l,it){
 }
 function reviewClosed(l){
   const week=lessonWeek(l);
-  return week===1||(week===2&&FEISHU_NAME.trim()!==SIGN_OFF&&!canRecheck(l));
+  return week===1||week===2;
 }
 function frozenBlock(l){
   if(!l||!reviewClosed(l))return false;
-  alert(lessonWeek(l)===2?T("weekFinal"):
+  alert(
     "已封版，此轮评论窗口关闭。\nThis review round is closed. / Бұл кезеңде пікір қабылдау жабылды. / Этот раунд проверки завершён, комментарии закрыты.");
   return true;
 }
