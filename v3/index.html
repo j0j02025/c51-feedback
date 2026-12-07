@@ -31,7 +31,6 @@ button{border:0;border-radius:12px;cursor:pointer;background:#eef1f5;color:var(-
 #lessonProgress::-webkit-progress-value{background:#f2c14e}
 #lessonProgress::-moz-progress-bar{background:#f2c14e}
 #lessonLoadPercent{font-size:13px;font-variant-numeric:tabular-nums}
-.card:not(:has(.th)):has(.preload-badge.new-version:not([hidden])){padding-top:24px}
 .preload-badge.dot{width:8px;height:8px;padding:0;border-radius:50%;top:8px;right:8px;box-shadow:0 0 0 1.5px #fff}
 .preload-badge.dot.loading{background:#f08a24;animation:c51blink 1.6s ease-in-out infinite}
 .preload-badge.dot.done{background:#8bd448}
@@ -47,8 +46,7 @@ button{border:0;border-radius:12px;cursor:pointer;background:#eef1f5;color:var(-
 #weekTabs button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 #weekNote{margin:8px 0 4px}
 .week-again{display:inline-block;margin:3px 0;padding:2px 9px;border-radius:999px;background:#c62828;color:#fff;font-size:12px;font-weight:800}
-.grp{padding:6px 16px 2px;font-size:13px;color:var(--mute);font-weight:700;letter-spacing:.04em}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:8px 16px 24px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:10px 16px 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:92px}
 .card.g{box-shadow:inset 5px 0 var(--g)}
 .card.r{box-shadow:inset 5px 0 var(--r)}
@@ -167,13 +165,35 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 #whoBtn{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px;max-width:min(62vw,280px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 3px rgba(90,55,20,.12)}
 #whoBtn img{border:2px solid var(--gold2);box-shadow:0 0 0 1px var(--gold)}
 /* directory */
-#home{max-width:1680px;margin:0 auto;padding-bottom:40px}
-.grp{display:flex;align-items:center;gap:10px;padding:24px 16px 4px;font-size:17px;color:var(--felt);font-weight:800;letter-spacing:.02em}
-.grp::before{content:"";flex:0 0 auto;width:30px;height:12px;background:var(--band) no-repeat center/30px 10px}
-.grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent 85%)}
-.cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:10px 16px 8px}
+#home,#weekPicker{max-width:1840px;margin:0 auto}
+#home{padding-bottom:40px}
+.grp{display:flex;gap:8px;overflow-x:auto;margin:0 16px;padding:6px 4px 8px;overscroll-behavior-inline:contain}
+.grp button{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;white-space:nowrap}
+.grp button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.grp .count{margin-inline-start:6px;font-variant-numeric:tabular-nums}
+@media(min-width:710px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1050px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1400px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1580px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card{min-width:0;overflow-wrap:anywhere}
+.card .subject-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}
+.card .subject-tag,.card .avatar-tag{max-width:100%;padding:3px 7px;border-radius:6px;font-size:12px;font-weight:700;line-height:1.25}
+.card .subject-tag{background:var(--subject-bg,#eee9e1);color:var(--subject-ink,#46372a)}
+.card .subject-tag[data-tone="kk"]{--subject-bg:#e3f1e3;--subject-ink:#245331}
+.card .subject-tag[data-tone="ru"]{--subject-bg:#e3edf9;--subject-ink:#244875}
+.card .subject-tag[data-tone="kk-math"]{--subject-bg:#fff0cd;--subject-ink:#654600}
+.card .subject-tag[data-tone="ru-math"]{--subject-bg:#ece5f8;--subject-ink:#513973}
+.card .subject-tag[data-tone="mix-math"]{--subject-bg:#f8e1dc;--subject-ink:#773a31}
+.card .subject-tag[data-tone="kk-dl"]{--subject-bg:#dcf0ed;--subject-ink:#205957}
+.card .subject-tag[data-tone="ru-dl"]{--subject-bg:#f6e3ee;--subject-ink:#743453}
+.card .avatar-tag{background:#eee9e1;color:#46372a}
+.card .card-cover{position:relative}
+.card .card-cover .preload-badge{max-width:calc(100% - 10px)}
+.card>.preload-badge{position:static;align-self:flex-end;max-width:100%}
 .card,.card.g,.card.r,.card.y{position:relative;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;gap:6px;
   box-shadow:inset 5px 0 var(--sc,transparent),0 1px 2px rgba(70,45,20,.06),0 6px 16px -10px rgba(70,45,20,.35);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card.off{opacity:1;background:#f4ecdf}
+.card.off .no,.card.off .tt{color:var(--mute)}
 .card.g{--sc:var(--g)}
 .card.r{--sc:var(--r)}
 .card.y{--sc:var(--y)}
@@ -251,8 +271,8 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
   .top .sp{display:none}
   .top .lng{order:3;flex:1 1 100%;justify-content:flex-end}
   .top .logo{width:30px;height:21px}
-  .grp{padding:18px 12px 2px;font-size:16px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 12px}
+  .grp{margin-inline:12px}
+  .cards{gap:10px;padding:8px 12px}
   .card,.card.g,.card.r,.card.y{padding:7px 7px 9px;border-radius:13px;gap:4px}
   .card::before,.card::after{top:3px;width:17px;height:17px}
   .card::before{left:3px}
@@ -485,6 +505,9 @@ const UI={
 };
 /* 分组名 / 风格 / 课名:按中文原值查表,查不到显示中文原值(新加的课先显示中文,在这里补一行即可) */
 const TR={
+ "全部":{en:"All",ru:"Все",kk:"Барлығы"},
+ "学科筛选":{en:"Filter by subject",ru:"Фильтр по предметам",kk:"Пән бойынша сүзгі"},
+ "俄哈数学":{en:"Math (Russian and Kazakh)",ru:"Математика (рус. и каз.)",kk:"Математика (орыс және қазақ тілдерінде)"},
  "俄语":{en:"Russian",ru:"Русский язык",kk:"Орыс тілі"},
  "哈语":{en:"Kazakh",ru:"Казахский язык",kk:"Қазақ тілі"},
  "俄语数学":{en:"Math (Russian)",ru:"Математика (рус.)",kk:"Математика (орыс тілінде)"},
@@ -1182,7 +1205,7 @@ function visibleLessons(){
   return subject?DATA.lessons.filter(l=>matchesReviewerSubject(l.subject,subject)):DATA.lessons;
 }
 
-// Issue covers in catalogue order, four at a time. A worker can cache the
+// Issue covers in rendered order, four at a time. A worker can cache the
 // request transparently, but the page always gives the URL directly to the image.
 const thumbQueue=[];
 let thumbInflight=0, thumbsDone=false;
@@ -1375,6 +1398,12 @@ function setupWeekTabs(){
   $("weekPicker").hidden=false;
 }
 
+const homeSubjects=new Map([
+  ["哈语","kk"],["俄语","ru"],["哈语数学","kk-math"],["俄语数学","ru-math"],
+  ["俄哈数学","mix-math"],["哈语数字素养","kk-dl"],["俄语数字素养","ru-dl"]
+]);
+let homeSubject=null;
+
 function renderHome(){
   $("weekTabs").setAttribute("aria-label",T("reviewWeeks"));
   for(const button of $("weekTabs").children){
@@ -1383,30 +1412,90 @@ function renderHome(){
   const note=T(weekNoteKey(selectedWeek));
   if($("weekNote").textContent!==note)$("weekNote").textContent=note;
   if(!AUTH_SITE)$("whoBtn").textContent=st.name?("👤 "+st.name):T("who");
-  const groups=[], lessons=visibleLessons().filter(l=>lessonWeek(l)===selectedWeek);
-  lessons.forEach(l=>{let g=groups.find(x=>x.s===l.subject);if(!g)groups.push(g={s:l.subject,ls:[]});g.ls.push(l)});
+  const groups=new Map();
+  const lessons=visibleLessons().filter(l=>lessonWeek(l)===selectedWeek);
+  for(const l of lessons){
+    const subject=String(l.subject??"").replace(/ AI-Avatar$/,"");
+    if(!groups.has(subject))groups.set(subject,[]);
+    groups.get(subject).push(l);
+  }
+  const order=[...homeSubjects.keys()];
+  const rank=subject=>homeSubjects.has(subject)?order.indexOf(subject):order.length;
+  const subjects=[...groups.keys()].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,"zh"));
+  const resetFilter=homeSubject!==null&&!groups.has(homeSubject);
+  if(resetFilter)homeSubject=null;
+
   const h=$("home");
+  const oldFilters=h.querySelector(".grp");
+  const filterScroll=resetFilter?0:oldFilters?.scrollLeft??0;
+  const focusedSubject=oldFilters?.contains(document.activeElement)?document.activeElement.dataset.subject:undefined;
+  const filters=document.createElement("div");
+  filters.className="grp";
+  filters.setAttribute("role","group");
+  filters.setAttribute("aria-label",tr("学科筛选"));
+  let activeFilter, focusFilter;
+  for(const subject of [null,...subjects]){
+    const button=document.createElement("button");
+    button.type="button";
+    button.dataset.subject=subject??"";
+    button.setAttribute("aria-pressed",String(subject===homeSubject));
+    button.textContent=tr(subject??"全部");
+    const count=document.createElement("span");
+    count.className="count";
+    count.textContent="("+(subject===null?lessons.length:groups.get(subject).length)+")";
+    button.append(count);
+    button.onclick=()=>{
+      if(homeSubject===subject)return;
+      homeSubject=subject;
+      updateRoleView();
+    };
+    if(subject===homeSubject)activeFilter=button;
+    if(button.dataset.subject===focusedSubject)focusFilter=button;
+    filters.append(button);
+  }
+
   // Status and language changes rebuild the cards. Keep cover requests in flight.
   const covers=new Map(Array.from(h.querySelectorAll(".card img.th"),
     img=>[img.closest(".card").dataset.lid,img]));
-  h.innerHTML="";
+  const c=document.createElement("div");
+  c.className="cards";
+  h.replaceChildren(filters,c);
+  filters.scrollLeft=filterScroll;
+  if(focusedSubject!==undefined)(focusFilter??activeFilter).focus({preventScroll:true});
   thumbQueue.length=0;
   thumbsDone=false;
-  const ready=lessons.filter(made);
-  let ng=0,nr=0,nc=0;
-  groups.forEach(g=>{
-    const t=document.createElement("div");t.className="grp";t.textContent=tr(g.s);h.appendChild(t);
-    const c=document.createElement("div");c.className="cards";
-    g.ls.forEach(l=>{
+  let ng=0,nr=0,nc=0,ready=0;
+  for(const subject of subjects){
+    const sorted=groups.get(subject).sort((a,b)=>(Number(a.no)||Infinity)-(Number(b.no)||Infinity));
+    for(const l of sorted){
       const ok=made(l), state=ok?mine(l):null;
-      const [col,label]=CARD_STATES[state]??["",""];
+      if(ok)ready++;
       if(state==="pass")ng++; else if(state==="fail")nr++; else if(state==="recheck")nc++;
+      if(homeSubject!==null&&homeSubject!==subject)continue;
+
+      const [col,label]=CARD_STATES[state]??["",""];
       const b=document.createElement("div");
       b.className="card"+(ok?(col?" "+col:""):" off");
       b.dataset.file=l.file||"";
       if(state)b.dataset.reviewState=state;
       const badge=ok?(label?'<span class="st '+col+'">'+esc(T(label))+'</span>':""):'<span class="st make">'+esc(T("stM"))+'</span>';
       b.innerHTML='<button type="button" class="card-open"></button><div class="hd"><span class="no">'+esc(lbl(l))+'</span>'+badge+'</div><div class="tt"></div><div class="meta"></div>';
+      const tags=document.createElement("div");
+      tags.className="subject-tags";
+      const subjectTag=document.createElement("span");
+      subjectTag.className="subject-tag";
+      subjectTag.dataset.tone=homeSubjects.get(subject)??"";
+      subjectTag.textContent=tr(subject);
+      tags.append(subjectTag);
+      const avatar=l.subject?.endsWith(" AI-Avatar");
+      if(avatar){
+        const tag=document.createElement("span");
+        tag.className="avatar-tag";
+        tag.textContent="AI-Avatar";
+        tags.append(tag);
+      }
+      b.prepend(tags);
+      let cover;
       if(ok&&l.thumb){
         let thumb=covers.get(lid(l));
         if(thumb?.dataset.src!==l.thumb){
@@ -1417,16 +1506,20 @@ function renderHome(){
           thumb.dataset.src=l.thumb;
           if(thumbQueue.length<thumbSlots) thumb.setAttribute("fetchpriority","high");
         }
-        b.prepend(thumb);
+        cover=document.createElement("div");
+        cover.className="card-cover";
+        tags.after(cover);
+        cover.append(thumb);
         if(!thumb.hasAttribute("src")){
           if(l.thumb.startsWith("data:")) thumb.src=l.thumb;
           else thumbQueue.push(thumb);
         }
       }
-      b.querySelector(".tt").textContent=tr(l.title);
+      const title=avatar?tr(l.title).replace(/^AI-Avatar · /,""):tr(l.title);
+      b.querySelector(".tt").textContent=title;
       if(ok&&canRecheck(l)){const again=document.createElement("div");again.className="week-again";again.textContent=T("weekAgain");b.querySelector(".hd").after(again)}
       const open=b.querySelector(".card-open");
-      open.setAttribute("aria-label",[lbl(l),tr(l.title),label&&T(label)].filter(Boolean).join(" · "));
+      open.setAttribute("aria-label",[tr(subject),avatar&&"AI-Avatar",lbl(l),title,label&&T(label)].filter(Boolean).join(" · "));
       open.disabled=!ok;
       open.onclick=()=>openLesson(l);
       if(ok){
@@ -1439,13 +1532,16 @@ function renderHome(){
         }
       }
       renderLessonFormat(b,l);
-      if(ok)renderPreloadBadge(b);
+      if(ok){
+        renderPreloadBadge(b);
+        const preloadBadge=b.querySelector(".preload-badge");
+        if(cover&&preloadBadge)cover.append(preloadBadge);
+      }
       b.dataset.lid=lid(l);
       c.appendChild(b);
-    });
-    h.appendChild(c);
-  });
-  document.title=AUTH_SITE&&reviewerRole===null?T("title"):T("docT")(ng,nr,nc,ready.length);
+    }
+  }
+  document.title=AUTH_SITE&&reviewerRole===null?T("title"):T("docT")(ng,nr,nc,ready);
   updatePreloadOrder();
   pumpThumbs();
 }
