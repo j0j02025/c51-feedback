@@ -259,6 +259,25 @@
       "thumb": "thumbs/ru-math-91.jpg?c51-sha=cca7b42c1d0a50000134222ce6244d286ba0630fecbfadc247083f20a3132f66"
     },
     {
+      "no": 91,
+      "subject": "哈语数学",
+      "title": "同向运动：追及与落后",
+      "week": 3,
+      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "两个码头相距54千米，快艇（每小时25千米）从后面同向追小船（每小时7千米）。先只看1小时：两船靠近18千米，54÷18=3小时追上；再从A/B/C三个式子中选出快艇的路程25×3=75千米，用两条路程带核对75−21=54。路程带和板书一步步出现、保留。",
+        "en": "Two piers are 54 km apart; a motor boat at 25 km/h chases a boat at 7 km/h going the same way. One hour first: the gap shrinks by 18 km, so 54 ÷ 18 = 3 hours to catch up; then the motor boat's own distance is picked from options A/B/C, 25 × 3 = 75 km, and checked with two distance strips, 75 − 21 = 54. The strips and the board build up and stay step by step.",
+        "ru": "Две пристани в 54 км друг от друга: катер со скоростью 25 км/ч догоняет лодку, идущую в ту же сторону со скоростью 7 км/ч. Сначала один час: расстояние сокращается на 18 км, значит, катер догонит лодку через 54 : 18 = 3 часа; затем из вариантов A/B/C выбираем путь катера, 25 · 3 = 75 км, и проверяем двумя полосками пути: 75 − 21 = 54. Полоски и запись на доске появляются и остаются шаг за шагом.",
+        "kk": "Екі айлақтың арасы 54 км: сағатына 25 км жүзетін катер бір бағытта сағатына 7 км жүзетін қайықты қуады. Алдымен бір сағат: ара 18 км-ге қысқарады, сондықтан катер 54 : 18 = 3 сағатта қуып жетеді; содан кейін A/B/C нұсқаларынан катердің жолы таңдалады, 25 · 3 = 75 км, және екі жол жолағымен тексеріледі: 75 − 21 = 54. Жолақтар мен тақтадағы жазу қадам-қадаммен шығып, сақталады."
+      },
+      "formatVoteId": "kk-math-91",
+      "style": "暖纸 · 哈 / 中双轨 · qa 哈 100 · 中 100 · ccc/ccc-072-kk-math-91 8a6fd0fc · ccc-072-kk-math-91-review-page",
+      "status": "待评审",
+      "file": "lessons/kk-math-91.html",
+      "thumb": "thumbs/kk-math-91.jpg?c51-sha=5eac048c0dc3204466eee78e4b66252e2cbb5d4764f54aac76c3b4cfc102b193"
+    },
+    {
       "no": 93,
       "subject": "俄语数学",
       "title": "假的，也可能是数学陈述",
