@@ -559,7 +559,7 @@
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
       "week": 3,
-      "styleShort": "暖纸 · W3 · 12月6日新课",
+      "styleShort": "写实 · W3 · 12月7日改写实",
       "format": "c2v",
       "formatWhy": {
         "zh": "气象员晚出发但速度更快，两人的距离逐小时缩短，适合讲成一个追赶小故事。",
@@ -567,12 +567,11 @@
         "ru": "Синоптик выезжает позже, но едет быстрее, и расстояние сокращается с каждым часом, как в короткой истории о погоне.",
         "kk": "Синоптик кешірек шықса да жылдам жүреді, ал арақашықтықтың сағат сайын қысқаруы шағын оқиғаға арқау болады."
       },
-      "redo": "写实",
       "formatVoteId": "ru-math-91",
-      "style": "暖纸 · 俄 / 中双轨 · qa 俄 100 (72/72) · ccc/ccc-072-ru-math-91 cc90d7c63 · ccc-072-ru-math-91-swap-r3",
+      "style": "写实 · 两人骑车(W1 85 骑车人)· 黄昏草原公路 · 俄 / 中双轨 · 配音与数字同上一版 · qa 俄 100 · 中 100(Gemini,c4475-ru5-qa) · 复审 CCC2 PASS · ccc/t4475-ru-math-91 6282b3956",
       "status": "待评审",
       "file": "lessons/ru-math-91.html",
-      "thumb": "thumbs/ru-math-91.jpg?c51-sha=27f9a7eabade2870256da02dfd9589a6b005958709be880050810ec888c92fa2"
+      "thumb": "thumbs/ru-math-91.jpg?c51-sha=30261c672f5b55ed5a007f05b2781ac50a4a84f1ccfdc50fbdf04fadf7d59abf"
     },
     {
       "no": 91,
