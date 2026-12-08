@@ -462,7 +462,7 @@ const AUTH_SITE=location.hostname==="review.ooii.top" ||
 let reviewerRole=null, reviewerAdmin=false, roleSaving=false, roleError="";
 const KEY="c51tl:"+PAGE_ID;
 let FEISHU_NAME="", DATA=null, SHA={}, accountKey="";
-let selectedWeek=2;
+let selectedWeek=3;
 // 第二周 261207 封板(终审 Kaiyrgazy 已过,C518)。
 const SIGN_OFF="Kaiyrgazy Akazhanov";
 const W2_OPEN={};
@@ -1297,8 +1297,8 @@ function renderLessonFormat(card,lesson){
 function setupWeekTabs(){
   const weeks=[...new Set([1,...DATA.lessons.map(lessonWeek)])].sort((a,b)=>a-b);
   const requested=Number(new URLSearchParams(location.search).get("week"));
-  // J 261206:页签顺序 2 → 3 → … → 1,默认第一个。
-  const order=[...weeks.filter(w=>w>1),1];
+  // J 261207:封板的周往后挪(3 → 4 → … → 2 → 1),默认第一个。
+  const order=[...weeks.filter(w=>w>2),...weeks.filter(w=>w<=2).reverse()];
   selectedWeek=weeks.includes(requested)?requested:order[0];
   const tabs=$("weekTabs");
   tabs.replaceChildren();
