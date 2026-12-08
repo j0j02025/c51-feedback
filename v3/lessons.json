@@ -757,6 +757,21 @@
       "no_revise": true
     },
     {
+      "no": 95,
+      "subject": "哈语数学",
+      "lang": "kk",
+      "label": "Sia",
+      "title": "Лагерьдің үш кілті · 营地的三把钥匙",
+      "week": 3,
+      "styleShort": "Sia · W3 · 互动页 12月8日",
+      "style": "Sia · 互动页 12月8日 · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/sia-kk-math-95-w3.html",
+      "thumb": "thumbs/sia-kk-math-95-w3.jpg?c51-sha=28f0d93671c544c9d41ae043368f289f3d58591772141681ccf152aa53248306",
+      "by": "Sia",
+      "no_revise": true
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
