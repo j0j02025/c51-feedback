@@ -772,6 +772,21 @@
       "no_revise": true
     },
     {
+      "no": 92,
+      "subject": "俄语数学",
+      "lang": "ru",
+      "label": "Sia",
+      "title": "Помоги пожарному диспетчеру выбрать план · 帮消防调度员选方案",
+      "week": 3,
+      "styleShort": "Sia · W3 · 互动页 12月8日",
+      "style": "Sia · 互动页 12月8日 · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/sia-ru-math-92-w3.html",
+      "thumb": "thumbs/sia-ru-math-92-w3.jpg?c51-sha=2433856d4b004484e6b16de8fcc75c4fc9656e86a9b3176b4edb99d5cf81f2b8",
+      "by": "Sia",
+      "no_revise": true
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
