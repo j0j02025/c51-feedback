@@ -787,6 +787,21 @@
       "no_revise": true
     },
     {
+      "no": 74,
+      "subject": "哈语",
+      "lang": "kk",
+      "label": "Sia",
+      "title": "Ашықхат көрінісі · 明信片小剧场",
+      "week": 3,
+      "styleShort": "Sia · W3 · 互动页 12月8日",
+      "style": "Sia · 互动页 12月8日 · 只收意见不返修",
+      "status": "待评审",
+      "file": "lessons/sia-kk-74-w3.html",
+      "thumb": "thumbs/sia-kk-74-w3.jpg?c51-sha=072788c1aa63d2a9d40a69f085f0571edb07aa1c346a29813f5d1c2dcde86882",
+      "by": "Sia",
+      "no_revise": true
+    },
+    {
       "no": 90,
       "subject": "俄哈数学",
       "title": "同向远离（俄哈双语一节）",
