@@ -575,6 +575,25 @@
       "by": "ccc"
     },
     {
+      "no": 20,
+      "subject": "哈语数字素养",
+      "title": "演示文稿中的视频：看清拨弦的动作",
+      "week": 4,
+      "styleShort": "暖纸 · W4 · 12月9日新课",
+      "format": "c2v",
+      "formatWhy": {
+        "zh": "从文件插入视频、先看完整 15 秒、剪掉头尾各 3 秒、保持比例缩小并在放映里试放，是一步步的 PowerPoint 操作，适合在纸面窗口里的电脑屏幕上演示。",
+        "en": "Inserting a video from a file, watching all 15 seconds, trimming 3 seconds off each end, shrinking it with proportions kept and testing it in the slide show are step-by-step PowerPoint actions that show well on a computer screen in a paper-style window.",
+        "ru": "Вставка видео из файла, просмотр всех 15 секунд, обрезка по 3 секунды с двух концов, уменьшение с сохранением пропорций и проверка в показе слайдов — пошаговые действия в PowerPoint, их удобно показать на экране компьютера в бумажном окне.",
+        "kk": "Файлдан бейне кірістіру, толық 15 секундты көру, екі шетінен 3 секундтан қию, пропорциясын сақтап кішірейту және слайд көрсетілімінде тексеру — PowerPoint-тағы қадамдық әрекеттер, оларды қағаз терезедегі компьютер экранында көрсеткен ыңғайлы."
+      },
+      "formatVoteId": "kk-dl-20",
+      "style": "暖纸 · 哈语 PowerPoint 2010 界面(同哈语教材)· 哈 / 中双轨 · qa 哈 100 · 中 100 · 独立复审 97 无硬伤 · c2v/w4-kk-dl-20 · 12月9日新课 · t4872",
+      "status": "待评审",
+      "file": "lessons/kk-dl-20.html",
+      "thumb": "thumbs/kk-dl-20.jpg?c51-sha=9690cb702f6fd923f9a41cb10e2ce8adff5a8f211e0c624bebf9091eda3a836d"
+    },
+    {
       "no": 91,
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
