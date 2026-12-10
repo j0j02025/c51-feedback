@@ -625,6 +625,18 @@
       "file": "lessons/kk-math-96.html"
     },
     {
+      "no": 97,
+      "subject": "俄语数学",
+      "lang": "ru",
+      "title": "Все прямоугольники: перебор пар границ · 不遗漏、不重复:按边界数长方形",
+      "week": 4,
+      "styleShort": "小绿人 · W4",
+      "format": "c2v",
+      "formatVoteId": "ru-math-97",
+      "status": "待评审",
+      "file": "lessons/ru-math-97.html"
+    },
+    {
       "no": 91,
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
