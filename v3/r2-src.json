@@ -7,6 +7,10 @@
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/kk-math-84-c.html"
  },
+ "368bc9451168eb02ed2511d387399e27646367e40f9446c33d3ecb608e68abdd": {
+  "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
+  "path": "v3/lessons/kk-math-91.html"
+ },
  "3b92ac89222c2aa706d1fed74583ec0fb7066da5ed669d8d96dc25336f4e5f53": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-dl-16-c.html"
@@ -14,6 +18,10 @@
  "41ba4edbf626fce109fe1cb94cef652dfaf4ae791d3764bd77b5725380398605": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-math-85-c.html"
+ },
+ "510a96341867c7113fae377916d0e1d88fd695035fac225393fa897de8f856b6": {
+  "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
+  "path": "v3/lessons/sia-kk-74-w3.html"
  },
  "7178278186575bb229b518bab5960fb8c130b01549064b33d26f6cdb88abff9c": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
@@ -23,6 +31,10 @@
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/kk-math-81.html"
  },
+ "72fba94dc7c5e7930833c840b5bb29eddeb6d2bac168adb1f9abe6bf2a273c9c": {
+  "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
+  "path": "v3/lessons/ru-math-93.html"
+ },
  "82a5c3e63ecbff925727e4018108d9d69c11e5dc8ecf7f3a0e8f1d33ddad2aa7": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-math-84-c.html"
@@ -30,6 +42,10 @@
  "84439d70bd8881d280cb6f3b80b6ed93c15ca9a3821a86f8471b298d92f95c36": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-lang-68-c.html"
+ },
+ "93781afe91823397429d7acab18ba2b14704c552bef27be899fba4c693e74127": {
+  "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
+  "path": "v3/lessons/ru-math-94.html"
  },
  "9af86ec204e7708dc5902ab26f3c2c82b5b72db76f35e2d03de998f049a59062": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
@@ -54,5 +70,13 @@
  "c757a8de1534feb32b7e081f3ea57966434467143a458662e3ab16403f439e60": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/kk-lang-65-c.html"
+ },
+ "f639dc0d64c735b56003e8cb6a8456288153039b4fb4c79266aa20f85efcb506": {
+  "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
+  "path": "v3/lessons/sia-kk-atauseptik.html"
+ },
+ "f98cc140c97a151d6f0fcf142dd8d98f73577cfad3a2da6aee9ea6403bada496": {
+  "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
+  "path": "v3/lessons/sia-ru-math-92-w3.html"
  }
 }
