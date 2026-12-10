@@ -499,6 +499,14 @@
    "title": "Айна төртінші болып қай фигураны жапсырды?",
    "file": "lessons/kk-math-97.html",
    "sha": "401a350fa3d974641672170eebf7426f3167b70b2ca32de361daca39ad14ea8e"
+  },
+  {
+   "id": "ru-math-96",
+   "no": 96,
+   "subject": "俄语数学",
+   "title": "Считаем кубики по слоям, включая скрытые",
+   "file": "lessons/ru-math-96.html",
+   "sha": "ab90b3f44778d89adb714f3722c262fa075f19ad86b1db17cf06a6829fa0570e"
   }
  ]
 }
