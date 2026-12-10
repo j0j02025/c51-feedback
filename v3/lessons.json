@@ -683,6 +683,18 @@
       "file": "lessons/kk-math-97.html"
     },
     {
+      "no": 96,
+      "subject": "俄语数学",
+      "lang": "ru",
+      "title": "Считаем кубики по слоям, включая скрытые",
+      "week": 4,
+      "styleShort": "暖纸 · W4",
+      "format": "c2v",
+      "formatVoteId": "ru-math-96",
+      "status": "待评审",
+      "file": "lessons/ru-math-96.html"
+    },
+    {
       "no": 91,
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
