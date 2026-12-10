@@ -475,6 +475,14 @@
    "title": "Кто поёт без голоса? · 谁没有嗓子也会唱歌？",
    "file": "lessons/ru-lang-77.html",
    "sha": "5bcb8caa318acf648bb9141ecb4c2a7f2e2d548075bd3984fba6c459acaf9216"
+  },
+  {
+   "id": "ru-math-98",
+   "no": 98,
+   "subject": "俄语数学",
+   "title": "Убираем 4 палочки и проверяем все квадраты · 移走4根小棒，为什么恰好剩5个正方形",
+   "file": "lessons/ru-math-98.html",
+   "sha": "9ab24f8bcd63488cfdcb66766c317c923d26976a2f7f8a309c562807fe536f9d"
   }
  ]
 }
