@@ -613,6 +613,18 @@
       "thumb": "thumbs/kk-dl-20.jpg?c51-sha=9690cb702f6fd923f9a41cb10e2ce8adff5a8f211e0c624bebf9091eda3a836d"
     },
     {
+      "no": 96,
+      "subject": "哈语数学",
+      "lang": "kk",
+      "title": "Көрінбей тұрған текшелерді қалай санаймыз? · 看不见的方块，怎样数进去？",
+      "week": 4,
+      "styleShort": "暖纸 · W4",
+      "format": "c2v",
+      "formatVoteId": "kk-math-96",
+      "status": "待评审",
+      "file": "lessons/kk-math-96.html"
+    },
+    {
       "no": 91,
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
