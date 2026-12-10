@@ -1,0 +1,102 @@
+[
+  {
+    "path": "c2v-new/lessons/kk-math-86-newskill-warm.html",
+    "sha256": "f50203bebb6514aa9ff71a413b75b67826f70a54bd571c27e863f351e9af5cfd",
+    "bytes": 10262709
+  },
+  {
+    "path": "c2v-new/lessons/kk-math-86-r2-codex.html",
+    "sha256": "e2d65a11d358ea8416b7d8b9c4cedd1581d64e2954c7f19d794ff4130769fea7",
+    "bytes": 6970675
+  },
+  {
+    "path": "c2v-new/lessons/kk-math-86-r2-ds41.html",
+    "sha256": "5e293f443a0c31d4cee797e825e410c269c377baa9c523941b6b0572e37666b5",
+    "bytes": 6413198
+  },
+  {
+    "path": "c2v-new/lessons/kk-math-86-r2-opus55.html",
+    "sha256": "1691aefb792e1b23be5eaa3365d1fd3414eff14b25c6ce2fe841e24eb0fcffd7",
+    "bytes": 6157570
+  },
+  {
+    "path": "c2v-new/lessons/kk-math-86-scratch-codex.html",
+    "sha256": "f886b8fa72d15b826397ad45d7f08b667b78802084c1e86410c254e958c3031d",
+    "bytes": 5945640
+  },
+  {
+    "path": "c2v-new/lessons/kk-math-86-scratch-ds41.html",
+    "sha256": "e918e9c953988d1194ce2c18b6140f772c9f839213cc0b213a3b837d6b3110fe",
+    "bytes": 5933077
+  },
+  {
+    "path": "c2v-new/lessons/kk-math-86-scratch-opus55.html",
+    "sha256": "549c99489128bf2997aeb6ee4ce17f28c3466705da703af3dd13e1c50b3181f2",
+    "bytes": 5684043
+  },
+  {
+    "path": "c2v-new/lessons/kk-math-86-v2-realistic.html",
+    "sha256": "37bd09750ed695d1dfa145f9f20cb7281bbe56c8d424398d17476d29c02b7d78",
+    "bytes": 6903906
+  },
+  {
+    "path": "c2v-new/lessons/ref-skill-ru-dl-16-screens.html",
+    "sha256": "02c83e76113555c0a2e44e8cbf78a8d6490bea75673eba446c48da5e1ac7eeb8",
+    "bytes": 9601028
+  },
+  {
+    "path": "c2v-new/lessons/ref-w1-kk-dl-17-c.html",
+    "sha256": "9af86ec204e7708dc5902ab26f3c2c82b5b72db76f35e2d03de998f049a59062",
+    "bytes": 27278403
+  },
+  {
+    "path": "c2v-new/lessons/ref-w1-ru-dl-16-c.html",
+    "sha256": "3b92ac89222c2aa706d1fed74583ec0fb7066da5ed669d8d96dc25336f4e5f53",
+    "bytes": 24224859
+  },
+  {
+    "path": "c2v-new/lessons/ru-dl-17-newskill-ds41.html",
+    "sha256": "89f65fc58b6d6bcea0124e40d40f9254655be993f57423bb3673ada8144b3167",
+    "bytes": 9142314
+  },
+  {
+    "path": "c2v-new/lessons/ru-dl-17-newskill-gpt62.html",
+    "sha256": "794c90ae3943832fb16d77b7aef29e881aa14d391d5cf3e40f71c619a6e5c1dc",
+    "bytes": 8466790
+  },
+  {
+    "path": "c2v-new/lessons/ru-dl-17-newskill-opus55.html",
+    "sha256": "7b2f008d1731fca53a37de979f48c51165b45936113e9d7161e6c64189745835",
+    "bytes": 9979555
+  },
+  {
+    "path": "c2v-new/lessons/ru-dl-17-skillv2-ds41.html",
+    "sha256": "484b44f106a09abf944549e15cff26a1e5c96806d238c28fc89c43f6bb54e1d4",
+    "bytes": 36162567
+  },
+  {
+    "path": "c2v-new/lessons/ru-dl-17-v2.html",
+    "sha256": "3c2fe5a691516586c52cc25847b4a644d72293c216bc8b310bcc52674dab5041",
+    "bytes": 13134152
+  },
+  {
+    "path": "c2v-new/lessons/w3-kk-math-94-felt-ds41.html",
+    "sha256": "cd7a620d382c32a7b11b30c76b2fcf30b10b7fc2c3be2cf76ce6d0528c047c37",
+    "bytes": 12246794
+  },
+  {
+    "path": "c2v-new/lessons/w3-kk-math-95-greenman-ds41.html",
+    "sha256": "beade7c665d3a24370794eaed8c54abc351510e118d06b1b2aca9573c1dab723",
+    "bytes": 19536100
+  },
+  {
+    "path": "c2v-new/lessons/w3-ru-math-93-warmpaper-ds41.html",
+    "sha256": "765484df9591e71fe3b3b445a6d15b126de2950fd31a8944c34584000fe1fe9c",
+    "bytes": 24368387
+  },
+  {
+    "path": "c2v-new/lessons/w3-ru-math-95-realistic-ds41.html",
+    "sha256": "142cd22428b5182951ad7105176b074229cd08b5301cf425d3dce1812eac5acb",
+    "bytes": 13212908
+  }
+]
