@@ -647,6 +647,18 @@
       "file": "lessons/ru-lang-77.html"
     },
     {
+      "no": 98,
+      "subject": "俄语数学",
+      "lang": "ru",
+      "title": "Убираем 4 палочки и проверяем все квадраты · 移走4根小棒，为什么恰好剩5个正方形",
+      "week": 4,
+      "styleShort": "羊毛毡 · W4",
+      "format": "c2v",
+      "formatVoteId": "ru-math-98",
+      "status": "待评审",
+      "file": "lessons/ru-math-98.html"
+    },
+    {
       "no": 91,
       "subject": "俄语数学",
       "title": "追及问题：出发时间不同",
