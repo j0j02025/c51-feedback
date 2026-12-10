@@ -1,7 +1,35 @@
 {
+ "045d40c0486328d353b7446c6e8e3f60809f0b0746610288acb57c81bdc27e25": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/sia-kk-71-clicker-w3.html"
+ },
+ "04c070956a930ad19592662a73959c08a7bab5b81343181b1eb37cb9d0be4c61": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-lang-80.html"
+ },
  "050863baeb2b992994c5fe179647511d1b91443c81b95edf350a648f1e60f473": {
-  "commit": "62430891d4a15fcf4fe01a7c55325a829cff084c",
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
   "path": "v3/lessons/kk-math-93.html"
+ },
+ "05b0e615ba29de3d125ef585ec9e97520bd19767ecf5eb4c1aab5cb878d00460": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-shikun-ru71.html"
+ },
+ "0a3519d2a9ceadaeb7b58030b2f8c42d3d0e0d7631b4fa450e535b0a98204de6": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-dl-18.html"
+ },
+ "0accdb50d3377ed9b75f5f2c03d21e369365a65275dfe7096004f3c39e5e1c1b": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/sia-ru-72-pronouns.html"
+ },
+ "0b455a03dc858cbca35145a2b3a837cea95c6f0f969a23d1d4a95ff9451087a7": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-dl-20.html"
+ },
+ "0cd1589092b5f57ff6a4190285f026d72e8057570d1712caa94f1207a676f4ea": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-sia-ru69.html"
  },
  "31ac077931be8f4b3db727e44229c6370178dedebf7dc5c5c47c490f3bb0bf1a": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
@@ -11,17 +39,57 @@
   "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
   "path": "v3/lessons/kk-math-91.html"
  },
+ "397841b13584b5b899b3e438ca228394ba2d7ba5e0b317eceb838b6f1f377951": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-math-89.html"
+ },
  "3b92ac89222c2aa706d1fed74583ec0fb7066da5ed669d8d96dc25336f4e5f53": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-dl-16-c.html"
+ },
+ "4162870981015f0f835eb7cefa1feb44b585a087f4963d9e751edb01aea43156": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-dl-19.html"
  },
  "41ba4edbf626fce109fe1cb94cef652dfaf4ae791d3764bd77b5725380398605": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-math-85-c.html"
  },
+ "42cae9611106ea423b261cc23d6052bb27207e3f7e1290abb31ac5948b4664b7": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-lang-70.html"
+ },
+ "48ddf7f8b1b14daef6c49c8c307cf25efde6ef799511cb3609f7b5fffe747525": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-math-97.html"
+ },
  "510a96341867c7113fae377916d0e1d88fd695035fac225393fa897de8f856b6": {
   "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
   "path": "v3/lessons/sia-kk-74-w3.html"
+ },
+ "579ff9a429c521e32d2aad6c1babb642a660bbac729c6542d3247a7c0d719af6": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-lang-78.html"
+ },
+ "5bcb8caa318acf648bb9141ecb4c2a7f2e2d548075bd3984fba6c459acaf9216": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-lang-77.html"
+ },
+ "5c20f70a4d8e3cf3b96946c720f1e4258d8634540f87f8157837479ab5809ed8": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-math-96.html"
+ },
+ "5ef35e31bf596e7738724b4684b1973cf65a9e43fa715484f07dd8e777be1fe9": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-math-95.html"
+ },
+ "66e6cd1542c36f7e08a81e75b7b69b980c7039ba366167756c80e9be7bc61717": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-shikun-kk69.html"
+ },
+ "6cbb3b623b703fed52dadeb78a2c0eab1d55518cacaabd1a427d04ec6411d321": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-math-86.html"
  },
  "7178278186575bb229b518bab5960fb8c130b01549064b33d26f6cdb88abff9c": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
@@ -35,6 +103,14 @@
   "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
   "path": "v3/lessons/ru-math-93.html"
  },
+ "7f1cc95f910f61219d61ca178b2262090b07d741a1da06ecddfe77e5054def53": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-dl-17.html"
+ },
+ "7f70c277936e0e43fada8ec23aad3de44638c2ca15380da634c3b143dbecbf33": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/zw-kk-lang-73-w3.html"
+ },
  "82a5c3e63ecbff925727e4018108d9d69c11e5dc8ecf7f3a0e8f1d33ddad2aa7": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-math-84-c.html"
@@ -43,9 +119,29 @@
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-lang-68-c.html"
  },
+ "85cf17082aab1f97f2b622f8378e19002b42765c77ce8fde4f4491f3c74ef9c0": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-shikun-ru68.html"
+ },
+ "85f8c2e73bf007d051698d179dd66ba8082ce23e0fb4671318ede732144ee163": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-dl-19.html"
+ },
+ "8d4950e7611b41b6d15a7519dcc48bbfebe9256a15d1459046c3cc96e9c5d7ef": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-lang-70.html"
+ },
+ "8fb5442b34de63fb0dc6b237470a2de001416c83780a027815d40600d1f90d1e": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-math-87.html"
+ },
  "93781afe91823397429d7acab18ba2b14704c552bef27be899fba4c693e74127": {
   "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
   "path": "v3/lessons/ru-math-94.html"
+ },
+ "9882c292e433612d206ec52c6823d5bf54a01e67000b7a204bf2a90282d36503": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/sia-ru-72-w3.html"
  },
  "9ab24f8bcd63488cfdcb66766c317c923d26976a2f7f8a309c562807fe536f9d": {
   "commit": null,
@@ -55,6 +151,14 @@
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/kk-dl-17-c.html"
  },
+ "9b6d8be799c9aad8a5b2c68c5ace852bc458c77f53996a615624dc6729538192": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-math-89.html"
+ },
+ "a40f10bf10d6ac7c301e5a3ef4586ddf3edb73c900a3d1c1600b04ae6e800fad": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-shikun-1121.html"
+ },
  "aa84bf23b0a202484279d68df3c1f3f35b71238c3ed854685e1244beb501327b": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/ru-math-83-c.html"
@@ -62,6 +166,30 @@
  "b10627fded9ab93c511be844a0e5cb98c8164ba870e578c497dd0f9b7c2af410": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/kk-math-85-c.html"
+ },
+ "b23f18204a5898d8c8a6bd534bc3d8613d1df07e21eecd5dfbf9cabc86800c23": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-shikun-rumath86.html"
+ },
+ "b2831fbaf8f86c08204b9b50ecf0a6f58b68ec0825fb85f6bfc52dfe64ad1073": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-math-88.html"
+ },
+ "b57119258eaa28708c65f00aeb2c31d10ff4ce935a2b08581925a9905ed8787f": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/zw-ru-lang-73-w3.html"
+ },
+ "bb694b688f3abd7ed7b3cb39d05794e0ac3c89c04e27bf516c88b861b2e4b15f": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-math-92.html"
+ },
+ "be691113f006bb59d205881bce1007a6f1ef0001b5c67ba0893d907d1677a17d": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-math-90.html"
+ },
+ "c2b47ceb7e394493d0c48735cdb80621b1de0b53f46151248b24c0e3e19840ef": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-shikun-kkmath88.html"
  },
  "c388930e60340e95ce202bcbfd99a9f867f72c04104cdaa84bbd19b5b9b2c829": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
@@ -71,13 +199,41 @@
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/kk-lang-67-rb.html"
  },
+ "c639cad642a11d24f422c1f55e50370697db9e0db78f44c8d9c046906f71827a": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/sia-kk-math-95-w3.html"
+ },
  "c757a8de1534feb32b7e081f3ea57966434467143a458662e3ab16403f439e60": {
   "commit": "fe16e7970e49e3fc88b695002eab1d47768eb6f6",
   "path": "v3/lessons/kk-lang-65-c.html"
  },
+ "c7b45be27106da9a3ab4753ce2b61fd7de2fb454cfdd6749d0a0df8c5f0a7d54": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/sia-kk-72-ilik.html"
+ },
+ "d9c2e8e83371663e41fc89ae66417728835b6ef48717677d606303da8c507991": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-dl-18.html"
+ },
+ "dacccf0ea0a0f0461aa153ec10efe38a0af389e83ecf8d9b4914b27449332556": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/ru-math-91.html"
+ },
+ "e7b4d3d0e503d305ee5f07e46a46243f7812b47d8f67ad281fdb25cbf03ab7e5": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/sia-ru-74-w3.html"
+ },
+ "f2159c91b2b72e2828cfb1847e60bb84b10fe6a5cc5f174ca395172b256c8395": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/aiavatar-shikun-kk66.html"
+ },
  "f639dc0d64c735b56003e8cb6a8456288153039b4fb4c79266aa20f85efcb506": {
   "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
   "path": "v3/lessons/sia-kk-atauseptik.html"
+ },
+ "f945dedd3afa798bfbc8140453f2dd930f6f2a991f7718d30c6ebb5a5999cf8c": {
+  "commit": "185a2461ebf59726f36df4e327c4358a866ad697",
+  "path": "v3/lessons/kk-math-94.html"
  },
  "f98cc140c97a151d6f0fcf142dd8d98f73577cfad3a2da6aee9ea6403bada496": {
   "commit": "cdcf9ffa553fb7ca4e86d5ef9cee9783624bd830",
