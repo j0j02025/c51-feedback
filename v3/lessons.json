@@ -943,11 +943,11 @@
       "label": "紫薇",
       "title": "Ілік септік · 属格",
       "week": 3,
-      "styleShort": "紫薇 · W3 · 12月10日 二稿",
-      "style": "胡紫薇用 josh-code2video 自做 · 12月10日 按一审意见改的二稿 · 评论由紫薇看,我们不返修",
+      "styleShort": "紫薇 · W3 · 12月11日二稿返修版(定稿)",
+      "style": "12月11日二稿返修版(定稿) · 评论由紫薇看,我们不返修",
       "status": "待评审",
       "file": "lessons/zw-kk-lang-73-w3.html",
-      "thumb": "thumbs/zw-kk-lang-73-w3.jpg?c51-sha=55b24e5dc9be4e455592f440797423c21ad13f4afc3fa1116b1d0bdaf8301566",
+      "thumb": "thumbs/zw-kk-lang-73-w3.jpg?c51-sha=c06de21f8c7d0cfa5828824a69a6e6503aa0a33ac4f2c0d09c422f4e22e286f6",
       "by": "Sia",
       "no_revise": true
     },
@@ -964,6 +964,20 @@
       "file": "lessons/zw-ru-lang-73-w3.html",
       "thumb": "thumbs/zw-ru-lang-73-w3.jpg?c51-sha=e3b51dec64f449245eb452406a0d5cbd8d06d1c92d0164975b9bfaa4240ada1a",
       "by": "Sia",
+      "no_revise": true
+    },
+    {
+      "no": 75,
+      "subject": "俄语",
+      "title": "Винительный падеж · 宾格",
+      "week": 3,
+      "styleShort": "紫薇 · W3 · 12月11日",
+      "style": "紫薇提供的视频 · 页内播放 · 154 秒 · 评论由紫薇看,我们不返修",
+      "status": "待评审",
+      "file": "lessons/zw-ru-lang-75-w3.html",
+      "thumb": "thumbs/zw-ru-lang-75-w3.jpg?c51-sha=ad8d0bfbf3fa7e2281fab830c242ee50ecd7be37d94ffb7232a6557e68baa43b",
+      "by": "Sia",
+      "lang": "ru",
       "no_revise": true
     },
     {
