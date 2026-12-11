@@ -426,7 +426,7 @@
    "subject": "哈语",
    "title": "Ілік септік · 属格",
    "file": "lessons/zw-kk-lang-73-w3.html",
-   "sha": "57cb6da9d8bc1a33ccd967487bef519b2414ba84666ae76e7a82097cff757212"
+   "sha": "f4a07cc8c3bb4ac06c6be09604f5e9c313fed917f07390e445b53516cd936d4b"
   },
   {
    "id": "zw-ru-lang-73-w3",
@@ -507,6 +507,14 @@
    "title": "Считаем кубики по слоям, включая скрытые",
    "file": "lessons/ru-math-96.html",
    "sha": "ab90b3f44778d89adb714f3722c262fa075f19ad86b1db17cf06a6829fa0570e"
+  },
+  {
+   "id": "zw-ru-lang-75-w3",
+   "no": 75,
+   "subject": "俄语",
+   "title": "Винительный падеж · 宾格",
+   "file": "lessons/zw-ru-lang-75-w3.html",
+   "sha": "bfc62736426579c69fc16ac63a7a8edf2e3c4f7d673df552fe687d8a786ead45"
   }
  ]
 }
