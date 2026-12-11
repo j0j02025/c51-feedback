@@ -1772,7 +1772,7 @@ async function saveFollowup(draft,text){
   saveButton.disabled=true;
   try{
     const res=await fetch("/followup",{method:"POST",headers:{"Content-Type":"application/json","X-C51-Account":account},
-      body:JSON.stringify({...target,text}),signal:AbortSignal.timeout(8000)});
+      body:JSON.stringify({...target,text}),signal:AbortSignal.timeout(20000)});
     if(account!==accountKey)return;
     if(res.status===409){
       if(followupDraft===draft)toast(T("followupStale"));
@@ -1864,6 +1864,17 @@ async function loadReviewStatus(){
     card?.querySelector(".card-open")?.focus({preventScroll:true});
   }
   if(viewing){paintFixBanner($("pFix"),curLesson());paintReviewActions()}
+}
+
+// 网慢时自动重试一次:超时和网络错等 1.5 秒再发一次,4xx 不重试(1008)
+async function fetchRetryOnce(input,makeInit){
+  const wait=()=>new Promise(done=>setTimeout(done,1500));
+  let response;
+  try{response=await fetch(input,makeInit())}
+  catch{await wait();return fetch(input,makeInit())}
+  if(response.status<500)return response;
+  await wait();
+  return fetch(input,makeInit());
 }
 
 async function getReviewData(path){
@@ -2123,7 +2134,7 @@ function flushQueue(){
           continue;
         }
         const res=await fetch("/submit",{method:"POST",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify(payload),signal:AbortSignal.timeout(8000)});
+          body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
         if(!res.ok)return false;
         const result=await res.json();
         if(!result.ok||accountKey!==account)return false;
@@ -2207,7 +2218,7 @@ let reviewerAvatar="";
 async function loadReviewer(){
   $("roleRetry").disabled=true;
   try{
-    const response=await fetch("/auth/me",{cache:"no-store",signal:AbortSignal.timeout(8000)});
+    const response=await fetch("/auth/me",{cache:"no-store",signal:AbortSignal.timeout(20000)});
     if(response.status===401){
       location.replace("/auth/login?"+new URLSearchParams({next:location.pathname+location.search}));
       return;
@@ -2256,8 +2267,8 @@ async function chooseRole(role){
   buttons.forEach(button=>button.disabled=true);
   roleError="";paintRoleError();
   try{
-    const response=await fetch("/me/role",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({role}),signal:AbortSignal.timeout(8000)});
+    const response=await fetchRetryOnce("/me/role",()=>({method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({role}),signal:AbortSignal.timeout(20000)}));
     if(response.status===401){await loadReviewer();return}
     if(!response.ok||(await response.json()).role!==role)throw new Error("Could not save role");
     reviewerRole=role;
@@ -2321,7 +2332,7 @@ function clearLoadError(key){loadErrors.delete(key);paintLoadError()}
 $("loadRetry").onclick=()=>{for(const retry of [...loadErrors.values()])retry()};
 async function loadCatalog(){
   try{
-    const r=await fetch("lessons.json",{cache:"no-cache"});
+    const r=await fetchRetryOnce("lessons.json",()=>({cache:"no-cache"}));
     if(!r.ok)throw new Error("Catalog unavailable");
     const d=await r.json(); if(!Array.isArray(d.lessons))throw new Error("Invalid catalog");
     DATA=d; setupWeekTabs(); clearLoadError("catalog"); renderHome();
