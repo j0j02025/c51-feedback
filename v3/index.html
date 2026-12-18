@@ -314,7 +314,13 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 #whoBtn{max-width:min(34vw,220px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #whoMenu{position:absolute;z-index:1;right:0;top:calc(100% + 6px);padding:5px;border:1px solid var(--line);
   border-radius:12px;background:var(--panel);box-shadow:0 8px 24px #0002;white-space:nowrap}
-#whoMenu button{min-height:44px;padding:6px 14px}
+#whoMenu button,#whoMenu a{min-height:44px;padding:6px 14px}
+#whoMenu a:not([hidden]){display:flex;align-items:center;color:inherit}
+.final-state{align-self:flex-start;border-radius:8px;padding:4px 8px;background:#fff0bd;color:#664600;font-size:13px;font-weight:700}
+.final-state.finalized{background:#d9f4df;color:#145c2e}
+#pFinal:not([hidden]){display:block;margin:4px 12px}
+:is(.c51-css-landscape,.c51-native-landscape) #pFinal{display:none}
+#lsFinal{overflow-wrap:anywhere}
 #roleDialog{width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);padding:18px;
   color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px}
 #roleDialog::backdrop{background:#171c249c}
@@ -376,6 +382,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 <body>
 <div class="top"><svg class="logo" viewBox="4 4 40 26" aria-hidden="true"><path d="M5 14V10Q5 5 10 5H38Q43 5 43 10V14Z" fill="#b8502e"/><rect x="4" y="14" width="40" height="15" rx="2.5" fill="#8c2f1c"/><path d="M4 14H44" stroke="#f2c14e" stroke-width="1.6"/><path d="M24 27V22M24 22C24 18.5 28.5 17 30.5 19C32 20.6 31 23 29 22.7C27.8 22.5 27.8 21 29 21M24 22C24 18.5 19.5 17 17.5 19C16 20.6 17 23 19 22.7C20.2 22.5 20.2 21 19 21" fill="none" stroke="#f2c14e" stroke-width="1.5" stroke-linecap="round"/><rect x="21.5" y="11" width="5" height="5" rx="1" fill="#f2c14e"/></svg><b data-i="title">看课评审</b><span class="sp"></span><label id="preloadSetting" hidden><input id="preloadToggle" type="checkbox"><span data-i="preload"></span></label><div class="lng"></div><div id="whoWrap"><button id="whoBtn" type="button">填名字</button><div id="whoMenu" hidden>
   <button id="switchRole" type="button" data-i="switchRole"></button>
+  <a id="ownersLink" href="/owners" hidden>定稿人</a>
 </div></div></div>
 <div id="loadNotice" role="status" hidden style="padding:10px 16px;background:#fff6db"><span id="loadNoticeText"></span> <button id="loadRetry" type="button"></button></div>
 <div id="weekPicker" hidden>
@@ -387,6 +394,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 <div id="player">
   <div id="bar"><button id="bTop" type="button" data-i="top">← 返回课程列表</button><span class="ttl" id="pTtl"></span><span id="pNewVersion" data-i="newVersion" aria-live="polite" hidden></span><div class="lng"></div><span class="sec" id="pSec">00:00</span></div>
   <div id="pRedo" class="redo-badge" hidden></div>
+  <div id="pFinal" class="final-state" role="status" hidden></div>
   <div id="pFix" class="lesson-state" role="status" hidden></div>
   <div id="pbody">
     <div id="stage"><iframe id="lesson" title="lesson" allow="fullscreen" allowfullscreen></iframe><div id="lessonLoading" hidden>
@@ -403,7 +411,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
       <span class="rotate-go" data-i="rotateLandscape"></span>
       <span class="rotate-back" data-i="rotatePortrait"></span>
     </button>
-    <div id="lsRail"><div id="lsRedo" class="redo-badge" hidden></div><button id="lsBack" type="button" data-i="top">← 返回课程列表</button></div>
+    <div id="lsRail"><div id="lsFinal" class="final-state" role="status" hidden></div><div id="lsRedo" class="redo-badge" hidden></div><button id="lsBack" type="button" data-i="top">← 返回课程列表</button></div>
     <div id="side">
       <section id="history" aria-labelledby="historyTitle" hidden>
         <div class="sh" id="historyTitle" data-i="history"></div>
@@ -659,6 +667,22 @@ function setTtl(l){
   }
   $("pTtl").textContent=tr(l.subject)+" · "+lbl(l)+" · "+tr(l.title);
   paintFixBanner($("pFix"),l);
+  paintFinalStatus($("pFinal"),l);paintFinalStatus($("lsFinal"),l);
+}
+const finalText={
+  zh:[name=>"等 "+name+" 定稿",name=>"已定稿 · "+name,"未指定定稿人"],
+  en:[name=>"Awaiting sign-off from "+name,name=>"Finalized · "+name,"No sign-off owner assigned"],
+  ru:[name=>"Ожидает утверждения · "+name,name=>"Утверждено · "+name,"Ответственный не назначен"],
+  kk:[name=>"Бекітуді күтуде · "+name,name=>"Бекітілді · "+name,"Бекітуші тағайындалмаған"],
+};
+function paintFinalStatus(node,l){
+  const status=l&&lessonStatus[lid(l)];
+  const finalized=status?.final_status==="finalized";
+  const name=status?.final_by;
+  const words=finalText[LANG]||finalText.zh;
+  node.hidden=!status?.final_status;
+  node.classList.toggle("finalized",finalized);
+  node.textContent=name?words[Number(finalized)](name):status?.final_status==="unassigned"?words[2]:"";
 }
 function paintFixBanner(node,l){
   const active=fixing(l);
@@ -1431,6 +1455,12 @@ function renderHome(){
         tags.append(tag);
       }
       b.prepend(tags);
+      if(ok&&lessonStatus[lid(l)]?.final_status){
+        const finalState=document.createElement("div");
+        finalState.className="final-state";
+        paintFinalStatus(finalState,l);
+        b.append(finalState);
+      }
       if(l.redo){
         const redo=document.createElement("div");
         redo.className="redo-badge";
@@ -1667,6 +1697,7 @@ function paintReviewActions(){
   const queued=queueGet().filter(record=>record.lesson===lid(l));
   const pass=$("bPass");
   const status=lessonStatus[lid(l)];
+  paintFinalStatus($("pFinal"),l);paintFinalStatus($("lsFinal"),l);
   pass.hidden=!statusReady||status?.has_open_comments!==false||
     queued.some(record=>record.comment_action==="create"||record.comment_action==="edit"||record.comments?.length);
   pass.disabled=!viewing.ready||queued.some(record=>record.verdict==="g");
@@ -1839,15 +1870,20 @@ async function loadReviewStatus(){
   if(!chunks.length)chunks.push([]);
   const parts=await Promise.all(chunks.map(async (chunk,index)=>{
     const params=new URLSearchParams({shas:JSON.stringify(Object.fromEntries(chunk))});
+    if(index===0)params.set("include_final","1");
     const data=await getReviewData("/status?"+params);
     if(!data?.lessons)return null;
-    if(index===0)return data.lessons;
-    return Object.fromEntries(chunk.map(([id])=>[id,data.lessons[id]]));
+    if(index===0)return data;
+    return {lessons:Object.fromEntries(chunk.map(([id])=>[id,data.lessons[id]]))};
   }));
   if(request!==statusRequest)return;
   if(parts.some(part=>!part)){showLoadError("status",loadReviewStatus);return;}
   clearLoadError("status");
-  const next=Object.assign(Object.create(null),...parts);
+  const finals=parts[0].finals;
+  if(finals===null)showLoadError("final",loadReviewStatus);
+  else clearLoadError("final");
+  const next=Object.assign(Object.create(null),...parts.map(part=>part.lessons));
+  for(const [id,final] of Object.entries(finals||{}))Object.assign(next[id]??={},final);
   const unchanged=statusReady&&JSON.stringify(next)===JSON.stringify(lessonStatus);
   statusReady=true;
   lessonStatus=next;
@@ -2238,6 +2274,7 @@ async function loadReviewer(){
     st.name=profile.name;save();
     reviewerRole=["kk_ru","kk","ru","zh","none"].includes(profile.role)?profile.role:null;
     reviewerAdmin=profile.is_admin===true;
+    $("ownersLink").hidden=profile.can_manage_owners!==true;
     paintReviewer();
     if(reviewerRole===null)openRoleDialog();
     else{
